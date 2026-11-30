@@ -75,9 +75,15 @@ Ohne diesen Schritt landen die Mails oft im Spam.
    Anbieter ein (so gemacht im November 2026). Die gebrandete Link-Subdomain, die Brevo
    dabei anbietet, ist freiwillig (übersprungen).
 4. Nach einigen Minuten bis Stunden in Brevo auf **Überprüfen** klicken, bis alles grün ist.
-5. Vorher verschickte Mails zeigen als Absender noch eine Ersatzadresse wie
-   `info@12725095.brevosend.com`. Erst wenn die Domain authentifiziert ist, steht dort
-   `info@nc-wiki.ch` – bei Bedarf in der Vorlage der Bestätigungsmail den Absender prüfen.
+5. Solange Brevo die Domain für den Versand noch nicht als authentifiziert führt, gehen
+   Mails mit einer Ersatzadresse wie `info@12725095.brevosend.com` raus («Antwort an»
+   bleibt info@nc-wiki.ch). Grund ist der DMARC-Eintrag: Er verlangt signierte Mails von
+   `@nc-wiki.ch`. Gleich nach dem Bestätigen kann die Domain-Übersicht schon grün sein,
+   während die Absenderwahl noch meldet «… da deine DMARC-Richtlinie die
+   Authentifizierung der Absenderdomäne erfordert» (November 2026 so gesehen). Dann einige
+   Stunden warten, erneut **Überprüfen**, danach in den Vorlagen der Bestätigungsmails den
+   Absender `NCWiki <info@nc-wiki.ch>` aus der Liste wählen und neu testen. Hält es länger
+   an: Brevo-Support. Ersten Newsletter erst verschicken, wenn die Meldung weg ist.
 
 Weitere Absender lassen sich jederzeit hinzufügen oder entfernen; Login, Listen und
 Abonnent\*innen bleiben davon unberührt.
