@@ -9,7 +9,8 @@ Sprachordner legen, fertig. Fehlt eine einzelne Datei, wird nur dieser Satz vorg
 
 ## Was gerade da ist
 
-Alle drei Sprachen, je 31 Dateien, erzeugt im Oktober 2026 mit **Google AI Studio**
+Alle drei Sprachen, je 31 Dateien, erzeugt im Oktober 2026 (Französisch die 30 kurzen Ansagen
+neu im November 2026) mit **Google AI Studio**
 (Modell «Gemini 3.8 Flash TTS», Stimme «Cruz») und dieser Stilanweisung:
 
 > A calm, composed exam supervisor in a large lecture hall. Adult voice, around 35 to 45
@@ -100,10 +101,8 @@ passende Aufnahme neu – sonst sagt die Stimme etwas anderes als der Bildschirm
 
 ## Français (`fr/`)
 
-> **Neu aufnehmen:** Seit November 2026 heissen drei Untertests auf Französisch anders. Die sechs
-> Dateien `muster-zuordnen`, `med-nat-grundverstaendnis` und `konzentriertes-arbeiten` (je lang und
-> `-kurz`) sagen noch die alten Namen («Association de motifs», «Compréhension médico-scientifique»,
-> «Travail concentré et soigné»). Die Tabelle zeigt schon den neuen Wortlaut.
+Die 30 kurzen Ansagen auf Französisch wurden im November 2026 neu aufgenommen (neue Namen von
+drei Untertests), gleiche Stimme und Stilanweisung; `konz-instruktion` ist von Oktober 2026.
 
 | Datei | Gesprochener Text |
 | --- | --- |
