@@ -54,6 +54,12 @@ passende Aufnahme neu – sonst sagt die Stimme etwas anderes als der Bildschirm
    Anfang der passenden langen Ansage klingt. Bei der Instruktion verlängert es die Pause
    nach dem Satz zum Beispiel auf 10 Sekunden.
 
+3. **Abhören lassen:** `scripts/ansagen-abhoeren.py` schreibt alle Dateien mit einer
+   Spracherkennung ab und vergleicht sie mit den Tabellen hier (Anleitung im Kopf des
+   Skripts). Das Schneide-Skript arbeitet nach Längen und kann am Ende der Liste einen
+   Satz verrutschen (November 2026 in DE und FR passiert) – darum nach jedem Schneiden
+   laufen lassen und die Dateien unter etwa 0.95 anhören.
+
 ## Format
 
 - **MP3**, mono, 96 kbit/s, jede Ansage für sich auf etwa −18 LUFS angeglichen
