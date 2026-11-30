@@ -16,8 +16,9 @@ Für Schritt 2 braucht es die Person mit Zugang zur Domain nc-wiki.ch.
 Abhaken, was erledigt ist (direkt in dieser Datei auf GitHub, Stift-Symbol):
 
 - [x] 1. Konto angelegt (mit info@nc-wiki.ch)
-- [ ] 2. Absender und Domain bestätigt – **Domain-Bestätigung (2b) noch offen, vor dem
-  Live-Schalten der Anmeldung nötig** (sonst landen schon die Bestätigungsmails im Spam)
+- [x] 2. Absender und Domain bestätigt (November 2026: Absender info@nc-wiki.ch verifiziert,
+  Domain nc-wiki.ch authentifiziert mit DKIM und DMARC, im automatischen Modus von Brevo;
+  ohne gebrandete Link-Subdomain)
 - [x] 3. Drei Listen angelegt (DE, FR, IT)
 - [x] 4. Drei Anmeldeformulare angelegt (mit doppelter Bestätigung und Weiterleitung)
 - [x] 5. Einbau auf der Website – live seit November 2026 (Test mit eigener Adresse
@@ -65,12 +66,18 @@ verlässt. Die Absenderadresse der Newsletter ist davon unabhängig (siehe Schri
 
 Ohne diesen Schritt landen die Mails oft im Spam.
 
-1. **Einstellungen → Absender, Domains & dedizierte IPs → Absender**: `info@nc-wiki.ch`
+1. **Einstellungen → Absender, Domains und dedizierte IPs → Absender**: `info@nc-wiki.ch`
    mit dem Namen «NCWiki» hinzufügen und bestätigen.
 2. **Domains**: `nc-wiki.ch` hinzufügen und **Authentifizieren** wählen.
 3. Brevo zeigt 2–4 DNS-Einträge an (Brevo-Code, DKIM, DMARC). Die Person mit Domain-Zugang
    trägt sie beim Anbieter der Domain ein (dort, wo nc-wiki.ch registriert ist).
+   Einfacher: den **automatischen Modus** wählen – Brevo trägt die Einträge dann selbst beim
+   Anbieter ein (so gemacht im November 2026). Die gebrandete Link-Subdomain, die Brevo
+   dabei anbietet, ist freiwillig (übersprungen).
 4. Nach einigen Minuten bis Stunden in Brevo auf **Überprüfen** klicken, bis alles grün ist.
+5. Vorher verschickte Mails zeigen als Absender noch eine Ersatzadresse wie
+   `info@12725095.brevosend.com`. Erst wenn die Domain authentifiziert ist, steht dort
+   `info@nc-wiki.ch` – bei Bedarf in der Vorlage der Bestätigungsmail den Absender prüfen.
 
 Weitere Absender lassen sich jederzeit hinzufügen oder entfernen; Login, Listen und
 Abonnent\*innen bleiben davon unberührt.
