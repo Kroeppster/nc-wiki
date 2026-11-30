@@ -812,7 +812,15 @@
     // Strichstaerke dort 0.06 bis 0.08, bei brauchbaren Fotos ab 0.2). Dann
     // sind die leeren Zeilen zum Nachsehen markiert (und die mit einem
     // schwaecheren Strich als dem halben typischen), mit einem Hinweis.
-    var blass = !schwellen && typisch < BLASS;
+    // Weniger als 10 deutliche Zeilen: «typisch» ist nicht zu bestimmen. Sind
+    // die wenigen gefundenen Striche aber kraeftig (Median ab BLASS), ist der
+    // Bogen nicht blass, sondern nur fast leer - dann nicht jede leere Zeile
+    // zum Nachsehen markieren. November 2026, Bilder alt gegen neu
+    // (bilder.mjs): 24 Fotos/Scans mit 0-12 Kreuzen 2938 -> 988 orange Zeilen,
+    // 23 Kamera-Labor-Bilder unveraendert, 10 Handyvideos fast leerer Boegen
+    // 1020 -> 885; still falsch ueberall gleich (keine neuen).
+    var wenige = staerkste.length > 0 && staerkste.length < 10 ? staerkste[Math.floor(staerkste.length / 2)] : 0;
+    var blass = !schwellen && (staerkste.length >= 10 ? typisch < BLASS : wenige < BLASS);
     if (schwellen) schw = schw.map(function(){ return schwellen; });
     werte.forEach(function(w, z){
       var a = zeileLesen(w, schw[Math.floor(z / ZEILEN)][0], schw[Math.floor(z / ZEILEN)][1], schwellen ? 0 : typisch);
