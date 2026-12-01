@@ -16,6 +16,11 @@
 # nur ihren Text.
 # ============================================================================
 
+# Abmelden: EIN Brevo-Abmeldeformular für alle Sprachen (meldet von allen
+# Listen ab), eingebunden auf der Seite «Abmelden» ("newsletter_abmelden_form:
+# true"). Leer lassen = kein Formular, nur der Text der Seite.
+abmelden: "https://48d5d232.sibforms.com/serve/MUIFACsyYomByvOA92-1JnzU-KtfBR0Hefn97pwwgSHDG4mniemiX5esyxb62qaUXY94EqACSJct9zXP4MO4_2p8tCYb4j1ff-4EKdvsh6WrlS_INA0aeX1k4qt43Xmbqzg7rqFqtwwJyBdiGdwyNVaLElNMtTFG0V-HR3Wv4VF_T2cw-hEu7hFr0V6xXyvYCLMFTJdHD5WmLvtVCQ=="
+
 formulare:
   de: "https://48d5d232.sibforms.com/serve/MUIFALIQn3F9FqBb-2g0f4mg8YZOKHdZlAcXuoll0Z3rbkykrd8SJhrWTMERm_-SZomwJxzGZfrDB0j5w_g-4TmDcGQQfsPj2HRuEDtOvWk0YJouCGuSja6olqqDEDT3GabHeJHkoPp7Xf2dwdRPNApVS3rN-W0dKfrgr11zCv6KiFwhxEM8h8_OPRxHDOfpZUx5hXwE8G6FQAZtJg=="
   fr: "https://48d5d232.sibforms.com/serve/MUIFAII7EKGtsk833WvIjbno_kyJ_lSclw2BcsJ2Ih37LayjjmEnDEHBUDQmWULg38CalY5re1VCD2HC6I5VQWMTPGEWx96JjySasAGXzoO-0f-UyxNBvvdlFKPPd3X0Aq0gkH-efkhJhIz7E0rUi0ve2xr5QnyDGOtTsNL4LzhU1O9W1EpTLG3emTWpNK5Zd_g5aM-8IzJ_yUTiXQ=="

@@ -68,7 +68,7 @@ L'inscription se fait selon la procédure de double confirmation (double opt-in)
 
 L'envoi de la newsletter et la gestion des adresses sont assurés par le prestataire Brevo, voir la section « Services de tiers » ci-dessous. Brevo enregistre à cette occasion si une newsletter est ouverte et quels liens y sont cliqués (statistiques d'ouverture et de clics).
 
-Vous pouvez retirer votre consentement à tout moment : via le lien de désinscription figurant dans chaque newsletter ou par e-mail à info@nc-wiki.ch. Vous ne recevez ensuite plus de newsletter. Sur demande, nous supprimons entièrement votre adresse.
+Vous pouvez retirer votre consentement à tout moment : via le lien de désinscription figurant dans chaque newsletter, via le formulaire de la page « Se désabonner de la newsletter » ou par e-mail à info@nc-wiki.ch. Vous ne recevez ensuite plus de newsletter. Sur demande, nous supprimons entièrement votre adresse.
 
 ## Évaluation par photo
 

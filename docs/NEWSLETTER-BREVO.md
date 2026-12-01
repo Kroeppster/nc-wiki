@@ -168,9 +168,15 @@ vorübergehend ausgeblendet war – dafür `newsletter_url = ''` setzen):
 2. Texte möglichst neutral oder dreisprachig, z. B. «Du bist abgemeldet / Tu es
    désinscrit·e / Sei disiscritto·a».
 
-Den Abmeldelink unten in jedem Newsletter fügt Brevo automatisch ein. Ein eigenes
-Abmeldeformular braucht es deshalb nicht; die Seite «Abmelden» auf der Website erklärt das
-und nennt info@nc-wiki.ch für Fälle, in denen der Link nicht weiterhilft.
+Den Abmeldelink unten in jedem Newsletter fügt Brevo automatisch ein.
+
+Zusätzlich steht auf der Seite «Abmelden» (DE/FR/IT, `newsletter_abmelden_form: true`) ein
+Formular: E-Mail-Adresse eingeben, abmelden. Dahinter steckt **ein** Brevo-Abmeldeformular
+für alle Sprachen (Marketing → Formulare, Reiter Abmeldung; ohne Bestätigungsseite und
+ohne Follow-up-Mail, Meldungen dreisprachig), seine Adresse steht in `data/newsletter.yaml`
+unter `abmelden`. Brevo meldet damit von allen E-Mail-Kampagnen ab (eine Auswahl der
+Listen bietet das Formular nicht). Die Website zeigt eine neutrale Meldung («Falls diese
+Adresse angemeldet war, ist sie jetzt abgemeldet»), weil sie Brevos Antwort nicht sieht.
 
 ## Schritt 7: Ersten Newsletter verschicken
 

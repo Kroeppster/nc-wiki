@@ -68,7 +68,7 @@ Per l'iscrizione utilizziamo la procedura di doppia conferma (double opt-in): do
 
 L'invio della newsletter e la gestione degli indirizzi sono affidati al fornitore Brevo, veda la sezione «Servizi di terzi» qui sotto. Brevo rileva se una newsletter viene aperta e quali link vengono cliccati (statistiche di apertura e di clic).
 
-Può revocare il Suo consenso in qualsiasi momento: tramite il link di disiscrizione presente in ogni newsletter o per e-mail a info@nc-wiki.ch. Da quel momento non riceverà più la newsletter. Su richiesta cancelliamo completamente il Suo indirizzo.
+Può revocare il Suo consenso in qualsiasi momento: tramite il link di disiscrizione presente in ogni newsletter, tramite il modulo della pagina «Annullare l'iscrizione alla newsletter» o per e-mail a info@nc-wiki.ch. Da quel momento non riceverà più la newsletter. Su richiesta cancelliamo completamente il Suo indirizzo.
 
 ## Valutazione tramite foto
 

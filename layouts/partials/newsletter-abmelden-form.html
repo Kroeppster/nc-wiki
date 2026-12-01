@@ -1,0 +1,75 @@
+{{- /*
+  ============================================================================
+  NEWSLETTER-ABMELDUNG (Seite «Abmelden», "newsletter_abmelden_form: true")
+  ============================================================================
+  Schickt die E-Mail-Adresse an das Brevo-Abmeldeformular aus
+  data/newsletter.yaml (abmelden) - eines für alle Sprachen, es meldet von
+  allen Newsletter-Listen ab. Feldnamen wie im Brevo-Formular: EMAIL,
+  email_address_check (Falle für Spam-Roboter, muss leer bleiben), locale
+  (fest "de": so ist das Formular bei Brevo angelegt).
+
+  Gesendet wird wie beim Anmelden (newsletter-form.html) per fetch "no-cors":
+  Die Seite sieht Brevos Antwort nicht. Darum sagt die Meldung neutral
+  «Falls die Adresse angemeldet war, ist sie jetzt abgemeldet» - ob es die
+  Adresse in Brevo gab, lässt sich von hier aus nicht wissen. Ohne JavaScript
+  geht das Formular normal an Brevo (Brevos eigene, dreisprachige Meldung).
+  ============================================================================
+*/ -}}
+{{- with hugo.Data.newsletter.abmelden }}
+<form class="contact-form newsletter-abmelden-form" action="{{ . }}" method="POST">
+  <div>
+    <label for="nl-ab-email">{{ i18n "newsletter_form_email" }}</label>
+    <input type="email" name="EMAIL" id="nl-ab-email" autocomplete="email" placeholder="{{ i18n "newsletter_form_platzhalter" }}" required>
+  </div>
+  <div class="visually-hidden-field" aria-hidden="true">
+    <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off">
+  </div>
+  <input type="hidden" name="locale" value="de">
+
+  <button type="submit" class="btn btn-primary">{{ i18n "newsletter_abmelden_senden" }}</button>
+
+  <div class="form-success" role="status" tabindex="-1" hidden>
+    <strong>{{ i18n "newsletter_abmelden_danke" }}</strong>
+    <p>{{ i18n "newsletter_abmelden_danke_text" }}</p>
+  </div>
+  <div class="form-error" role="alert" tabindex="-1" hidden>
+    <strong>{{ i18n "experience_form_error_heading" }}</strong>
+    <p>{{ i18n "newsletter_abmelden_fehler" }}</p>
+  </div>
+</form>
+<script>
+(function(){
+  var form = document.querySelector('form.newsletter-abmelden-form');
+  if(!form || !window.fetch || !window.URLSearchParams) return;
+  var success = form.querySelector('.form-success');
+  var error = form.querySelector('.form-error');
+  var knopf = form.querySelector('button[type="submit"]');
+  var knopfText = knopf.textContent;
+  form.setAttribute('novalidate', '');
+  form.addEventListener('submit', function(evt){
+    evt.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    var daten = new URLSearchParams(new FormData(form));
+    var abbruch = window.AbortController ? new AbortController() : null;
+    var uhr = setTimeout(function(){ if(abbruch) abbruch.abort(); }, 20000);
+    error.hidden = true;
+    knopf.disabled = true;
+    knopf.textContent = {{ i18n "experience_form_sending" }};
+    fetch(form.action, { method: 'POST', mode: 'no-cors', body: daten, signal: abbruch ? abbruch.signal : undefined })
+      .then(function(){
+        form.querySelectorAll('input, button').forEach(function(el){ el.disabled = true; });
+        knopf.textContent = knopfText;
+        success.hidden = false;
+        success.focus();
+      })
+      .catch(function(){
+        knopf.disabled = false;
+        knopf.textContent = knopfText;
+        error.hidden = false;
+        error.focus();
+      })
+      .then(function(){ clearTimeout(uhr); });
+  });
+})();
+</script>
+{{- end }}

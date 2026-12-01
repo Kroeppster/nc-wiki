@@ -68,7 +68,7 @@ Für die Anmeldung nutzen wir das Verfahren der doppelten Bestätigung (Double-O
 
 Versand und Verwaltung der Adressen übernimmt der Dienstleister Brevo, siehe Abschnitt «Dienste von Dritten» unten. Brevo erfasst dabei, ob ein Newsletter geöffnet und welche Links darin angeklickt werden (Öffnungs- und Klickstatistik).
 
-Sie können Ihre Einwilligung jederzeit widerrufen: über den Abmeldelink in jedem Newsletter oder per E-Mail an info@nc-wiki.ch. Danach erhalten Sie keinen Newsletter mehr. Auf Wunsch löschen wir Ihre Adresse vollständig.
+Sie können Ihre Einwilligung jederzeit widerrufen: über den Abmeldelink in jedem Newsletter, über das Formular auf der Seite «Newsletter abmelden» oder per E-Mail an info@nc-wiki.ch. Danach erhalten Sie keinen Newsletter mehr. Auf Wunsch löschen wir Ihre Adresse vollständig.
 
 ## Auswertung per Foto
 

@@ -1,5 +1,6 @@
 ---
 newsletter_seite: true
+newsletter_abmelden_form: true
 title: "Annullare l'iscrizione alla newsletter"
 description: "Come annullare l'iscrizione alla newsletter di NCWiki."
 menu:
@@ -9,6 +10,6 @@ menu:
     weight: 2
 ---
 
-In fondo a ogni newsletter trovi un link per disiscriverti. Tramite questo link ti disiscrivi direttamente; dopodiché non riceverai più la nostra newsletter.
+Inserisci qui sotto il tuo indirizzo e-mail per disiscriverti dalla nostra newsletter – in tutte le lingue in una volta. Puoi anche cliccare sul link di disiscrizione in fondo a una newsletter.
 
-Se non funziona o non hai una newsletter a portata di mano, scrivici a info@nc-wiki.ch. Ti disiscriveremo noi. Se desideri che cancelliamo completamente il tuo indirizzo, scrivici pure.
+Se non funziona, scrivici a info@nc-wiki.ch. Ti disiscriveremo noi. Se desideri che cancelliamo completamente il tuo indirizzo, scrivici pure.

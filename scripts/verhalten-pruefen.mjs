@@ -467,6 +467,30 @@ for (const [lang, vorsatz] of [['de',''],['fr','/fr'],['it','/it']]) {
   pruef(`Newsletter ${lang}: keine JS-Fehler`, js.length===0, js.join(' | '));
   await ctx.close();
 }
+console.log('\n=== Newsletter: Abmeldung an Brevo (ein Formular fuer alle Sprachen) ===');
+for (const [lang, vorsatz] of [['de',''],['fr','/fr'],['it','/it']]) {
+  const {ctx,p,js}=await neu();
+  let gesendet=null, ziel=null;
+  await p.route(/^https:\/\/[^/]*sibforms\.com\//, r=>{ gesendet=r.request().postData(); ziel=r.request().url(); r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><p>ok</p>'}); });
+  await p.goto(B+vorsatz+'/newsletter-abmelden/',{waitUntil:'networkidle'});
+  const f=await p.$('form.newsletter-abmelden-form');
+  pruef(`Abmelden ${lang}: Formular vorhanden`, !!f);
+  if(f){
+    const action = await f.getAttribute('action');
+    await p.click('form.newsletter-abmelden-form [type=submit]').catch(()=>{});
+    await p.waitForTimeout(400);
+    pruef(`Abmelden ${lang}: leer wird nicht gesendet`, gesendet===null);
+    await p.fill('#nl-ab-email','test@example.org');
+    await p.click('form.newsletter-abmelden-form [type=submit]');
+    await p.waitForSelector('form.newsletter-abmelden-form .form-success:not([hidden])',{timeout:5000}).catch(()=>{});
+    const felder = new URLSearchParams(gesendet||'');
+    pruef(`Abmelden ${lang}: an das Brevo-Abmeldeformular gesendet`, ziel===action && /sibforms\.com/.test(String(ziel)), String(ziel).slice(0,60));
+    pruef(`Abmelden ${lang}: Feld EMAIL, Falle leer`, felder.get('EMAIL')==='test@example.org' && felder.get('email_address_check')==='', String(gesendet).slice(0,90));
+    pruef(`Abmelden ${lang}: Meldung sichtbar`, await p.isVisible('form.newsletter-abmelden-form .form-success'));
+  }
+  pruef(`Abmelden ${lang}: keine JS-Fehler`, js.length===0, js.join(' | '));
+  await ctx.close();
+}
 {
   const {ctx,p}=await neu();
   await p.route(/^https:\/\/[^/]*sibforms\.com\//, r=>r.abort());
