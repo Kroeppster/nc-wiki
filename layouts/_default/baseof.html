@@ -28,9 +28,11 @@
 <a class="skip-link" href="#main">{{ i18n "skip_to_content" }}</a>
 
 {{/* Hinweis-Popup beim Öffnen der Seite (siehe layouts/partials/
-     alpha-notice.html) - aktuell ein Warnhinweis, dass die Website noch
-     eine unfertige Alpha-Version ist. */}}
-{{ partial "alpha-notice.html" . }}
+     alpha-notice.html), nur wenn hinweis_fenster in hugo.toml auf true
+     steht. Bis Dezember 2026 der Warnhinweis «Alpha-Version»; vor der
+     Veröffentlichung ausgeschaltet. Der Text (i18n alpha_notice_...) bleibt
+     für eine spätere Ankündigung stehen. */}}
+{{ if site.Params.hinweis_fenster }}{{ partial "alpha-notice.html" . }}{{ end }}
 
 {{/* Kopfzeile mit Logo, Hauptmenü, Suche, Hell/Dunkel-Umschalter und Sprachwahl */}}
 {{ partial "header.html" . }}

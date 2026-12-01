@@ -57,6 +57,11 @@ enableRobotsTXT = true
   # Newsletter vorübergehend auszublenden.
   newsletter_url = '/newsletter-einschreiben/'
 
+  # Hinweis-Fenster beim ersten Besuch (layouts/partials/alpha-notice.html,
+  # Text in i18n/*.yaml unter alpha_notice_...). true = erscheint einmal pro
+  # Browser, false = aus. Bis Dezember 2026 stand dort «Alpha-Version».
+  hinweis_fenster = false
+
   # Datum und Uhrzeit des nächsten EMS-Prüfungstermins, für die Countdown-Uhr
   # auf der Startseite (siehe layouts/index.html und das Countdown-Skript in
   # layouts/partials/footer.html). Format: JJJJ-MM-TTTHH:MM:SS+ZZ:ZZ
