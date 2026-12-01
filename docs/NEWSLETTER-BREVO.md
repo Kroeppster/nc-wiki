@@ -22,10 +22,11 @@ Abhaken, was erledigt ist (direkt in dieser Datei auf GitHub, Stift-Symbol):
   info@nc-wiki.ch, signiert von nc-wiki.ch, im Posteingang.
 - [x] 3. Drei Listen angelegt (DE, FR, IT)
 - [x] 4. Drei Anmeldeformulare angelegt (mit doppelter Bestätigung und Weiterleitung)
-- [x] 5. Einbau auf der Website – live seit November 2026 (Test mit eigener Adresse
-  erfolgreich). Offen: Weiterleitung nach der Bestätigung in allen drei Brevo-Formularen
-  eintragen (Schritt 4.4), sonst zeigt Brevo nach dem Klick seine eigene Seite
-- [ ] 6. Abmeldeseite geprüft
+- [x] 5. Einbau auf der Website – live seit November 2026; Weiterleitung nach der
+  Bestätigung in allen drei Formularen eingetragen (Dezember 2026, getestet). Nach dem
+  Umzug auf nc-wiki.ch die drei Adressen in Brevo anpassen.
+- [x] 6. Abmelden geprüft (Dezember 2026): Formular auf der Seite «Abmelden» setzt den
+  Kontakt in Brevo auf «Geblocklistet: E-Mail»
 - [ ] 7. Erster Newsletter verschickt
 
 Die drei Formular-Adressen (`…sibforms.com/serve/…`) stehen in **`data/newsletter.yaml`**
