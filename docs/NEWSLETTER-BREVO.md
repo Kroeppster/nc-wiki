@@ -16,9 +16,10 @@ Für Schritt 2 braucht es die Person mit Zugang zur Domain nc-wiki.ch.
 Abhaken, was erledigt ist (direkt in dieser Datei auf GitHub, Stift-Symbol):
 
 - [x] 1. Konto angelegt (mit info@nc-wiki.ch)
-- [x] 2. Absender und Domain bestätigt (November 2026: Absender info@nc-wiki.ch verifiziert,
-  Domain nc-wiki.ch authentifiziert mit DKIM und DMARC, im automatischen Modus von Brevo;
-  ohne gebrandete Link-Subdomain)
+- [x] 2. Absender und Domain bestätigt (Dezember 2026: Absender info@nc-wiki.ch verifiziert;
+  Brevo-Code und DKIM von Hand im DNS bei **Servertown** eingetragen, bestehendes DMARC
+  und SPF unverändert; ohne gebrandete Link-Subdomain). Test: Mails kommen von
+  info@nc-wiki.ch, signiert von nc-wiki.ch, im Posteingang.
 - [x] 3. Drei Listen angelegt (DE, FR, IT)
 - [x] 4. Drei Anmeldeformulare angelegt (mit doppelter Bestätigung und Weiterleitung)
 - [x] 5. Einbau auf der Website – live seit November 2026 (Test mit eigener Adresse
@@ -71,19 +72,25 @@ Ohne diesen Schritt landen die Mails oft im Spam.
 2. **Domains**: `nc-wiki.ch` hinzufügen und **Authentifizieren** wählen.
 3. Brevo zeigt 2–4 DNS-Einträge an (Brevo-Code, DKIM, DMARC). Die Person mit Domain-Zugang
    trägt sie beim Anbieter der Domain ein (dort, wo nc-wiki.ch registriert ist).
-   Einfacher: den **automatischen Modus** wählen – Brevo trägt die Einträge dann selbst beim
-   Anbieter ein (so gemacht im November 2026). Die gebrandete Link-Subdomain, die Brevo
-   dabei anbietet, ist freiwillig (übersprungen).
+   **Wo:** Das DNS von nc-wiki.ch liegt bei **Servertown** (Plesk: Websites & Domains →
+   nc-wiki.ch → DNS → «Eintrag hinzufügen»), die Domain selbst ist bei Hostpoint
+   registriert. Der **automatische Modus** von Brevo meldet sich beim Registrar (Hostpoint)
+   an und legt die Einträge dort an – wo sie nicht wirken (November 2026 so passiert). Darum
+   von Hand bei Servertown eintragen: TXT `brevo-code:…` (Name leer) und die CNAME
+   `brevo1._domainkey` / `brevo2._domainkey`. Die Plesk-Warnung «wird nicht in den A- oder
+   AAAA-Eintrag aufgelöst» bei den DKIM-CNAME ist normal. Bestehendes `_dmarc` und
+   `v=spf1` nicht ändern, keinen zweiten DMARC anlegen. Die gebrandete Link-Subdomain ist
+   freiwillig (übersprungen).
 4. Nach einigen Minuten bis Stunden in Brevo auf **Überprüfen** klicken, bis alles grün ist.
 5. Solange Brevo die Domain für den Versand noch nicht als authentifiziert führt, gehen
    Mails mit einer Ersatzadresse wie `info@12725095.brevosend.com` raus («Antwort an»
    bleibt info@nc-wiki.ch). Grund ist der DMARC-Eintrag: Er verlangt signierte Mails von
-   `@nc-wiki.ch`. Gleich nach dem Bestätigen kann die Domain-Übersicht schon grün sein,
-   während die Absenderwahl noch meldet «… da deine DMARC-Richtlinie die
-   Authentifizierung der Absenderdomäne erfordert» (November 2026 so gesehen). Dann einige
-   Stunden warten, erneut **Überprüfen**, danach in den Vorlagen der Bestätigungsmails den
-   Absender `NCWiki <info@nc-wiki.ch>` aus der Liste wählen und neu testen. Hält es länger
-   an: Brevo-Support. Ersten Newsletter erst verschicken, wenn die Meldung weg ist.
+   `@nc-wiki.ch`. Die Domain-Übersicht kann dabei schon grün sein, während die Absenderwahl
+   noch meldet «… da deine DMARC-Richtlinie die Authentifizierung der Absenderdomäne
+   erfordert» – im November 2026, weil die Einträge am falschen Ort (Hostpoint) lagen. Nach
+   dem Eintragen bei Servertown war es nach wenigen Minuten in Ordnung. Danach in den
+   Vorlagen der Bestätigungsmails den Absender `NCWiki <info@nc-wiki.ch>` aus der Liste
+   wählen und neu testen.
 
 Weitere Absender lassen sich jederzeit hinzufügen oder entfernen; Login, Listen und
 Abonnent\*innen bleiben davon unberührt.
