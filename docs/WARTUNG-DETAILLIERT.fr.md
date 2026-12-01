@@ -1243,6 +1243,7 @@ vraie erreur connue et supprimer les fausses alertes – sinon plus personne ne 
 | Service | Pour quoi |
 | --- | --- |
 | GitHub Pages / Actions | hébergement et automatisation. Le passage à `nc-wiki.ch` est préparé mais pas actif (pas de `CNAME`, DNS pas modifié). |
+| Domaine `nc-wiki.ch` | Enregistré chez **Hostpoint**, DNS (serveurs de noms) chez **Servertown** – modifier donc les entrées DNS (site, Brevo, mail) chez Servertown, pas dans le panneau Hostpoint. Entrées Brevo (DKIM, DMARC) depuis décembre 2026 ; ne rien y supprimer. |
 | Formspree | formulaires ([13](#13-formulaires)) |
 | Pages CMS | éditeur web ([4](#4-éditeur-web-pages-cms-en-détail)) |
 | Pagefind | recherche, tourne entièrement dans le navigateur |

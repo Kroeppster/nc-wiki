@@ -1213,6 +1213,7 @@ Fehler testen und Fehlalarme abschalten – sonst liest sie bald niemand mehr.
 | Dienst | Wofür |
 | --- | --- |
 | GitHub Pages / Actions | Hosting und Automatisierung. Umzug auf `nc-wiki.ch` ist vorbereitet, aber nicht aktiv (keine `CNAME`, DNS nicht umgestellt). |
+| Domain `nc-wiki.ch` | Registriert bei **Hostpoint**, DNS (Nameserver) bei **Servertown** – DNS-Einträge (Website, Brevo, Mail) also bei Servertown ändern, nicht im Hostpoint-Panel. Brevo-Einträge (DKIM, DMARC) seit Dezember 2026; dort nichts löschen. |
 | Formspree | Formulare ([13](#13-formulare)) |
 | Pages CMS | Web-Editor ([4](#4-web-editor-pages-cms-im-detail)) |
 | Pagefind | Suche, läuft ganz im Browser |

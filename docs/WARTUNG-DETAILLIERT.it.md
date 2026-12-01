@@ -1218,6 +1218,7 @@ noto, e togliere i falsi allarmi – altrimenti presto nessuno la legge più.
 | Servizio | Per cosa |
 | --- | --- |
 | GitHub Pages / Actions | hosting e automazione. Il passaggio a `nc-wiki.ch` è preparato ma non attivo (nessun `CNAME`, DNS non cambiato). |
+| Dominio `nc-wiki.ch` | Registrato presso **Hostpoint**, DNS (nameserver) presso **Servertown** – modificare quindi le voci DNS (sito, Brevo, mail) presso Servertown, non nel pannello Hostpoint. Voci Brevo (DKIM, DMARC) da dicembre 2026; non eliminarle. |
 | Formspree | moduli ([13](#13-moduli)) |
 | Pages CMS | editor web ([4](#4-editor-web-pages-cms-nel-dettaglio)) |
 | Pagefind | ricerca, gira tutta nel browser |
