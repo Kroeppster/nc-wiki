@@ -15,7 +15,11 @@
  *      Ueber 20 Sets (360 Aufgaben), dazu die Verteilung der Loesungen A-E.
  *   3. BEDIENUNG in DE/FR/IT: Set erzeugen, Bilder da, Antworten waehlen,
  *      Auswertung zaehlt richtig, Druck baut Heft + Antwortbogen + Loesungen.
- *   4. Keine JavaScript-Fehler.
+ *   4. STUFEN UND BAUARTEN: leicht/mittel/schwer erzeugen je ein Set; alle
+ *      sechs Bauarten kommen vor, «schwer» nie eine Antwort, die sich
+ *      aufhebt; jede falsche Antwort sieht am Objekt nachgerechnet sichtbar
+ *      anders aus als die richtige (keine Symmetrie-Doppeldeutigkeit).
+ *   5. Keine JavaScript-Fehler.
  * ============================================================================
  */
 import pw from './playwright.mjs';
@@ -96,6 +100,46 @@ console.log('\n=== Genau eine Loesung je Aufgabe (20 Sets) ===');
   pruef(`${aufgaben} Aufgaben: je genau eine richtige Antwort, Bilder da`, aufgaben === 360 && fehler.length === 0, fehler.slice(0, 5).join(' | '));
   const anteile = Object.values(zaehler).map(n => n / aufgaben);
   pruef('Loesungen ungefaehr gleich auf A-E verteilt (je 12-28 %)', anteile.every(a => a > 0.12 && a < 0.28), JSON.stringify(zaehler));
+  pruef('keine JS-Fehler', js.length === 0, js.join(' | '));
+  await ctx.close();
+}
+
+console.log('\n=== Stufen, Bauarten, keine gleich aussehenden Antworten ===');
+{
+  const { ctx, p, js } = await neu();
+  await p.goto(B + '/alpha/', { waitUntil: 'networkidle' });
+  await p.fill('#rg-zeit', '0');
+  const arten = {};
+  for (const stufe of ['leicht', 'mittel', 'schwer']){
+    const fehler = [];
+    for (let s = 1; s <= 4; s++){
+      await p.selectOption('#rg-stufe', stufe);
+      await p.evaluate(n => { window.NCWikiRaumStart = n; }, s * 104729 + stufe.length);
+      await p.click('#rg-los');
+      await p.waitForSelector('#rg-phase:not([hidden])', { timeout: 120000 });
+      const r = await p.evaluate(stufe => {
+        const D = window.NCWikiRaumDebug, EINS = [[1,0,0],[0,1,0],[0,0,1]], f = [], arten = [];
+        const proben = []; let z = 12345;
+        const zz = () => { z ^= z << 13; z ^= z >>> 17; z ^= z << 5; return ((z >>> 0) % 100000) / 100000; };
+        for (let i = 0; i < 1500; i++){ const q = [zz()*2-1, zz()*2-1, zz()*2-1]; if (q[0]*q[0]+q[1]*q[1]+q[2]*q[2] <= 1) proben.push(q); }
+        D.set.forEach((a, n) => {
+          arten.push(a.objekt.art);
+          const ziel = D.folge(a.optionen[D.BST.indexOf(a.loesung)]), L = a.lage, T = D.transp;
+          const abst = X => D.unterschied(a.objekt, D.mal(T(L), D.mal(T(ziel), D.mal(X, L))), proben);
+          if (abst(EINS) < 0.025) f.push(`${n + 1}: nachher fast wie vorher`);
+          a.optionen.forEach(o => { if (!D.gleich(D.folge(o), ziel) && abst(D.folge(o)) < 0.025) f.push(`${n + 1}: ${o.join('')} sieht gleich aus wie die Loesung`); });
+          if (stufe === 'schwer' && a.optionen.some(o => D.gleich(D.folge(o), EINS))) f.push(`${n + 1}: schwer mit Antwort, die sich aufhebt`);
+          if (a.optionen.filter(o => D.gleich(D.folge(o), ziel)).length !== 1) f.push(`${n + 1}: nicht genau eine Loesung`);
+        });
+        return { f, arten };
+      }, stufe);
+      r.arten.forEach(a => { arten[a] = (arten[a] || 0) + 1; });
+      fehler.push(...r.f);
+      await p.click('#rg-fertig'); await p.click('#rg-nochmal');
+    }
+    pruef(`${stufe}: 72 Aufgaben, je genau eine Loesung, keine gleich aussehende Antwort`, fehler.length === 0, fehler.slice(0, 5).join(' | '));
+  }
+  pruef('alle sechs Bauarten kommen vor', ['schlauch', 'kristall', 'ringe', 'molekuel', 'kloetze', 'spritzer'].every(a => arten[a] > 0), JSON.stringify(arten));
   pruef('keine JS-Fehler', js.length === 0, js.join(' | '));
   await ctx.close();
 }

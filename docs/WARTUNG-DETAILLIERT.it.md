@@ -938,7 +938,9 @@ Attualmente: generatore di figure, generatore di fatti, «Antwortbogen auswerten
 
 **Generatore Oggetti nello spazio** (blocco `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
 script `assets/js/bausteine/raum-generator.js`, leggere l'intestazione): genera esercizi con un cubo di
-vetro e un oggetto costruito a caso (tubo, sfere, blocchi). Le immagini sono disegnate nel browser da
+vetro e un oggetto costruito a caso fra sei tipi (tubo, cristallo, anelli, molecola, blocchi,
+schizzo) su tre livelli (`STUFEN` nello script). Un controllo di somiglianza ricalcola ogni oggetto e
+scarta le risposte sbagliate che, per simmetria, sembrerebbero uguali a quella giusta. Le immagini sono disegnate nel browser da
 uno shader WebGL proprio, senza libreria 3D. Le frecce sono definite come nelle istruzioni del
 quaderno (→ la faccia sinistra viene davanti, ← la destra, ↓ quella in alto, ↑ quella in basso); per
 esercizio una sola risposta porta alla vista di destra, al massimo una risposta si annulla (→ ← ecc.).

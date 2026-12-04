@@ -956,7 +956,9 @@ Actuellement : générateur de figures, générateur de faits, « Antwortbogen a
 
 **Générateur Objets dans l'espace** (bloc `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
 script `assets/js/bausteine/raum-generator.js`, lire l'en-tête) : génère des exercices avec un cube de
-verre et un objet construit au hasard (tube, sphères, blocs). Les images sont dessinées dans le
+verre et un objet construit au hasard parmi six types (tube, cristal, anneaux, molécule, blocs,
+éclaboussure) sur trois niveaux (`STUFEN` dans le script). Un contrôle de ressemblance recalcule chaque
+objet et écarte les mauvaises réponses qui, par symétrie, sembleraient identiques à la bonne. Les images sont dessinées dans le
 navigateur par un shader WebGL maison, sans bibliothèque 3D. Les flèches sont définies comme dans les
 instructions du cahier (→ la face gauche vient devant, ← la droite, ↓ celle du haut, ↑ celle du bas) ;
 par exercice, une seule réponse mène à la vue de droite, au plus une réponse s'annule (→ ← etc.).

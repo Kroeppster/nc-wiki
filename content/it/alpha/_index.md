@@ -40,7 +40,11 @@ lern-generator
 Genera nuovi esercizi per «Oggetti nello spazio»: un cubo trasparente che
 contiene un oggetto, a sinistra la posizione di partenza, a destra dopo due
 movimenti, con cinque combinazioni di frecce di cui una sola è giusta. Le
-immagini vengono create direttamente nel browser, ogni gruppo è nuovo. Sullo
+immagini vengono create direttamente nel browser, ogni gruppo è nuovo. Sei tipi
+di oggetti (tubo, cristallo con punte, anelli intrecciati, molecola, blocchi,
+schizzo) e tre livelli: «facile» con un blocco ben visibile e risposte
+sbagliate semplici, «difficile» con anelli, molecole e schizzi e risposte
+sbagliate vicine a quella giusta. Sullo
 schermo con cronometro e valutazione, stampato come una serie di esercizi con
 foglio delle risposte e soluzioni.
 

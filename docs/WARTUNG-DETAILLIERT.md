@@ -933,12 +933,15 @@ Aktuell dort: Figuren-Generator, Fakten-Generator, «Antwortbogen auswerten», �
 
 **Objekte-im-Raum-Generator** (Baustein `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
 Skript `assets/js/bausteine/raum-generator.js`, Kommentarkopf lesen): würfelt Aufgaben mit einem
-Glaswürfel und einem zufällig gebauten Objekt (Schlauch, Kugeln, Klötze). Die Bilder zeichnet ein
+Glaswürfel und einem zufällig gebauten Objekt aus sechs Bauarten (Schlauch, Kristall, Ringe, Molekül, Klötze,
+Spritzer) in drei Stufen (`STUFEN` im Skript: welche Bauarten, wie nahe die falschen Antworten liegen).
+Eine Ähnlichkeitsprüfung rechnet jedes Objekt nach und verwirft falsche Antworten, die wegen
+Symmetrie gleich aussähen wie die richtige. Die Bilder zeichnet ein
 eigener WebGL-Shader im Browser, ohne 3D-Bibliothek. Die Pfeile sind wie in der Anleitung des
 Testhefts definiert (→ die linke Seite kommt nach vorne, ← die rechte, ↓ die obere, ↑ die untere);
 je Aufgabe führt genau eine Antwort zur rechten Ansicht, höchstens eine Antwort hebt sich auf
 (→ ← usw.). Prüfung: `scripts/raum-generator-pruefen.mjs` (Richtung der Pfeile an einer Testkugel,
-360 Aufgaben auf genau eine Lösung, Bedienung und Druck in DE/FR/IT).
+360 Aufgaben auf genau eine Lösung, jede Stufe, alle Bauarten, keine gleich aussehende Antwort, Bedienung und Druck in DE/FR/IT).
 Ist sie freigegeben, wandert der Baustein auf die echte Seite.
 
 ### Antwortbogen auswerten
