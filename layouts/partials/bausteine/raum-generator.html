@@ -1,0 +1,53 @@
+{{- /*
+  ============================================================================
+  OBJEKTE-IM-RAUM-GENERATOR (Alpha)  -  ```baustein raum-generator```
+  ============================================================================
+  Wuerfelt Aufgaben wie im Untertest «Objekte im Raum»: ein durchsichtiger
+  Wuerfel mit einem Objekt, links die Ausgangslage, rechts nach zwei
+  Bewegungen (Drehen → ←, Kippen ↓ ↑), dazu fuenf Antworten aus je zwei
+  Pfeilen, genau eine richtig. Am Bildschirm mit Uhr und Auswertung, gedruckt
+  als Testheft (drei Aufgaben je Seite) mit Antwortbogen und Loesungen.
+
+  DIE BILDER entstehen im Browser mit einem eigenen kleinen WebGL-Shader
+  (Raymarching einer Abstandsfunktion), ohne 3D-Bibliothek - siehe
+  assets/js/bausteine/raum-generator.js. Ohne WebGL eine Meldung statt Bilder.
+
+  DIE BEWEGUNGEN sind wie in der Anleitung des Testhefts definiert
+  (Buchstabenwuerfel): → die linke Seite kommt nach vorne, ← die rechte,
+  ↓ die obere, ↑ die untere. Pruefung: scripts/raum-generator-pruefen.mjs.
+
+  KEINE LEERZEILEN IN DER AUSGABE (Goldmark beendet den HTML-Block sonst).
+  ============================================================================
+*/ -}}
+{{- partial "bausteine/ems-heft.html" . }}
+<div class="fg rg" id="rg-wurzel" data-pagefind-ignore>
+<div class="fg-start" id="rg-start">
+<p class="note">{{ i18n "rg_beta" }}</p>
+<p class="fg-intro">{{ i18n "rg_intro" }}</p>
+<div class="fg-regler">
+<label>{{ i18n "rg_anzahl" }} <input type="number" id="rg-anzahl" min="1" max="30" value="18"></label>
+<label>{{ i18n "rg_zeit" }} <input type="number" id="rg-zeit" min="0" max="60" value="10"> {{ i18n "fg_minuten" }}</label>
+</div>
+<p class="fg-fehler" id="rg-fehler" hidden></p>
+<div class="fg-knoepfe">
+<button type="button" class="btn btn-primary" id="rg-los">{{ i18n "fg_starten" }}</button>
+<button type="button" class="btn btn-ghost" id="rg-drucken">{{ i18n "fg_drucken" }}</button>
+</div>
+<p class="fg-hinweis">{{ i18n "rg_drucken_hinweis" }}</p>
+</div>
+<div class="fg-phase" id="rg-phase" hidden>
+<div class="fg-kopf"><h3 id="rg-phase-titel" tabindex="-1">{{ i18n "rg_titel" }}</h3><p class="fg-uhr" id="rg-uhr">--:--</p></div>
+<div class="rg-aufgaben" id="rg-aufgaben"></div>
+<button type="button" class="btn btn-primary" id="rg-fertig">{{ i18n "fg_auswerten" }}</button>
+</div>
+<div class="fg-phase" id="rg-ergebnis" hidden>
+<div class="fg-kopf"><h3 id="rg-ergebnis-titel" tabindex="-1">{{ i18n "fg_phase_ergebnis" }}</h3><p class="fg-punkte" id="rg-punkte"></p></div>
+<div class="rg-aufgaben" id="rg-loesungen"></div>
+<div class="fg-knoepfe">
+<button type="button" class="btn btn-primary" id="rg-nochmal">{{ i18n "fg_nochmal" }}</button>
+<button type="button" class="btn btn-ghost" id="rg-drucken-dieses">{{ i18n "fg_drucken_dieses" }}</button>
+</div>
+</div>
+</div>
+{{- $js := resources.Get "js/bausteine/raum-generator.js" | resources.ExecuteAsTemplate (printf "js/bausteine/raum-generator.%s.js" .Site.Language.Lang) . | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

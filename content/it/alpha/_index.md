@@ -35,6 +35,24 @@ stampa: foglio delle risposte e soluzioni sembrano quelli del fascicolo del test
 lern-generator
 ```
 
+## Oggetti nello spazio (generatore)
+
+Genera nuovi esercizi per «Oggetti nello spazio»: un cubo trasparente che
+contiene un oggetto, a sinistra la posizione di partenza, a destra dopo due
+movimenti, con cinque combinazioni di frecce di cui una sola è giusta. Le
+immagini vengono create direttamente nel browser, ogni gruppo è nuovo. Sullo
+schermo con cronometro e valutazione, stampato come una serie di esercizi con
+foglio delle risposte e soluzioni.
+
+Da valutare: **gli esercizi sono risolvibili e realistici?** Si vede l'oggetto
+abbastanza bene per riconoscerne la posizione? Gli esercizi sono troppo facili
+o troppo difficili rispetto alle nostre serie? La soluzione è sempre giusta – e
+ci sono esercizi in cui due risposte sembrano uguali?
+
+```baustein
+raum-generator
+```
+
 ## Valutare il foglio delle risposte
 
 Chi ha risolto a casa su carta una simulazione del test fotografa il foglio delle

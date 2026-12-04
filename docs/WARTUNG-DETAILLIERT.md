@@ -929,7 +929,16 @@ Buchstaben im Schwerpunkt, Logo als Figur mitgemessen).
 
 `content/de/alpha/` ist die Werkbank für neue Funktionen: passwortgeschützt, nirgends
 verlinkt, in allen drei Sprachen (`content/de|fr|it/alpha/`). Pro Funktion ein Abschnitt, der sagt, was zu beurteilen ist.
-Aktuell dort: Figuren-Generator, Fakten-Generator, «Antwortbogen auswerten» und «Konzentrationstest auswerten».
+Aktuell dort: Figuren-Generator, Fakten-Generator, «Antwortbogen auswerten», «Konzentrationstest auswerten» und der Generator für «Objekte im Raum».
+
+**Objekte-im-Raum-Generator** (Baustein `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
+Skript `assets/js/bausteine/raum-generator.js`, Kommentarkopf lesen): würfelt Aufgaben mit einem
+Glaswürfel und einem zufällig gebauten Objekt (Schlauch, Kugeln, Klötze). Die Bilder zeichnet ein
+eigener WebGL-Shader im Browser, ohne 3D-Bibliothek. Die Pfeile sind wie in der Anleitung des
+Testhefts definiert (→ die linke Seite kommt nach vorne, ← die rechte, ↓ die obere, ↑ die untere);
+je Aufgabe führt genau eine Antwort zur rechten Ansicht, höchstens eine Antwort hebt sich auf
+(→ ← usw.). Prüfung: `scripts/raum-generator-pruefen.mjs` (Richtung der Pfeile an einer Testkugel,
+360 Aufgaben auf genau eine Lösung, Bedienung und Druck in DE/FR/IT).
 Ist sie freigegeben, wandert der Baustein auf die echte Seite.
 
 ### Antwortbogen auswerten
@@ -1192,6 +1201,7 @@ npx pagefind --site public && node scripts/verhalten-pruefen.mjs     # Bedienung
 node scripts/fakten-generator-pruefen.mjs                            # 150 Sets + PDF
 node scripts/fakten-generator-sprachen-pruefen.mjs                    # FR/IT-Sets + Druck
 node scripts/figuren-generator-pruefen.mjs                           # 12 Sets + PDF
+node scripts/raum-generator-pruefen.mjs                              # Objekte im Raum: Pfeile, Lösungen, Druck
 python3 scripts/antwortbogen-testbilder.py /tmp/ab && node scripts/antwortbogen-pruefen.mjs /tmp/ab  # Antwortbogen-Fotos
 python3 scripts/konztest-testbilder.py /tmp/kt && node scripts/konztest-pruefen.mjs /tmp/kt              # Konztest-Fotos
 ADRESSE=http://127.0.0.1:8123/fr node scripts/antwortbogen-pruefen.mjs /tmp/ab        # (fr/it: dieselben Prüfungen)

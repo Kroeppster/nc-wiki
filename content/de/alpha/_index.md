@@ -32,6 +32,23 @@ Sehen Antwortbogen und Lösungen aus wie im Testheft?
 lern-generator
 ```
 
+## Objekte im Raum (Generator)
+
+Würfelt neue Aufgaben für «Objekte im Raum»: ein durchsichtiger Würfel mit einem
+Objekt, links die Ausgangslage, rechts nach zwei Bewegungen, dazu fünf
+Pfeilfolgen, genau eine richtig. Die Bilder entstehen direkt im Browser, jedes
+Set ist neu. Am Bildschirm mit Uhr und Auswertung, gedruckt wie eine
+Übungsserie mit Antwortbogen und Lösungen.
+
+Zu beurteilen: **Sind die Aufgaben lösbar und realistisch?** Sieht man das
+Objekt gut genug, um die Lage zu erkennen? Sind die Aufgaben zu leicht oder zu
+schwer im Vergleich zu unseren Serien? Stimmt die Lösung immer – und gibt es
+Aufgaben, bei denen zwei Antworten gleich aussehen?
+
+```baustein
+raum-generator
+```
+
 ## Antwortbogen auswerten
 
 Wer eine Testsimulation zu Hause auf Papier gelöst hat, fotografiert den

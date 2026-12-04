@@ -37,6 +37,24 @@ le corrigé ressemblent-ils à ceux du cahier de test ?
 lern-generator
 ```
 
+## Objets dans l'espace (générateur)
+
+Génère de nouveaux exercices pour « Objets dans l'espace » : un cube transparent
+contenant un objet, à gauche la position de départ, à droite après deux
+mouvements, avec cinq combinaisons de flèches dont une seule est juste. Les
+images sont créées directement dans le navigateur, chaque jeu est nouveau. À
+l'écran avec chronomètre et évaluation, imprimé comme une série d'exercices
+avec feuille de réponses et solutions.
+
+À évaluer : **les exercices sont-ils faisables et réalistes ?** Voit-on assez
+bien l'objet pour reconnaître sa position ? Les exercices sont-ils trop faciles
+ou trop difficiles par rapport à nos séries ? La solution est-elle toujours
+juste – et y a-t-il des exercices où deux réponses semblent identiques ?
+
+```baustein
+raum-generator
+```
+
 ## Évaluer une feuille de réponses
 
 Qui a résolu une simulation de test à la maison sur papier photographie la

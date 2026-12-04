@@ -952,7 +952,15 @@ lettres au centre de gravité, logo mesuré comme figure).
 `content/de/alpha/` est l'établi des nouvelles fonctions : protégée par mot de passe, liée
 nulle part, dans les trois langues (`content/de|fr|it/alpha/`). Une section par fonction, qui dit ce qu'il faut
 évaluer. Une fois validée, le bloc passe sur la vraie page.
-Actuellement : générateur de figures, générateur de faits, « Antwortbogen auswerten » et « Konzentrationstest auswerten ».
+Actuellement : générateur de figures, générateur de faits, « Antwortbogen auswerten », « Konzentrationstest auswerten » et le générateur « Objets dans l'espace ».
+
+**Générateur Objets dans l'espace** (bloc `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
+script `assets/js/bausteine/raum-generator.js`, lire l'en-tête) : génère des exercices avec un cube de
+verre et un objet construit au hasard (tube, sphères, blocs). Les images sont dessinées dans le
+navigateur par un shader WebGL maison, sans bibliothèque 3D. Les flèches sont définies comme dans les
+instructions du cahier (→ la face gauche vient devant, ← la droite, ↓ celle du haut, ↑ celle du bas) ;
+par exercice, une seule réponse mène à la vue de droite, au plus une réponse s'annule (→ ← etc.).
+Vérification : `scripts/raum-generator-pruefen.mjs`.
 
 ### Évaluer la feuille de réponses (Alpha)
 
@@ -1222,6 +1230,7 @@ npx pagefind --site public && node scripts/verhalten-pruefen.mjs     # utilisati
 node scripts/fakten-generator-pruefen.mjs                            # 150 sets + PDF
 node scripts/fakten-generator-sprachen-pruefen.mjs                    # sets FR/IT + impression
 node scripts/figuren-generator-pruefen.mjs                           # 12 sets + PDF
+node scripts/raum-generator-pruefen.mjs                              # Objets dans l'espace : flèches, solutions, impression
 python3 scripts/antwortbogen-testbilder.py /tmp/ab && node scripts/antwortbogen-pruefen.mjs /tmp/ab  # photos de feuilles
 python3 scripts/konztest-testbilder.py /tmp/kt && node scripts/konztest-pruefen.mjs /tmp/kt              # photos du test de concentration
 ADRESSE=http://127.0.0.1:8123/fr node scripts/antwortbogen-pruefen.mjs /tmp/ab        # (fr/it : mêmes vérifications)

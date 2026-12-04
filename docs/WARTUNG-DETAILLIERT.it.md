@@ -934,7 +934,15 @@ lettere nel baricentro, logo misurato come figura).
 `content/de/alpha/` è il banco di lavoro per le nuove funzioni: protetta da password, non
 collegata da nessuna parte, nelle tre lingue (`content/de|fr|it/alpha/`). Una sezione per funzione, che dice cosa
 valutare. Una volta approvata, il blocco passa sulla pagina vera.
-Attualmente: generatore di figure, generatore di fatti, «Antwortbogen auswerten» e «Konzentrationstest auswerten».
+Attualmente: generatore di figure, generatore di fatti, «Antwortbogen auswerten», «Konzentrationstest auswerten» e il generatore «Oggetti nello spazio».
+
+**Generatore Oggetti nello spazio** (blocco `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
+script `assets/js/bausteine/raum-generator.js`, leggere l'intestazione): genera esercizi con un cubo di
+vetro e un oggetto costruito a caso (tubo, sfere, blocchi). Le immagini sono disegnate nel browser da
+uno shader WebGL proprio, senza libreria 3D. Le frecce sono definite come nelle istruzioni del
+quaderno (→ la faccia sinistra viene davanti, ← la destra, ↓ quella in alto, ↑ quella in basso); per
+esercizio una sola risposta porta alla vista di destra, al massimo una risposta si annulla (→ ← ecc.).
+Verifica: `scripts/raum-generator-pruefen.mjs`.
 
 ### Valutare il foglio delle risposte (Alpha)
 
@@ -1197,6 +1205,7 @@ npx pagefind --site public && node scripts/verhalten-pruefen.mjs     # uso, modu
 node scripts/fakten-generator-pruefen.mjs                            # 150 set + PDF
 node scripts/fakten-generator-sprachen-pruefen.mjs                    # set FR/IT + stampa
 node scripts/figuren-generator-pruefen.mjs                           # 12 set + PDF
+node scripts/raum-generator-pruefen.mjs                              # Oggetti nello spazio: frecce, soluzioni, stampa
 python3 scripts/antwortbogen-testbilder.py /tmp/ab && node scripts/antwortbogen-pruefen.mjs /tmp/ab  # foto di fogli
 python3 scripts/konztest-testbilder.py /tmp/kt && node scripts/konztest-pruefen.mjs /tmp/kt              # foto del test di concentrazione
 ADRESSE=http://127.0.0.1:8123/fr node scripts/antwortbogen-pruefen.mjs /tmp/ab        # (fr/it: stesse verifiche)
