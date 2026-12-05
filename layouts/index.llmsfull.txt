@@ -1,0 +1,76 @@
+{{- /*
+  ============================================================================
+  llms-full.txt - der ganze Text aller öffentlichen Seiten in einer Datei
+  ============================================================================
+  Für KI-Assistenten (llmstxt.org), je Sprache: /llms-full.txt,
+  /fr/llms-full.txt, /it/llms-full.txt. Wird bei jedem Bauen neu erzeugt.
+  Je Seite: Titel, Adresse, Beschreibung, dann der Text so, wie er im
+  Web-Editor steht (Markdown). Eingebettete Bausteine (```baustein```)
+  fallen weg, Überschriften rücken eine Stufe tiefer, interne Links werden
+  volle Adressen in dieser Sprache. Was nicht im Seitentext steht, sondern
+  aus data/ kommt, wird angehängt: die Häufigen Fragen (data/faq.yaml) und
+  die Angaben jeder Uni (data/unis.yaml, wie auf der Uni-Seite).
+  Welche Seiten: layouts/partials/llms/seiten.html (dieselben wie llms.txt).
+  ============================================================================
+*/ -}}
+{{- $g := partial "llms/seiten.html" . -}}
+{{- $lang := site.Language.Lang -}}
+{{- $basis := site.Home.Permalink -}}
+# {{ i18n "llms_titel" }}
+
+> {{ i18n "llms_zusammenfassung" }}
+
+{{ i18n "llms_volltext_hinweis" }} {{ $basis }}llms.txt
+
+{{ .Params.hero.lede }}
+
+{{ i18n "llms_lizenz" }}
+
+{{ i18n "llms_englisch" }}
+{{- range (index $g "ems") | append (index $g "verein") | append (index $g "optional") }}
+
+---
+
+## {{ partial "llms/titel.html" . }}
+
+{{ i18n "llms_adresse" }}: {{ .Permalink }}
+{{- with .Description }}
+
+{{ . }}
+{{- end }}
+{{- $text := .RawContent
+  | replaceRE "(?s)```baustein.*?```" ""
+  | replaceRE "(?s)<!--.*?-->" ""
+  | replaceRE `(?m)^(#{1,5}) ` "#$1 "
+  | replaceRE `\]\(/` (printf "](%s" $basis)
+  | replaceRE `\n{3,}` "\n\n"
+  | strings.TrimSpace }}
+{{- with $text }}
+
+{{ . }}
+{{- end }}
+{{- if eq .Path "/ems/qa" }}
+{{- range hugo.Data.faq }}
+
+### {{ index .question $lang }}
+
+{{ index .answer $lang }}
+{{- if eq .dynamic "subtests" }}
+{{ range hugo.Data.subtests }}
+- {{ index . $lang }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- with .Params.uni_slug }}
+{{- $uni := index (where hugo.Data.unis "slug" .) 0 }}
+{{- with $uni }}
+{{ range where (index hugo.Data "uniguide-spalten") "bereich" "in" (slice "zulassung" "studium" "quellen" "fuss") }}
+{{- $spalte := . }}
+{{- with partial "uni-wert.html" (dict "uni" $uni "spalte" .) }}
+- {{ partial "uni-titel.html" $spalte }}: {{ . | replaceRE `\.?</li><li>` "; " | plainify | htmlUnescape }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

@@ -594,3 +594,16 @@ rg_kasten_1: "Chaque exercice montre deux illustrations d'un cube transparent co
 rg_kasten_2: "Mouvements possibles : tourner horizontalement vers la droite (→) ou vers la gauche (←), basculer verticalement vers le bas (↓) ou vers le haut (↑). Quelle combinaison mène à la vue de droite ?"
 rg_kein_webgl: "Ton navigateur ne peut pas dessiner les images 3D (WebGL manque ou est désactivé). Essaie avec un autre navigateur."
 rg_drucken_hinweis: "Pour t'entraîner sur papier : l'impression est construite comme nos séries d'exercices – trois exercices par page, puis feuille de réponses et solutions. Dans la boîte de dialogue d'impression, tu peux aussi choisir « Enregistrer au format PDF »."
+
+# --- llms.txt / llms-full.txt (description du site pour les assistants IA, layouts/index.llms.txt) ---
+llms_titel: "NCWiki – préparation gratuite à l'AMS"
+llms_zusammenfassung: "NCWiki est une association suisse d'étudiant·e·s en médecine. Nous préparons gratuitement au test d'aptitudes pour les études de médecine (AMS) : séries d'exercices avec solutions pour tous les sous-tests, simulations de test complètes à télécharger, cours de préparation en petits groupes, un guide de toutes les universités suisses proposant des études de médecine et des témoignages – en allemand, en français et en italien."
+llms_lizenz: "Les exercices sont sous licence CC BY-NC 4.0 : diffusion autorisée à des fins non commerciales en mentionnant NCWiki, toute utilisation commerciale est interdite (voir les conditions d'utilisation)."
+llms_englisch: "In English: NCWiki is a Swiss non-commercial association of medical students offering free preparation for the EMS (Eignungstest für das Medizinstudium), the aptitude test for medical school in Switzerland: practice sets with solutions, full mock tests, preparation courses and a guide to all Swiss universities offering medicine – in German, French and Italian."
+llms_sprachen: "Autres langues"
+llms_gruppe_ems: "Préparation à l'AMS"
+llms_gruppe_verein: "Association"
+llms_berichte: "témoignages"
+llms_volltext: "le texte complet de toutes les pages publiques en un seul fichier"
+llms_volltext_hinweis: "Texte complet de toutes les pages publiques de NCWiki en un seul fichier (Markdown). Version courte avec liens :"
+llms_adresse: "Adresse"

@@ -603,3 +603,16 @@ rg_kasten_1: "Jede Aufgabe zeigt zwei Abbildungen eines durchsichtigen Würfels,
 rg_kasten_2: "Mögliche Bewegungen: horizontal nach rechts drehen (→) oder nach links drehen (←), vertikal nach unten kippen (↓) oder nach oben kippen (↑). Welche Kombination führt zur Ansicht rechts?"
 rg_kein_webgl: "Dein Browser kann die 3D-Bilder nicht zeichnen (WebGL fehlt oder ist ausgeschaltet). Versuch es mit einem anderen Browser."
 rg_drucken_hinweis: "Zum Üben auf Papier: Der Druck ist aufgebaut wie unsere Übungsserien – drei Aufgaben je Seite, danach Antwortbogen und Lösungen. Im Druckdialog lässt sich statt eines Druckers auch «Als PDF sichern» wählen."
+
+# --- llms.txt / llms-full.txt (Beschreibung der Website für KI-Assistenten, layouts/index.llms.txt) ---
+llms_titel: "NCWiki – kostenlose Vorbereitung auf den EMS"
+llms_zusammenfassung: "NCWiki ist ein Schweizer Verein von Medizinstudierenden. Wir bereiten kostenlos auf den Eignungstest für das Medizinstudium (EMS) vor: Übungsserien mit Lösungen zu allen Untertests, komplette Testsimulationen zum Herunterladen, Vorbereitungskurse in Kleingruppen, ein Uniguide zu allen Schweizer Universitäten mit Medizinstudium und Erfahrungsberichte – auf Deutsch, Französisch und Italienisch."
+llms_lizenz: "Die Übungsaufgaben stehen unter der Lizenz CC BY-NC 4.0: Weitergabe für nicht kommerzielle Zwecke mit Nennung von NCWiki erlaubt, kommerzielle Nutzung untersagt (siehe Nutzungsbedingungen)."
+llms_englisch: "In English: NCWiki is a Swiss non-commercial association of medical students offering free preparation for the EMS (Eignungstest für das Medizinstudium), the aptitude test for medical school in Switzerland: practice sets with solutions, full mock tests, preparation courses and a guide to all Swiss universities offering medicine – in German, French and Italian."
+llms_sprachen: "Andere Sprachen"
+llms_gruppe_ems: "Vorbereitung auf den EMS"
+llms_gruppe_verein: "Verein"
+llms_berichte: "Berichte"
+llms_volltext: "der ganze Text aller öffentlichen Seiten in einer Datei"
+llms_volltext_hinweis: "Ganzer Text aller öffentlichen Seiten von NCWiki in einer Datei (Markdown). Kurzfassung mit Links:"
+llms_adresse: "Adresse"

@@ -17,7 +17,10 @@ statt unter "/nc-wiki/" liegt und der Mitgliederbereich nicht verschlüsselt ist
      Absatz - im Text dann \\* schreiben).
   3. Mitgliederbereich und Alpha-Seite (geschuetzt: true): Jede dieser Seiten
      muss verschlüsselt sein, und kein Satz daraus darf sonst irgendwo stehen
-     (in anderen Seiten, im Suchindex, in Sitemap oder RSS).
+     (in anderen Seiten, im Suchindex, in Sitemap, RSS oder llms.txt).
+  4. llms.txt und llms-full.txt (für KI-Assistenten): je Sprache vorhanden,
+     jeder Link in llms.txt führt zu einer gebauten Seite, und keine Adresse
+     aus Mitgliederbereich oder Alpha-Seite steht darin.
 
 Bei einem Fund bricht der Lauf ab, und nichts wird veröffentlicht.
 
@@ -64,7 +67,7 @@ def lies(pfad):
 dateien = {}
 for root, _, files in os.walk(PUB):
     for f in files:
-        if f.endswith(('.html', '.css', '.js', '.json', '.xml', '.pf_fragment', '.pf_index', '.pf_meta')):
+        if f.endswith(('.html', '.css', '.js', '.json', '.xml', '.txt', '.pf_fragment', '.pf_index', '.pf_meta')):
             p = os.path.join(root, f)
             dateien[p] = lies(p)
 rel = lambda p: p[len(PUB):]
@@ -141,6 +144,26 @@ if VERSCHLUESSELT:
     print(f'Geschützt: {len(verschluesselt)} verschlüsselte Seiten, {len(saetze)} Prüfsätze.')
 else:
     print('Geschützte Seiten: übersprungen (ohne --verschluesselt).')
+
+# --- 4. llms.txt / llms-full.txt -------------------------------------------
+for vorsatz in ('', 'fr', 'it'):
+    for name in ('llms.txt', 'llms-full.txt'):
+        p = os.path.join(PUB, vorsatz, name)
+        if not os.path.isfile(p):
+            fund('llms fehlt', os.path.join(vorsatz, name))
+            continue
+        t = lies(p)
+        if re.search(r'/(mitglieder|alpha)/', t):
+            fund('geschützte Adresse in llms', rel(p))
+        if name == 'llms.txt':
+            for url in re.findall(r'\]\((https?://[^)]+)\)', t):
+                pfad = re.sub(r'^https?://[^/]+', '', url).split('#')[0]
+                if BASIS and pfad.startswith(BASIS + '/'):
+                    pfad = pfad[len(BASIS):]
+                ziel = os.path.join(PUB, pfad.lstrip('/'))
+                if not (os.path.isfile(ziel) or os.path.isfile(os.path.join(ziel, 'index.html'))):
+                    fund('toter Link in llms.txt', f'{url} in {rel(p)}')
+print('llms.txt: je Sprache geprüft.')
 
 print(f'Geprüft: {len(dateien)} Dateien' + (f', Projektpfad {BASIS}' if BASIS else '') + '.')
 if funde:

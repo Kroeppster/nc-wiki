@@ -1,0 +1,5 @@
+{{- /* Titel einer Seite für llms.txt - wie in single.html: Erfahrungsberichte
+       haben kein title-Feld, dort «Name – EMS Jahr». */ -}}
+{{- $t := .Title }}
+{{- if and (not $t) .Params.name .Params.jahr }}{{ $t = printf "%s – %s %v" .Params.name (i18n "ems_kurz") .Params.jahr }}{{ end }}
+{{- return $t }}

@@ -1,0 +1,34 @@
+{{- /*
+  ============================================================================
+  llms.txt / llms-full.txt: welche Seiten, in welcher Gruppe
+  ============================================================================
+  Gibt die öffentlichen Seiten der aktuellen Sprache zurück, nach Gruppen:
+    dict "ems" (slice …) "verein" (slice …) "optional" (slice …)
+  Weggelassen wird alles, was auch nicht in der Sitemap steht (siehe
+  layouts/_default/sitemap.xml): geschützte Seiten (Mitgliederbereich,
+  Alpha), "noindex: true", verborgene Newsletter-Seiten, Schlagwort-Seiten.
+  "optional" = Archiv und Rechtliches (in llms.txt bedeutet eine Gruppe mit
+  diesem Namen: darf man weglassen, wenn der Platz knapp ist).
+  ============================================================================
+*/ -}}
+{{- $gruppen := dict "ems" slice "verein" slice "optional" slice }}
+{{- $optional := slice "/impressum" "/datenschutzbestimmungen" "/nutzungsbedingungen" "/newsletter-einschreiben" "/newsletter-abmelden" }}
+{{- /* Reihenfolge: zuerst, was für die Vorbereitung am meisten bringt; was
+       hier fehlt, kommt danach (alphabetisch). Unterseiten folgen ihrer
+       Übersichtsseite. */ -}}
+{{- $reihe := slice "/ems" "/ems/uebungsaufgaben" "/ems/testsimulationen" "/ems/vorbereitungskurse" "/ems/uniguide" "/ems/qa" "/ems/erfahrungsberichte" "/ems/nachteilsausgleich" "/ueber-uns" "/ueber-uns/team" "/ueber-uns/mitmachen" "/ueber-uns/jahresberichte" "/unterstuetzer-innen" "/news" "/kontakt" }}
+{{- $liste := slice }}
+{{- range where site.Pages "Kind" "in" (slice "section" "page") }}
+  {{- $p := . }}{{ $rang := 99 }}
+  {{- range $i, $r := $reihe }}{{ if or (eq $p.Path $r) (hasPrefix $p.Path (printf "%s/" $r)) }}{{ $rang = $i }}{{ end }}{{ end }}
+  {{- $liste = $liste | append (dict "k" (printf "%02d%s" $rang .Path) "p" .) }}
+{{- end }}
+{{- range sort $liste "k" }}{{ with .p }}
+  {{- if not (or .Params.geschuetzt .Params.noindex (and .Params.newsletter_seite (not site.Params.newsletter_url))) }}
+    {{- $g := "verein" }}
+    {{- if hasPrefix .Path "/ems" }}{{ $g = "ems" }}
+    {{- else if or (hasPrefix .Path "/ueber-uns/archiv") (in $optional .Path) }}{{ $g = "optional" }}{{ end }}
+    {{- $gruppen = merge $gruppen (dict $g ((index $gruppen $g) | append .)) }}
+  {{- end }}
+{{- end }}{{ end }}
+{{- return $gruppen }}

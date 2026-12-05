@@ -1,0 +1,48 @@
+{{- /*
+  ============================================================================
+  llms.txt - Kurzbeschreibung der Website für KI-Assistenten (llmstxt.org)
+  ============================================================================
+  Wird bei jedem Bauen neu erzeugt, je Sprache: /llms.txt, /fr/llms.txt,
+  /it/llms.txt. Nichts von Hand pflegen: Einleitung = Starttext der
+  Startseite (hero.lede), Seiten = alle öffentlichen Seiten mit ihrer
+  Beschreibung aus dem Seitenkopf. Feste Texte: i18n/*.yaml, Schlüssel llms_*.
+  Welche Seiten: layouts/partials/llms/seiten.html. Langfassung mit dem
+  ganzen Text: layouts/index.llmsfull.txt.
+  ============================================================================
+*/ -}}
+{{- $g := partial "llms/seiten.html" . -}}
+# {{ i18n "llms_titel" }}
+
+> {{ i18n "llms_zusammenfassung" }}
+
+{{ .Params.hero.lede }}
+
+{{ i18n "llms_lizenz" }}
+
+{{ i18n "llms_englisch" }}
+
+{{ i18n "llms_sprachen" }}:
+{{- range .AllTranslations }}
+- [{{ .Language.Label }}]({{ .Permalink }}llms.txt)
+{{- end }}
+
+## {{ i18n "llms_gruppe_ems" }}
+{{ range index $g "ems" }}
+{{- if not (hasPrefix .Path "/ems/erfahrungsberichte/") }}
+- [{{ partial "llms/titel.html" . }}]({{ .Permalink }}): {{ partial "llms/beschreibung.html" . }}
+{{- if eq .Path "/ems/erfahrungsberichte" }} ({{ len .RegularPages }} {{ i18n "llms_berichte" }}){{ end }}
+{{- end }}
+{{- end }}
+
+## {{ i18n "llms_gruppe_verein" }}
+{{ range index $g "verein" }}
+- [{{ partial "llms/titel.html" . }}]({{ .Permalink }}): {{ partial "llms/beschreibung.html" . }}
+{{- end }}
+
+## Optional
+{{ range index $g "optional" }}
+{{- if not (hasPrefix .Path "/ueber-uns/archiv/news/") }}
+- [{{ partial "llms/titel.html" . }}]({{ .Permalink }}): {{ partial "llms/beschreibung.html" . }}
+{{- end }}
+{{- end }}
+- [llms-full.txt]({{ .Permalink }}llms-full.txt): {{ i18n "llms_volltext" }}

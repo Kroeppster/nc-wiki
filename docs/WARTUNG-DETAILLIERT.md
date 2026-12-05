@@ -1089,6 +1089,21 @@ Google Analytics lädt **nur**, wenn im Cookie-Banner „Akzeptieren“ gewählt
 Analytics sofort ab und löscht dessen Cookies (Link erscheint nur mit `google_analytics_id`). Texte
 des Banners: `i18n`, Präfix `cookie_`.
 
+### llms.txt für KI-Assistenten
+
+`/llms.txt` und `/llms-full.txt` (dazu `/fr/…` und `/it/…`) beschreiben die Website für
+KI-Assistenten wie ChatGPT, Claude oder Perplexity (Vorschlag von llmstxt.org, kein fester
+Standard; ob die grossen Anbieter die Datei lesen, ist nicht bestätigt). Hugo baut beide bei
+jedem Veröffentlichen neu, **nichts von Hand pflegen**: `llms.txt` = Kurzbeschreibung und alle
+öffentlichen Seiten mit ihrer Beschreibung aus dem Seitenkopf, `llms-full.txt` = der ganze Text
+aller öffentlichen Seiten, dazu Häufige Fragen und Uni-Angaben aus `data/`. Einleitung = Starttext
+der Startseite. Feste Texte: `i18n`, Präfix `llms_`. Vorlagen: `layouts/index.llms.txt`,
+`layouts/index.llmsfull.txt`, Auswahl und Reihenfolge der Seiten
+`layouts/partials/llms/seiten.html`; eingeschaltet in `hugo.toml` (`[outputs]`). Geschützte
+Seiten, `noindex` und verborgene Newsletter-Seiten fehlen wie in der Sitemap.
+`scripts/ausgabe-pruefen.py` prüft vor jedem Veröffentlichen, dass alle Links darin stimmen.
+Wirkt erst richtig nach dem Umzug auf nc-wiki.ch (gesucht wird `nc-wiki.ch/llms.txt`).
+
 ---
 
 ## 15. Feste Texte (i18n)

@@ -1,0 +1,5 @@
+{{- /* Eine Zeile zu einer Seite: die Beschreibung aus dem Seitenkopf, sonst
+       der Anfang des Textes. */ -}}
+{{- $d := .Description }}
+{{- if not $d }}{{ $d = .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 }}{{ end }}
+{{- return $d }}

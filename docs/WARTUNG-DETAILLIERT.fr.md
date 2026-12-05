@@ -1115,6 +1115,22 @@ coupe Analytics aussitôt et supprime ses cookies (lien affiché seulement avec
 `google_analytics_id`).
 Textes de la bannière : `i18n`, préfixe `cookie_`.
 
+### llms.txt pour les assistants IA
+
+`/llms.txt` et `/llms-full.txt` (ainsi que `/fr/…` et `/it/…`) décrivent le site pour les
+assistants IA comme ChatGPT, Claude ou Perplexity (proposition de llmstxt.org, pas une norme
+établie ; il n'est pas confirmé que les grands fournisseurs lisent le fichier). Hugo les
+reconstruit à chaque publication, **rien à maintenir à la main** : `llms.txt` = brève
+description et toutes les pages publiques avec la description de leur en-tête, `llms-full.txt` =
+le texte complet de toutes les pages publiques, plus les questions fréquentes et les données des
+universités tirées de `data/`. Introduction = texte d'accueil de la page d'accueil. Textes fixes :
+`i18n`, préfixe `llms_`. Modèles : `layouts/index.llms.txt`, `layouts/index.llmsfull.txt`, choix
+et ordre des pages `layouts/partials/llms/seiten.html` ; activé dans `hugo.toml` (`[outputs]`).
+Les pages protégées, `noindex` et les pages newsletter masquées en sont absentes, comme dans le
+sitemap. `scripts/ausgabe-pruefen.py` vérifie avant chaque publication que tous les liens sont
+valides. Pleinement utile seulement après le passage à nc-wiki.ch (on cherche
+`nc-wiki.ch/llms.txt`).
+
 ---
 
 ## 15. Textes fixes (i18n)
