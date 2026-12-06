@@ -822,6 +822,7 @@ section{padding-block:var(--space-20);border-bottom:1px solid var(--color-line);
 /* Uniguide: Quellenhinweise unter der Tabelle bzw. auf der Uni-Seite */
 .uniguide-hinweise{margin:var(--space-3) 0 0;padding-left:1.2rem;font-size:var(--text-xs);color:var(--color-ink-faint);}
 .uni-hinweise{list-style:none;padding:0;margin:0 0 var(--space-6);}
+.uni-hinweise li{line-height:1.6;margin-bottom:var(--space-2);}
 .uniguide-table td.zelle-umbruch{white-space:normal;min-width:9rem;}
 .uniguide-table th sup a{text-decoration:none;color:inherit;}
 
@@ -1464,10 +1465,14 @@ footer.site{background:linear-gradient(180deg,var(--color-band),var(--band-top))
 .seite-inhalt>:first-child{margin-top:0;}
 .seite-inhalt>h2+h3{margin-top:var(--space-5);}
 .seite-inhalt>p{line-height:1.7;margin-bottom:var(--space-5);}
-.seite-inhalt>ul,.seite-inhalt>ol{margin:0 0 var(--space-6);padding-left:1.35rem;}
-.seite-inhalt>ul li,.seite-inhalt>ol li{line-height:1.7;margin-bottom:var(--space-3);padding-left:.25rem;}
-.seite-inhalt>ul li>p,.seite-inhalt>ol li>p{margin:0 0 var(--space-2);}
-.seite-inhalt>ul ul,.seite-inhalt>ol ul,.seite-inhalt>ul ol{margin:var(--space-3) 0 0;padding-left:1.25rem;}
+/* Nur Aufzählungen aus dem Seitentext (ohne Klasse): Kartenraster, Download-
+   Listen usw. liegen ebenfalls direkt in .seite-inhalt, bringen aber eigene
+   Abstände mit - ohne :not([class]) rückten z. B. die News-Karten ein und
+   hatten innen kaum Rand. */
+.seite-inhalt>:is(ul,ol):not([class]){margin:0 0 var(--space-6);padding-left:1.35rem;}
+.seite-inhalt>:is(ul,ol):not([class]) li{line-height:1.7;margin-bottom:var(--space-3);padding-left:.25rem;}
+.seite-inhalt>:is(ul,ol):not([class]) li>p{margin:0 0 var(--space-2);}
+.seite-inhalt>:is(ul,ol):not([class]) :is(ul,ol){margin:var(--space-3) 0 0;padding-left:1.25rem;}
 .seite-inhalt>blockquote{margin:0 0 var(--space-6);padding:var(--space-3) var(--space-5);border-left:3px solid var(--color-line);color:var(--color-ink-soft);}
 .seite-inhalt>blockquote p:last-child{margin-bottom:0;}
 /* Links im Fliesstext: Ohne diese Regel erben sie Farbe und Schrift des Textes
