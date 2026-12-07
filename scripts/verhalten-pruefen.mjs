@@ -450,6 +450,7 @@ for (const [name, url, sel, fuellen] of [
     const schluessel = { Kontakt: 'fh_aoq2', Mitmachen: 'fh_iAH4', Fehlermeldung: 'fh_F64S', Sponsoring: 'fh_JLtn' }[name];
     pruef(`${name}: geht an das richtige Formhook-Formular`, String(ziel).includes('/f/' + schluessel), ziel);
     // Formhook nimmt Formulardaten (urlencoded) oder JSON, multipart nur fuer Dateien
+    pruef(`${name}: Sprache wird mitgeschickt`, /(^|&)sprache=de(&|$)/.test(String(gesendet)), String(gesendet).slice(0,120));
     pruef(`${name}: als normale Formulardaten gesendet`, /^application\/x-www-form-urlencoded/.test(String(art)), art);
   }
   pruef(`${name}: keine JS-Fehler`, js.length===0, js.join(' | '));
