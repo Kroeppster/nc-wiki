@@ -971,7 +971,7 @@ lanciare `python3 scripts/antwortbogen-loesungen.py --schreiben` (si interrompe 
 esattamente 144 soluzioni). Per le simulazioni che non sono sul sito c'è «Eigener
 Lösungsschlüssel»: il PDF delle soluzioni dello strumento (o una foto della pagina con la chiave
 di correzione) viene letto come un foglio compilato, le caselle nere sono le soluzioni; le
-righe senza casella non contano. I PDF vengono aperti da pdf.js in `static/vendor/pdfjs/`
+righe senza casella non contano. Se un tale PDF contiene solo un breve elenco (la tabella di una singola serie, «1 B … 18 D»), vale prima il foglio che segue – altrimenti la serie finirebbe nella colonna «Muster zuordnen». **Serie di esercizi (una colonna)**: scegliere sottotest e serie, viene valutata solo la colonna di quel sottotest. Le soluzioni sono in `data/uebungsserien-loesungen.yaml` (nella pagina solo quelle della lingua della pagina), generate da `python3 scripts/loesungen-vereinheitlichen.py <cartella> --nur-daten` dai PDF delle soluzioni, **mai a mano**. I PDF vengono aperti da pdf.js in `static/vendor/pdfjs/`
 (volutamente non da una CDN: nulla deve lasciare il dispositivo; per aggiornarlo sostituire i
 due `.mjs` del pacchetto npm `pdfjs-dist`). All'AMS si segna **a matita, un tratto obliquo per
 casella** (istruzione in alto sul foglio), non con crocette. La lettura misura quindi un'oscurità

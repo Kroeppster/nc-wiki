@@ -47,6 +47,18 @@
 */ -}}
 {{- $d := hugo.Data.antwortbogen }}
 {{- $lang := .Site.Language.Lang }}
+{{- /* Spalten des Bogens in der Reihenfolge von data/antwortbogen.yaml (bloecke) */ -}}
+{{- $spalten := slice "muster-zuordnen" "med-nat" "objekte-im-raum" "quantitative-probleme" "textverstaendnis" "figuren-lernen" "fakten-lernen" "diagramme-tabellen" }}
+{{- $serien := slice }}
+{{- with index hugo.Data "uebungsserien-loesungen" }}
+{{- range $name, $s := .serien }}
+{{- with index $s.loesungen $lang }}
+{{- $k := -1 }}
+{{- range $i, $x := $spalten }}{{ if eq $x $s.spalte }}{{ $k = $i }}{{ end }}{{ end }}
+{{- if ge $k 0 }}{{ $serien = $serien | append (dict "k" $k "j" $s.jahr "n" $s.serie "l" .) }}{{ end }}
+{{- end }}
+{{- end }}
+{{- end }}
 {{- partial "bausteine/bild-lesen.html" . }}
 <div class="ab" id="ab-wurzel" data-pagefind-ignore>
 <script type="application/json" id="ab-daten">{{ $d | jsonify | safeJS }}</script>
@@ -59,10 +71,31 @@
 {{- range $d.testsimulationen }}
 <option value="{{ .jahr }}">{{ replace (i18n "ab_testsim_jahr") "{jahr}" (string .jahr) }}</option>
 {{- end }}
+{{- if $serien }}
+<option value="serie">{{ i18n "ab_testsim_serie" }}</option>
+{{- end }}
 <option value="eigen">{{ i18n "ab_testsim_eigener" }}</option>
 </select>
 </label>
 </div>
+{{- /* Eine einzelne Übungsserie: auf dem normalen Antwortbogen in der Spalte
+       ihres Untertests angekreuzt, ausgewertet wird nur diese Spalte. Die
+       Lösungen stehen in data/uebungsserien-loesungen.yaml (erzeugt von
+       scripts/loesungen-vereinheitlichen.py), hier nur die der Seitensprache. */ -}}
+{{- if $serien }}
+<script type="application/json" id="ab-serien">{{ $serien | jsonify | safeJS }}</script>
+<div class="ab-schluessel ab-serie" id="ab-serie" hidden>
+<div class="ab-eingabe">
+<label class="ab-feld">{{ i18n "ab_untertest" }}
+<select id="ab-serie-untertest"></select>
+</label>
+<label class="ab-feld">{{ i18n "ab_serie" }}
+<select id="ab-serie-wahl"></select>
+</label>
+</div>
+<p class="ab-hinweis">{{ i18n "ab_serie_hinweis" }}</p>
+</div>
+{{- end }}
 {{- /* Ein eigener Loesungsschluessel: das Loesungs-PDF einer Testsimulation
        aus dem Formatierungstool. Darin steht der Antwortbogen mit den
        richtigen Kaestchen schwarz - gelesen wird er wie ein ausgefuellter

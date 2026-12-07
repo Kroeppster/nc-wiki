@@ -988,7 +988,7 @@ simulation, téléverser le PDF des solutions comme d'habitude, l'inscrire dans
 --schreiben` (s'arrête s'il ne trouve pas exactement 144 solutions). Pour les simulations qui
 ne sont pas sur le site, il y a « Eigener Lösungsschlüssel » : le PDF des solutions de l'outil
 (ou une photo de la page de la grille de correction) est lu comme une feuille remplie, les
-cases noires sont les solutions ; les lignes sans case ne comptent pas. Les PDF sont ouverts
+cases noires sont les solutions ; les lignes sans case ne comptent pas. Si un tel PDF ne contient qu'une courte liste (le tableau d'une seule série, « 1 B … 18 D »), la feuille qui suit prime – sinon la série atterrirait dans la colonne « Muster zuordnen ». **Série d'exercices (une colonne)** : choisir le sous-test et la série, seule la colonne de ce sous-test est évaluée. Les solutions sont dans `data/uebungsserien-loesungen.yaml` (seules celles de la langue de la page sont intégrées), générées par `python3 scripts/loesungen-vereinheitlichen.py <dossier> --nur-daten` à partir des PDF des solutions, **jamais à la main**. Les PDF sont ouverts
 par pdf.js depuis `static/vendor/pdfjs/` (volontairement pas depuis un CDN : rien ne doit
 quitter l'appareil ; pour mettre à jour, remplacer les deux `.mjs` du paquet npm
 `pdfjs-dist`). À l'AMS, on marque **au crayon, un trait oblique par case** (consigne en

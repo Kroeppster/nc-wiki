@@ -15,6 +15,9 @@ schwarz). So lässt sich jede Serie auch mit «Antwortbogen auswerten» prüfen.
     python3 scripts/loesungen-vereinheitlichen.py objekte-im-raum --schreiben
         # ersetzt die PDFs im Repo, trägt die Lösungen in
         # data/uebungsserien-loesungen.yaml ein und passt data/downloads.yaml an
+    python3 scripts/loesungen-vereinheitlichen.py objekte-im-raum --nur-daten
+        # nur data/uebungsserien-loesungen.yaml (für «Antwortbogen auswerten»),
+        # die PDFs bleiben, wie sie sind
 
 Das Lösungs-PDF baut das Formatierungstool (privat, eigenes Repo:
 werkzeug/loesungen_nachbauen.py) - Pfad in der Umgebungsvariablen
@@ -244,6 +247,8 @@ def main():
     ap.add_argument('untertest', help='Ordner unter assets/downloads/uebungsaufgaben/, z. B. objekte-im-raum')
     ap.add_argument('--probe', metavar='ORDNER', help='alles in diesen Ordner bauen, Repo unberührt')
     ap.add_argument('--schreiben', action='store_true', help='im Repo ersetzen und eintragen')
+    ap.add_argument('--nur-daten', action='store_true',
+                    help='nur die Lösungen in data/uebungsserien-loesungen.yaml eintragen, PDFs unberührt')
     ap.add_argument('--bericht', metavar='JSON', help='Ergebnis je Serie als JSON (für die Kontrolle)')
     ap.add_argument('--ohne-gemeldete', action='store_true',
                     help='mit --schreiben: Serien mit Meldung auslassen (bleiben unverändert), die anderen schreiben')
@@ -291,6 +296,10 @@ def main():
         with open(a.bericht, 'w', encoding='utf-8') as f:
             json.dump([{k: v for k, v in s.items()} for s in ergebnis] + [{'meldung': f} for f in fehler],
                       f, ensure_ascii=False, indent=1)
+    if a.nur_daten:
+        daten_eintragen(a.untertest, ergebnis)
+        print('eingetragen:', os.path.relpath(DATEN, PROJEKT))
+        return 0
     if not (a.probe or a.schreiben):
         return 0
     if a.schreiben and fehler and not a.ohne_gemeldete:

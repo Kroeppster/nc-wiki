@@ -149,6 +149,31 @@ console.log('\n=== Eigener Loesungsschluessel ===');
   await p.selectOption('#ab-testsim', '2026');
   pruef('zurueck auf 2026: Feld fuer den Schluessel weg', !(await p.isVisible('#ab-schluessel')));
 }
+// Eine Uebungsserie: nur die Spalte ihres Untertests zaehlt (Loesungen aus
+// data/uebungsserien-loesungen.yaml, nur die der Seitensprache).
+console.log('\n=== Uebungsserie (eine Spalte) ===');
+{
+  const scan = erwartet['scan.png'].antworten;
+  const serien = await p.evaluate(() => { const s = document.getElementById('ab-serien'); return s ? JSON.parse(s.textContent) : []; });
+  pruef('Serien in der Seite (' + serien.length + ')', serien.length > 50, String(serien.length));
+  await p.selectOption('#ab-testsim', 'serie');
+  pruef('Auswahl Untertest/Serie erscheint, Schluesselfeld nicht', await p.isVisible('#ab-serie') && !(await p.isVisible('#ab-schluessel')));
+  const spalten = await p.$$eval('#ab-serie-untertest option', o => o.map(x => +x.value));
+  pruef('alle acht Untertests waehlbar', spalten.length === 8, spalten.join(','));
+  await p.setInputFiles('#ab-datei', join(ORDNER, 'scan.png'));
+  await p.waitForFunction(() => !document.getElementById('ab-ergebnis').hidden, null, { timeout: 60000 });
+  for (const k of [0, 7]) {
+    await p.selectOption('#ab-serie-untertest', String(k));
+    const i = +(await p.inputValue('#ab-serie-wahl'));
+    const s = serien[i], soll = [...s.l].filter((x, n) => scan[k * 18 + n] === x).length;
+    const r = await p.evaluate(() => ({ bloecke: document.querySelectorAll('#ab-zeilen details').length,
+      summe: document.getElementById('ab-summe').textContent }));
+    pruef('Spalte ' + k + ', Serie ' + s.n + ' (' + s.j + '): nur ein Block, ' + soll + ' von ' + s.l.length,
+      s.k === k && r.bloecke === 1 && r.summe.startsWith(soll + ' ') && new RegExp('\\b' + s.l.length + '\\b').test(r.summe), JSON.stringify(r));
+  }
+  await p.selectOption('#ab-testsim', '2026');
+  pruef('zurueck auf 2026: Serienauswahl weg', !(await p.isVisible('#ab-serie')));
+}
 // Live-Kamera: Chromium spielt ein Video als Kamera ab (erst leerer Tisch,
 // dann der Bogen). Erwartet: zuerst der Hinweis auf die fehlenden Ecken,
 // dann loest die Seite selbst aus und liest den Bogen richtig.

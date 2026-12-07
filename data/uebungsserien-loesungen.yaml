@@ -1,0 +1,839 @@
+# ============================================================================
+# LÖSUNGEN DER ÜBUNGSSERIEN - für «Antwortbogen auswerten»
+# ============================================================================
+# Erzeugt von scripts/loesungen-vereinheitlichen.py aus den Lösungs-PDFs,
+# NIE von Hand ändern. Je Serie: Spalte des Antwortbogens und die Lösungen
+# (Aufgabe 1, 2, ... als Buchstabenfolge) je Sprache.
+# ============================================================================
+serien:
+  2021_med-nat-grundverstaendnis_S03:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2021
+    serie: 3
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: CDADCBDAEA
+  2022_diagramme-tabellen_S01:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2022
+    serie: 1
+    thema: diagramme-tabellen
+    loesungen:
+      it: EEDCCCEBACBEDADEAD
+  2022_diagramme-tabellen_S02:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2022
+    serie: 2
+    thema: diagramme-tabellen
+    loesungen:
+      fr: CECDEAEEBCDBDDABCD
+      it: CECDEAEEBCDBDDABCD
+  2022_fakten-einpraegen_S01:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2022
+    serie: 1
+    thema: fakten-einpraegen
+    loesungen:
+      it: DCBCCABCDEACAEBCED
+  2022_fakten-einpraegen_S02:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2022
+    serie: 2
+    thema: fakten-einpraegen
+    loesungen:
+      de: BDAACBEBADECCBDEAE
+      fr: BDAACBEBADECCBDEAE
+      it: BDAACBEBADECCBDEAE
+  2022_fakten-einpraegen_S03:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2022
+    serie: 3
+    thema: fakten-einpraegen
+    loesungen:
+      de: BCAEADEDADBCCDEABE
+      fr: BCAEADEDADBCCDEABE
+      it: BCAEADEDADBCCDEABE
+  2022_fakten-einpraegen_S04:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2022
+    serie: 4
+    thema: fakten-einpraegen
+    loesungen:
+      de: CDAEADBACCEBDDABCA
+      fr: CDAEADBACCEBDDABCA
+      it: CDAEADBACCEBDDABCA
+  2022_figuren-einpraegen_S01:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2022
+    serie: 1
+    thema: figuren-einpraegen
+    loesungen:
+      de: DDDADBABDDDAACDCAD
+      it: DDDADBABDDDAACDCAD
+  2022_figuren-einpraegen_S02:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2022
+    serie: 2
+    thema: figuren-einpraegen
+    loesungen:
+      de: BCEABDACABEADDEEAD
+      fr: BCEABDACABEADDEEAD
+      it: BCEABDACABEADDEEAD
+  2022_med-nat-grundverstaendnis_S01:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2022
+    serie: 1
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: CCBAACDCBDEBECDCEC
+      it: CCBAACDCBDEBECDCEC
+  2022_med-nat-grundverstaendnis_S02:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2022
+    serie: 2
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: CBECBCDCAEEADCCDBA
+      fr: CBECBCDCAEEADCCDBA
+      it: CBECBCDCAEEADCCDBA
+  2022_muster-zuordnen_S01:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2022
+    serie: 1
+    thema: muster-zuordnen
+    loesungen:
+      it: BAECCAEBDBBBCCDAED
+  2022_muster-zuordnen_S02:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2022
+    serie: 2
+    thema: muster-zuordnen
+    loesungen:
+      de: CBECBCDCAEEADCCDBA
+      fr: BAECCAEBDBBBCCDAED
+      it: BAEEBBEABCBECBDECA
+  2022_quantitative-probleme_S01:
+    ordner: quantitative-probleme
+    spalte: quantitative-probleme
+    jahr: 2022
+    serie: 1
+    thema: quantitative-probleme
+    loesungen:
+      it: CDDAEABCAEEADBACDB
+  2022_quantitative-probleme_S02:
+    ordner: quantitative-probleme
+    spalte: quantitative-probleme
+    jahr: 2022
+    serie: 2
+    thema: quantitative-probleme
+    loesungen:
+      de: BDDCCABEDCCDACABDE
+      it: BDDCCABEDCCDACABDE
+  2022_schlauchfiguren_S03:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2022
+    serie: 3
+    thema: schlauchfiguren
+    loesungen:
+      fr: ABCDEBACDEABBAEEBE
+      it: ABCDEBACDEABBAEEBE
+  2022_textverstaendnis_S01:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2022
+    serie: 1
+    thema: textverstaendnis
+    loesungen:
+      it: BCACADCCEBEADDACBC
+  2022_textverstaendnis_S02:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2022
+    serie: 2
+    thema: textverstaendnis
+    loesungen:
+      it: DDACCCBBCCBCCEABED
+  2023_diagramme-tabellen_S02:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2023
+    serie: 2
+    thema: diagramme-tabellen
+    loesungen:
+      de: CECDEAEEBCDBDDABCD
+  2024_diagramme-tabellen_S02:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2024
+    serie: 2
+    thema: diagramme-tabellen
+    loesungen:
+      de: CBCCDDEADBDAACCDEB
+      fr: CBCCDDEADBDAACCDEB
+  2024_diagramme-tabellen_S03:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2024
+    serie: 3
+    thema: diagramme-tabellen
+    loesungen:
+      de: BEADADAEBECECBACEB
+      fr: BEADADAEBECECBACEB
+  2024_fakten-einpraegen_S02:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2024
+    serie: 2
+    thema: fakten-einpraegen
+    loesungen:
+      de: CCCDDDADADABDEABCE
+      fr: CDCDDEABAEABDBABCE
+  2024_fakten-einpraegen_S03:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2024
+    serie: 3
+    thema: fakten-einpraegen
+    loesungen:
+      de: AECBCCCCEABBEDEEDE
+      fr: AACBCCCCEABBEDEEDE
+  2024_figuren-einpraegen_S02:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2024
+    serie: 2
+    thema: figuren-einpraegen
+    loesungen:
+      de: CDAAABDDDEEAEBCBDE
+      fr: CDAAABDDDEEAEBCBDE
+  2024_figuren-einpraegen_S03:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2024
+    serie: 3
+    thema: figuren-einpraegen
+    loesungen:
+      de: BDDABDAECAEBCCECEC
+      fr: BDDABDAECAEBCCECEC
+  2024_med-nat-grundverstaendnis_S02:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2024
+    serie: 2
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: DDBECEAEBDABDCDEBC
+      fr: DDBECEAEBDABDCDEBC
+  2024_med-nat-grundverstaendnis_S03:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2024
+    serie: 3
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: EBCBABCDACDCDDEDDE
+      fr: EBCBABCDACDCDDEDDE
+  2024_muster-zuordnen_S02:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2024
+    serie: 2
+    thema: muster-zuordnen
+    loesungen:
+      de: DCDEBBCEEBECADBDCE
+      fr: DCDEBBCEEBECADBDCE
+  2024_muster-zuordnen_S03:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2024
+    serie: 3
+    thema: muster-zuordnen
+    loesungen:
+      de: CDAACBCBDBDCACEEBC
+      fr: CDAACBCBDBDCACEEBC
+  2024_quantitative-probleme_S02:
+    ordner: quantitative-probleme
+    spalte: quantitative-probleme
+    jahr: 2024
+    serie: 2
+    thema: quantitative-probleme
+    loesungen:
+      de: BABDEBECBCEDBEBCDA
+  2024_quantitative-probleme_S03:
+    ordner: quantitative-probleme
+    spalte: quantitative-probleme
+    jahr: 2024
+    serie: 3
+    thema: quantitative-probleme
+    loesungen:
+      de: CDECBDABCDDEBECBEE
+  2024_schlauchfiguren_S02:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2024
+    serie: 2
+    thema: schlauchfiguren
+    loesungen:
+      fr: ABDCAAACBDEAEEDABA
+  2024_schlauchfiguren_S03:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2024
+    serie: 3
+    thema: schlauchfiguren
+    loesungen:
+      fr: BBEDADDAABADAEBECD
+  2024_textverstaendnis_S02:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2024
+    serie: 2
+    thema: textverstaendnis
+    loesungen:
+      de: EBDCDEECEEDCDBABDE
+      fr: EBDCDEECEEDCDBABDE
+  2024_textverstaendnis_S03:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2024
+    serie: 3
+    thema: textverstaendnis
+    loesungen:
+      de: CAAEECACAAEBEDECDC
+      fr: CAAEECACAAEBEDECDC
+  2025_diagramme-tabellen_S02:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2025
+    serie: 2
+    thema: diagramme-tabellen
+    loesungen:
+      de: CCCEEDAEBEBDCCECBB
+      fr: CCCEEDAEBEBDDCDDBB
+      it: CEAACEBDAAEDDECBAB
+  2025_diagramme-tabellen_S03:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2025
+    serie: 3
+    thema: diagramme-tabellen
+    loesungen:
+      de: EAECEEAECECCCADDBC
+      fr: EAECEEAECECCCADDBC
+  2025_diagramme-tabellen_S04:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2025
+    serie: 4
+    thema: diagramme-tabellen
+    loesungen:
+      de: CEAACEBDAAEDDECBAB
+      fr: CEAACEBDAAEDDECBAB
+  2025_diagramme-tabellen_S05:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2025
+    serie: 5
+    thema: diagramme-tabellen
+    loesungen:
+      de: EDDBCDCACBACEDAABC
+      fr: EDDBCDCACBACEDAABC
+  2025_fakten-einpraegen_S02:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2025
+    serie: 2
+    thema: fakten-einpraegen
+    loesungen:
+      de: DBDACCABECEDDBEAAE
+      fr: DBDACCABECEDDBEAAE
+  2025_fakten-einpraegen_S03:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2025
+    serie: 3
+    thema: fakten-einpraegen
+    loesungen:
+      de: EECBCEADDADAACBEAC
+      fr: EECBCEADDADAACBEAC
+      it: AEBDABCBEBEDCCCBEA
+  2025_fakten-einpraegen_S04:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2025
+    serie: 4
+    thema: fakten-einpraegen
+    loesungen:
+      de: AAAEABCAEAADCDACED
+      fr: AAAEABCAEAADCDACED
+  2025_fakten-einpraegen_S05:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2025
+    serie: 5
+    thema: fakten-einpraegen
+    loesungen:
+      de: AEBDABCBEBEDCCCBEA
+      fr: AEBDABCBEBEDCCCBEA
+  2025_figuren-einpraegen_S02:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2025
+    serie: 2
+    thema: figuren-einpraegen
+    loesungen:
+      de: DDBCEEEEBCDEABECBA
+      fr: DDBCEEEEBCDEABECBA
+  2025_figuren-einpraegen_S03:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2025
+    serie: 3
+    thema: figuren-einpraegen
+    loesungen:
+      de: ECBEDCCABBABACACED
+      fr: ECBEDCCABBABACACED
+  2025_figuren-einpraegen_S04:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2025
+    serie: 4
+    thema: figuren-einpraegen
+    loesungen:
+      de: AEDBECEABBCDCCDAEA
+      fr: AEDBECEABBCDCCDAEA
+  2025_figuren-einpraegen_S05:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2025
+    serie: 5
+    thema: figuren-einpraegen
+    loesungen:
+      de: DEACCBCECBAABBCBBA
+      fr: DEACCBCECBAABBCBBA
+  2025_med-nat-grundverstaendnis_S02:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2025
+    serie: 2
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: ACDBADCBCCCCACCEDD
+      fr: ACDBADCBCCCCACCEDD
+      it: AEBECAEDCCBADDAEDC
+  2025_med-nat-grundverstaendnis_S03:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2025
+    serie: 3
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: BECDBCDECBDEDEDBAB
+      fr: BECDBCDECBDEDEDBAB
+  2025_med-nat-grundverstaendnis_S04:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2025
+    serie: 4
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: BBEBBCECEDDCCBDCDC
+      fr: BBDBBCECEDDCCBDCDC
+  2025_med-nat-grundverstaendnis_S05:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2025
+    serie: 5
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: AEBECAEDCCBADDAEDC
+      fr: AEBECAEDCCBADDAEDC
+  2025_muster-zuordnen_S01:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2025
+    serie: 1
+    thema: muster-zuordnen
+    loesungen:
+      it: DECDBAEEACABAEDCBD
+  2025_muster-zuordnen_S02:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2025
+    serie: 2
+    thema: muster-zuordnen
+    loesungen:
+      de: AAACBBBCEDABCEDCAE
+      fr: AAACBBBCEDABCEDCAE
+      it: BADDABBECAEACBDEDA
+  2025_muster-zuordnen_S03:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2025
+    serie: 3
+    thema: muster-zuordnen
+    loesungen:
+      de: ACBAEDEDCBCADEADEB
+      fr: ACBAEDEDCBCADEADEB
+      it: BACEDDBDCCACABAECC
+  2025_muster-zuordnen_S04:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2025
+    serie: 4
+    thema: muster-zuordnen
+    loesungen:
+      de: BADDABBECAEACBDEDA
+      it: AAACBBBCEDABCEDCAE
+  2025_muster-zuordnen_S05:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2025
+    serie: 5
+    thema: muster-zuordnen
+    loesungen:
+      de: BACEDDBDCCACABAEEC
+      fr: BACEDDBDCCACABAEEC
+      it: ACBAEDEDCBCADEADEB
+  2025_objekte-im-raum_S02:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2025
+    serie: 2
+    thema: objekte-im-raum
+    loesungen:
+      de: BCECABCEBCABDEECAD
+      fr: BCECABCEBCABDEECAD
+      it: BCECABCEBCABDEECAD
+  2025_objekte-im-raum_S03:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2025
+    serie: 3
+    thema: objekte-im-raum
+    loesungen:
+      de: AECDEADAEDAACCBEAA
+      fr: AECDEADAEDAACCBEAA
+      it: AECDEADAEDAACCBEAA
+  2025_objekte-im-raum_S04:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2025
+    serie: 4
+    thema: objekte-im-raum
+    loesungen:
+      de: CEBEEBEBBCBDBACDEB
+      fr: CEBEEBEBBCBDBACDEB
+      it: CEBEEBEBBCBDBACDEB
+  2025_objekte-im-raum_S05:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2025
+    serie: 5
+    thema: objekte-im-raum
+    loesungen:
+      de: AEBAEEDDDBCAECABBD
+      fr: AEBAEEDDDBCAECABBD
+      it: AEBAEEDDDBCAECABBD
+  2025_objekte-im-raum_S06:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2025
+    serie: 6
+    thema: objekte-im-raum
+    loesungen:
+      de: CEBAEDECADBEBEBEDA
+      fr: CABAEDECADBEBEBEDA
+  2025_objekte-im-raum_S07:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2025
+    serie: 7
+    thema: objekte-im-raum
+    loesungen:
+      de: BDDBDACEDAEADBBCDC
+      fr: BDDBDACEDAEADBBCDC
+      it: BDDBDACEDAEADBBCDC
+  2025_objekte-im-raum_S08:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2025
+    serie: 8
+    thema: objekte-im-raum
+    loesungen:
+      de: DCAEAABCEDDBCEDECE
+      fr: BBEAEDACABBCEEADCD
+      it: BBEAEDACABBCEEADCD
+  2025_objekte-im-raum_S09:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2025
+    serie: 9
+    thema: objekte-im-raum
+    loesungen:
+      de: BABECADDCDCAAEEEBD
+      fr: BABECADDCDCAAEEEBD
+      it: BABECADDCDCAAEEEBD
+  2025_objekte-im-raum_S10:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2025
+    serie: 10
+    thema: objekte-im-raum
+    loesungen:
+      de: EEDBACBDDACDCDAEAD
+      fr: EEDBACBDDACDCDAEAD
+      it: EEDBACBDDACDCDAEAD
+  2025_quantitative-probleme_S02:
+    ordner: quantitative-probleme
+    spalte: quantitative-probleme
+    jahr: 2025
+    serie: 2
+    thema: quantitative-probleme
+    loesungen:
+      de: ECDEACEDABCDCEBCAD
+      fr: ECDEACEDABCDCEBCAD
+      it: BAECEBCDBCBDADAACD
+  2025_quantitative-probleme_S03:
+    ordner: quantitative-probleme
+    spalte: quantitative-probleme
+    jahr: 2025
+    serie: 3
+    thema: quantitative-probleme
+    loesungen:
+      fr: DCDACBECBAEDACDBBC
+      it: DADACBECBADDDADBBC
+  2025_quantitative-probleme_S04:
+    ordner: quantitative-probleme
+    spalte: quantitative-probleme
+    jahr: 2025
+    serie: 4
+    thema: quantitative-probleme
+    loesungen:
+      de: BAECEBADBCBDADAACD
+      fr: BAECEBAABCBDADAACD
+  2025_quantitative-probleme_S05:
+    ordner: quantitative-probleme
+    spalte: quantitative-probleme
+    jahr: 2025
+    serie: 5
+    thema: quantitative-probleme
+    loesungen:
+      de: DDCAABECBADCADDBBC
+      fr: DDCAABECBADCADDBBC
+  2025_textverstaendnis_S02:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2025
+    serie: 2
+    thema: textverstaendnis
+    loesungen:
+      de: CBBBBBCDDCBEEBADBC
+      fr: CBBBBBCDDCBEEBADBC
+  2025_textverstaendnis_S03:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2025
+    serie: 3
+    thema: textverstaendnis
+    loesungen:
+      de: DDBAADCBDBDEADCBCA
+      it: DDBCEDCBDBDEBACBCA
+  2025_textverstaendnis_S04:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2025
+    serie: 4
+    thema: textverstaendnis
+    loesungen:
+      fr: CBBBBBCDDCBEEBADBC
+  2025_textverstaendnis_S05:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2025
+    serie: 5
+    thema: textverstaendnis
+    loesungen:
+      fr: DDBAADCBDBDEADCBCA
+  2026_diagramme-tabellen_S02:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2026
+    serie: 2
+    thema: diagramme-tabellen
+    loesungen:
+      de: DBCDCCEADECCABEBCA
+  2026_diagramme-tabellen_S03:
+    ordner: diagramme-tabellen
+    spalte: diagramme-tabellen
+    jahr: 2026
+    serie: 3
+    thema: diagramme-tabellen
+    loesungen:
+      de: ECDEBBEEBAACDDDAEC
+  2026_fakten-einpraegen_S02:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2026
+    serie: 2
+    thema: fakten-einpraegen
+    loesungen:
+      de: DEAAEBECAADEDBAEDC
+  2026_fakten-einpraegen_S03:
+    ordner: figuren-fakten-lernen
+    spalte: fakten-lernen
+    jahr: 2026
+    serie: 3
+    thema: fakten-einpraegen
+    loesungen:
+      de: DACCACEDBABEACDDAE
+  2026_figuren-einpraegen_S02:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2026
+    serie: 2
+    thema: figuren-einpraegen
+    loesungen:
+      de: DBACECEBECCBDBCBBB
+  2026_figuren-einpraegen_S03:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2026
+    serie: 3
+    thema: figuren-einpraegen
+    loesungen:
+      de: AEECCDBDCBCDAEEBDE
+  2026_figuren-einpraegen_S04:
+    ordner: figuren-fakten-lernen
+    spalte: figuren-lernen
+    jahr: 2026
+    serie: 4
+    thema: figuren-einpraegen
+    loesungen:
+      de: ACBCBEDCABACBCEEBE
+  2026_med-nat-grundverstaendnis_S02:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2026
+    serie: 2
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: EDAEADEBABEBEBCBDD
+  2026_med-nat-grundverstaendnis_S03:
+    ordner: med-nat-grundverstaendnis
+    spalte: med-nat
+    jahr: 2026
+    serie: 3
+    thema: med-nat-grundverstaendnis
+    loesungen:
+      de: EDCBBBEACCDCBDCBEB
+  2026_muster-zuordnen_S02:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2026
+    serie: 2
+    thema: muster-zuordnen
+    loesungen:
+      de: ECDABCAEBBCDCDBBEA
+  2026_muster-zuordnen_S03:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2026
+    serie: 3
+    thema: muster-zuordnen
+    loesungen:
+      de: BCEADCDCAECBEDBACB
+  2026_muster-zuordnen_S04:
+    ordner: muster-zuordnen
+    spalte: muster-zuordnen
+    jahr: 2026
+    serie: 4
+    thema: muster-zuordnen
+    loesungen:
+      de: CAEAEDCDBBEACDEBCA
+  2026_objekte-im-raum_S02:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2026
+    serie: 2
+    thema: objekte-im-raum
+    loesungen:
+      de: EECABEDBDBCADAEABA
+  2026_objekte-im-raum_S03:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2026
+    serie: 3
+    thema: objekte-im-raum
+    loesungen:
+      de: AECACDEDDBABEBCEBD
+  2026_objekte-im-raum_S04:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2026
+    serie: 4
+    thema: objekte-im-raum
+    loesungen:
+      de: EDABEEABDCDCCADADB
+  2026_objekte-im-raum_S05:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2026
+    serie: 5
+    thema: objekte-im-raum
+    loesungen:
+      de: DBEACBBEDAEDCADEBA
+  2026_objekte-im-raum_S06:
+    ordner: objekte-im-raum
+    spalte: objekte-im-raum
+    jahr: 2026
+    serie: 6
+    thema: objekte-im-raum
+    loesungen:
+      de: BAEACBDDECDAADBECC
+  2026_quantitative-probleme_S02:
+    ordner: quantitative-probleme
+    spalte: quantitative-probleme
+    jahr: 2026
+    serie: 2
+    thema: quantitative-probleme
+    loesungen:
+      de: ECDCAEDDDAEEBBACBD
+  2026_quantitative-probleme_S03:
+    ordner: quantitative-probleme
+    spalte: quantitative-probleme
+    jahr: 2026
+    serie: 3
+    thema: quantitative-probleme
+    loesungen:
+      de: ADCCABEEBCCAEADEBC
+  2026_textverstaendnis_S02:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2026
+    serie: 2
+    thema: textverstaendnis
+    loesungen:
+      de: DDECBDACDBCDEECADB
+  2026_textverstaendnis_S03:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2026
+    serie: 3
+    thema: textverstaendnis
+    loesungen:
+      de: CEEEAECCBEDACDCADB

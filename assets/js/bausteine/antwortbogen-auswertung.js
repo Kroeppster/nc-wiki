@@ -23,6 +23,7 @@
     rauschen: {{ i18n "ab_hinweis_rauschen" | jsonify | safeJS }},
     summe: {{ i18n "ab_ergebnis" | jsonify | safeJS }},
     untertest: {{ i18n "ab_untertest" | jsonify | safeJS }},
+    serieName: {{ i18n "ab_serie_name" | jsonify | safeJS }},
     punkte: {{ i18n "ab_punkte" | jsonify | safeJS }},
     total: {{ i18n "ab_total" | jsonify | safeJS }},
     nr: {{ i18n "ab_nr" | jsonify | safeJS }},
@@ -895,8 +896,37 @@
   // --- Auswerten und zeigen ---------------------------------------------------------
   var stand = null;
   function eigen(){ return el('ab-testsim').value === 'eigen'; }
+  // --- Eine Uebungsserie: nur die Spalte ihres Untertests ------------------------
+  // SERIEN: je Serie k (Spalte 0-7), j (Jahr), n (Nummer), l (Buchstaben) -
+  // nur die der Seitensprache, aus data/uebungsserien-loesungen.yaml.
+  var SERIEN = (function(){ var s = el('ab-serien'); try { return s ? JSON.parse(s.textContent) : []; } catch (e) { return []; } })();
+  function serieModus(){ return el('ab-testsim').value === 'serie'; }
+  function serienFuellen(){
+    var u = el('ab-serie-untertest');
+    if (!u) return;
+    u.innerHTML = D.bloecke.map(function(b, k){
+      return SERIEN.some(function(s){ return s.k === k; }) ? '<option value="' + k + '">' + name(b) + '</option>' : '';
+    }).join('');
+    serienWahl();
+  }
+  function serienWahl(){
+    var k = +el('ab-serie-untertest').value;
+    el('ab-serie-wahl').innerHTML = SERIEN.map(function(s, i){ return { s: s, i: i }; })
+      .filter(function(x){ return x.s.k === k; })
+      .sort(function(a, b){ return b.s.j - a.s.j || a.s.n - b.s.n; })
+      .map(function(x){ return '<option value="' + x.i + '">' + T.serieName.replace('{n}', x.s.n).replace('{jahr}', x.s.j) + '</option>'; }).join('');
+  }
+  function serieLoesungen(){
+    var s = SERIEN[+el('ab-serie-wahl').value];
+    if (!s) return null;
+    var l = [];
+    for (var n = 0; n < BLOECKE * ZEILEN; n++) l.push('');
+    s.l.split('').forEach(function(x, i){ if (i < ZEILEN) l[s.k * ZEILEN + i] = x; });
+    return l;
+  }
   function loesungen(){
     if (eigen()) return schluessel;
+    if (serieModus()) return serieLoesungen();
     var jahr = +el('ab-testsim').value;
     var t = D.testsimulationen.filter(function(x){ return x.jahr === jahr; })[0];
     return t.loesungen.join('').split('');
@@ -1076,24 +1106,29 @@
     schluessel = null;
     melden('ab-schluessel-status', istPdf(datei) ? T.pdfLaedt : T.liest);
     var ausText = istPdf(datei) ? textSchluessel(datei) : Promise.resolve(null);
-    return ausText.then(function(l){
-      if (!l) return null;
+    var ausListe = function(l){
       schluessel = l;
       melden('ab-schluessel-status', T.schluesselOk.replace('{n}', l.filter(Boolean).length));
       zeigen();
-      return true;
-    }).then(function(fertig){
-      if (fertig) return;
-      return schluesselAusBild(datei);
+    };
+    return ausText.then(function(l){
+      // Eine Liste über den ganzen Bogen (1-144) gilt direkt. Eine kürzere
+      // ist meist die Tabelle einer einzelnen Serie («1 B … 18 D»): deren
+      // Nummern sind nicht die des Bogens (Diagramme stehen dort in 127-144).
+      // Dann zuerst der Bogen dahinter mit der schwarzen Spalte, die Liste
+      // nur, wenn das PDF keinen Bogen hat.
+      if (l && l.length >= BLOECKE * ZEILEN) return ausListe(l);
+      return schluesselAusBild(datei, l ? function(){ ausListe(l); } : null);
     });
   }
-  function schluesselAusBild(datei){
+  function schluesselAusBild(datei, sonst){
     return quellen(datei).then(function(liste){
       // Ein Schluessel hat in den meisten Zeilen genau ein schwarzes Kaestchen;
       // eine Tabellenseite davor hat gar keinen Bogen.
       return spaeter(function(){ return ersterBogen(liste, function(r){
         return r.antworten.filter(function(a){ return /^[A-E]$/.test(a); }).length >= 18; }, SCHLUESSEL); });
     }).then(function(r){
+      if (r.fehler && sonst) return sonst();
       if (r.fehler){ melden('ab-schluessel-status', r.fehler === T.fehlerKein ? T.schluesselKein : r.fehler, true); zeigen(); return; }
       var k = schluesselAus(r);
       schluessel = k.loesungen;
@@ -1101,7 +1136,10 @@
       melden('ab-schluessel-status', T.schluesselOk.replace('{n}', n)
         + (k.unklar.length ? ' ' + T.schluesselUnsicher.replace('{n}', k.unklar.length).replace('{liste}', k.unklar.join(', ')) : ''));
       zeigen();
-    }, function(fehler){ melden('ab-schluessel-status', typeof fehler === 'string' ? fehler : T.fehlerBild, true); });
+    }, function(fehler){
+      if (sonst) return sonst();
+      melden('ab-schluessel-status', typeof fehler === 'string' ? fehler : T.fehlerBild, true);
+    });
   }
   el('ab-zeilen').addEventListener('change', function(ev){
     var w = ev.target;
@@ -1123,13 +1161,22 @@
   el('ab-original').addEventListener('change', function(){ if (stand) zeigen(); });
   el('ab-naechste').addEventListener('click', naechsteUnsichere);
   el('ab-gross').addEventListener('change', function(){ el('ab-bild-rahmen').classList.toggle('ist-gross', this.checked); });
-  el('ab-testsim').addEventListener('change', function(){
+  function felderZeigen(){
     el('ab-schluessel').hidden = !eigen();
+    if (el('ab-serie')) el('ab-serie').hidden = !serieModus();
+  }
+  el('ab-testsim').addEventListener('change', function(){
+    felderZeigen();
     if (stand) zeigen();
   });
+  if (el('ab-serie')){
+    serienFuellen();
+    el('ab-serie-untertest').addEventListener('change', function(){ serienWahl(); if (stand) zeigen(); });
+    el('ab-serie-wahl').addEventListener('change', function(){ if (stand) zeigen(); });
+  }
   // Auch beim Laden: Stellt der Browser nach dem Neuladen die Auswahl
   // «eigener Schluessel» wieder her, blieb das Feld dafuer sonst verborgen.
-  el('ab-schluessel').hidden = !eigen();
+  felderZeigen();
   ['ab-kamera', 'ab-datei'].forEach(function(id){
     el(id).addEventListener('change', function(){ bogenWaehlen(this.files && this.files[0]); this.value = ''; });
   });

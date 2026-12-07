@@ -969,7 +969,7 @@ eintragen und `python3 scripts/antwortbogen-loesungen.py --schreiben` laufen las
 ab, wenn nicht genau 144 Lösungen gefunden werden). Für Simulationen, die nicht auf der Website
 stehen, gibt es «Eigener Lösungsschlüssel»: das Lösungs-PDF aus dem Tool (oder ein Foto der
 Lösungsschlüssel-Seite) wird wie ein ausgefüllter Bogen gelesen, die schwarzen Kästchen sind
-die Lösungen; Zeilen ohne Kästchen zählen nicht. PDFs öffnet pdf.js aus
+die Lösungen; Zeilen ohne Kästchen zählen nicht. Hat ein solches PDF nur eine kurze Liste (die Tabelle einer einzelnen Serie, «1 B … 18 D»), gilt zuerst der Bogen dahinter – sonst landete die Serie in der Spalte «Muster zuordnen». **Übungsserie (eine Spalte)**: Untertest und Serie wählen, ausgewertet wird nur die Spalte dieses Untertests. Die Lösungen stehen in `data/uebungsserien-loesungen.yaml` (nur die der Seitensprache kommen in die Seite), erzeugt von `python3 scripts/loesungen-vereinheitlichen.py <ordner> --nur-daten` aus den Lösungs-PDFs, **nie von Hand**. PDFs öffnet pdf.js aus
 `static/vendor/pdfjs/` (bewusst nicht von einem CDN: nichts soll das Gerät verlassen; beim
 Aktualisieren beide `.mjs` aus dem npm-Paket `pdfjs-dist` ersetzen). Markiert wird am EMS mit **Bleistift, ein schräger Strich je Kästchen**
 (Anleitung oben auf dem Bogen), nicht mit Kreuzen. Gemessen wird deshalb abgestufte Dunkelheit
