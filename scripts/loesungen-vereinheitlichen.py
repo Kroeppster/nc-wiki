@@ -64,12 +64,21 @@ SPALTE = {
 # Name des Untertests, wo er vom Bogentitel abweicht (alter Untertest)
 UNTERTEST = {'schlauchfiguren': {'de': 'Schlauchfiguren', 'fr': 'Figures tubulaires', 'it': 'Figure tubulari'}}
 SERIE = {'de': 'Serie {n} ({j})', 'fr': 'Série {n} ({j})', 'it': 'Serie {n} ({j})'}
-# Überschrift der Lösungsseite - in einigen PDFs verstümmelt («Lösungen¨», «Solu»)
-# oder mit Zusatz («Solutions: Figures tubulaires (1)»).
-LOESUNG_KOPF = re.compile(r'^\s*(Lösung|Solu)\S*.*$', re.M | re.I)
+# Überschrift der Lösungsseite - in einigen PDFs verstümmelt («Lösungen¨», «Solu»),
+# mit Zusatz («MedNat Lösungen, Serie 2») oder französisch «Réponses».
+LOESUNG_KOPF = re.compile(r'^.*\b(Lösung|Solu|Réponse|Risposte|Correzion|Corrigé)\S*.*$', re.M | re.I)
 # Vermerke, bei denen eine Lösung nicht als Buchstabe stimmt - dann von Hand
 UNLOESBAR = re.compile(r'not solvable|non[- ]résolvable|non risolvibil|nicht lösbar|unlösbar', re.I)
-PAAR = re.compile(r'(?<![\d,.])(\d{1,2})\s*[).:]?[\s​]*([A-E])(?![A-Za-zÀ-ÿ])')
+# «1) B», «1. B», «1 B», «1) (B)», auch mit Zeilenumbruch dazwischen. Die Nummer
+# muss am Zeilenanfang stehen, sonst zählen Zahlen aus Rechenwegen mit.
+ZWSP = '\u200b'
+PAAR = re.compile(r'(?m)^[ \t]*(\d{1,2})[ \t]*[).:]?\s*\(?([A-E])\)?(?![A-Za-zÀ-ÿ0-9])')
+
+
+def text_von(seite):
+    return seite.get_text().replace(ZWSP, '')
+
+
 NAME = re.compile(r'^(\d{4})_([a-z-]+)_S(\d{2})\.pdf$')
 
 
@@ -83,7 +92,7 @@ def lizenz(sprache):
 def paare(text):
     """Nummer -> Buchstabe; None, wenn eine Nummer zwei verschiedene Buchstaben hat."""
     aus = {}
-    for nr, b in PAAR.findall(text.replace('​', '')):
+    for nr, b in PAAR.findall(text.replace(ZWSP, '')):
         nr = int(nr)
         if nr in aus and aus[nr] != b:
             return None
@@ -93,38 +102,77 @@ def paare(text):
 
 def nur_buchstaben(seite):
     """Steht auf der Seite mehr als Überschrift, «1) B»-Paare und Fusszeile?"""
-    t = seite.get_text().replace('​', '')
+    t = text_von(seite)
     t = LOESUNG_KOPF.sub(' ', t)
     t = PAAR.sub(' ', t)
     t = re.sub(r'\d*\s*nc-wiki\.ch|\bS\.\s*\d+|^\s*\d+\s*$', ' ', t, flags=re.M | re.I)
     t = re.sub(r'^.*\bS[ée]rie\b.*$', ' ', t, flags=re.M)        # Titelzeile «… – Serie 2 (2022)»
-    rest = re.sub(r'\s+', '', t)
-    return len(rest) <= 8
+    # Ein Titel («Testserie 28. Mai», «18 Aufgaben Zeit: 50 Minuten») ist keine
+    # Erklärung - erst ab einem Dutzend Wörtern kommt die Seite mit.
+    return len(t.split()) <= 12
 
 
-def loesung_lesen(pfad):
-    """(buchstaben, quelle, seiten, eigene_datei, nur_buchstaben) oder Fehlertext."""
-    eigen = pfad[:-4] + '_Loesung.pdf'
-    if os.path.exists(eigen):
-        doc = pymupdf.open(eigen)
-        seiten = list(range(len(doc)))
-    else:
-        doc = pymupdf.open(pfad)
-        seiten = [i for i in range(len(doc)) if LOESUNG_KOPF.search(doc[i].get_text())]
-        # nur Lösungsseiten am ENDE des Hefts (eine «Lösung» mitten in einer
-        # Aufgabe ist keine Lösungsseite)
-        hinten = []
-        for i in range(len(doc) - 1, -1, -1):
-            if i in seiten:
-                hinten.insert(0, i)
-            elif hinten:
-                break
-            else:
-                break
-        seiten = hinten
-        if not seiten:
-            return 'keine Lösungsseite am Ende gefunden'
-    text = '\n'.join(doc[i].get_text() for i in seiten)
+def mit_aufgabe(seite):
+    """Steht auf der Seite (auch) eine Aufgabe? Eine Frage «16) Un patient
+    reçoit …» oder Antwortmöglichkeiten mit Text «(A) Aucune …». Solche Seiten
+    werden NIE aus dem Aufgaben-PDF genommen."""
+    t = text_von(seite)
+    return bool(re.search(r'(?m)^[ \t]*\d{1,2}[ \t]*[).][ \t]*\S.{30,}', t)
+                or re.search(r'(?m)^[ \t]*\([A-E]\)[ \t]*\S.{3,}', t))
+
+
+def oben(seite, zeichen=260):
+    """Der Anfang der Seite (ohne leere Zeilen) - dort steht eine Überschrift."""
+    return re.sub(r'\s+', ' ', text_von(seite)).strip()[:zeichen]
+
+
+def antwortseite(seite):
+    """Seite mit Antwortmöglichkeiten je Aufgabe («(A)», gleich darauf «(B)»,
+    z. B. die Bild-Lösungen bei Muster zuordnen): dort ist «1) (A)» KEINE Lösung.
+    In einer Lösungsliste «1) (A) 2) (B)» steht immer eine Nummer dazwischen."""
+    return bool(re.search(r'\(A\)\s*\(B\)', text_von(seite)))
+
+
+QUELLEN = re.compile(r'^(\d+\s*)?(nc-wiki\.ch\s*)?(Quellen|Sources|Fonti|Bildquellen|Références)\b', re.I)
+
+
+def kopf(seite):
+    """Trägt die Seite oben eine Lösungsüberschrift? Nur eine kurze Zeile unter
+    den ersten sechs, die nicht mit einer Aufgabennummer beginnt - sonst zählte
+    «17) Sie müssen eine 0.9% NaCl Lösung …» als Überschrift."""
+    zeilen = [z.strip() for z in text_von(seite).split('\n') if z.strip()][:6]
+    return any(len(z) <= 70 and not re.match(r'\d+\s*[).]', z) and LOESUNG_KOPF.search(z) for z in zeilen)
+
+
+def seiten_am_ende(doc):
+    """Die Lösungsseiten am ENDE eines Aufgaben-PDFs. Von hinten her: eine
+    Quellenseite ganz am Schluss wird übersprungen (bleibt im Aufgaben-PDF);
+    dann Seiten mit Lösungsüberschrift oder mit einer Liste «Nummer Buchstabe»,
+    bis der Anfang der Liste (Aufgabe 1) und eine Überschrift dabei sind -
+    höchstens vier. Dahinter dürfen «Hinweise zu den Lösungen» stehen."""
+    i = len(doc) - 1
+    while i >= 0 and QUELLEN.match(oben(doc[i])):
+        i -= 1
+    hinten, nummern, mit_kopf = [], set(), False
+    while i >= 0 and len(hinten) < 4:
+        if antwortseite(doc[i]):
+            break
+        k = kopf(doc[i])
+        p = PAAR.findall(text_von(doc[i]))
+        if not (k or len(p) >= 4):
+            break
+        hinten.insert(0, i)
+        nummern |= {int(n) for n, _ in p}
+        mit_kopf |= k
+        if mit_kopf and 1 in nummern:
+            break
+        i -= 1
+    return hinten if mit_kopf else []
+
+
+def liste_aus(doc, seiten):
+    """(buchstaben) oder Fehlertext - aus genau diesen Seiten."""
+    text = '\n'.join(text_von(doc[i]) for i in seiten)
     if UNLOESBAR.search(text):
         return 'Vermerk «nicht lösbar» auf der Lösungsseite - von Hand klären'
     p = paare(text)
@@ -135,11 +183,48 @@ def loesung_lesen(pfad):
         return f'{n} Aufgaben - der Antwortbogen hat nur 18 Zeilen je Untertest'
     if n < 10 or sorted(p) != list(range(1, n + 1)):
         fehlt = [i for i in range(1, n + 1) if i not in p]
-        extra = [i for i in p if not 1 <= i <= n]
-        return f'nicht genau 1..{n}: fehlt {fehlt}, zusätzlich {extra}'
-    nur = all(nur_buchstaben(doc[i]) for i in seiten)
-    return ([p[i] for i in range(1, n + 1)], os.path.basename(eigen if os.path.exists(eigen) else pfad),
-            [i + 1 for i in seiten], os.path.exists(eigen), nur)
+        return f'Liste unvollständig (bis {n}, fehlt {fehlt})' if n else 'keine Liste «Nummer Buchstabe»'
+    return [p[i] for i in range(1, n + 1)]
+
+
+def loesung_lesen(pfad):
+    """dict(loesungen, quelle, seiten, eigen, nur, bild_loesung) oder Fehlertext.
+
+    Zwei mögliche Fundstellen: die Liste hinten im Aufgaben-PDF und das eigene
+    Lösungs-PDF. Gelten beide, müssen sie übereinstimmen. Hat das Lösungs-PDF
+    keine Buchstaben (nur Bilder mit markierter Antwort), zählt die Liste im
+    Aufgaben-PDF, und das alte Lösungs-PDF kommt ganz als Erklärung mit."""
+    eigen = pfad[:-4] + '_Loesung.pdf'
+    a = pymupdf.open(pfad)
+    ende = seiten_am_ende(a)
+    aus_aufgaben = liste_aus(a, ende) if ende else 'keine Lösungsseite am Ende'
+    aus_eigen, e_seiten, e = None, [], None
+    if os.path.exists(eigen):
+        e = pymupdf.open(eigen)
+        e_seiten = [i for i in range(len(e)) if not antwortseite(e[i])]
+        aus_eigen = liste_aus(e, e_seiten) if e_seiten else 'nur Bild-Lösungen'
+    ok_a, ok_e = isinstance(aus_aufgaben, list), isinstance(aus_eigen, list)
+    if ok_a and ok_e and aus_aufgaben != aus_eigen:
+        abw = [i + 1 for i, (x, y) in enumerate(zip(aus_aufgaben, aus_eigen)) if x != y]
+        return f'Lösungsliste im Aufgaben-PDF und Lösungs-PDF widersprechen sich (Aufgaben {abw})'
+    hinweis = None
+    if ok_a and any(mit_aufgabe(a[i]) for i in ende):
+        gemischt = [i + 1 for i in ende if mit_aufgabe(a[i])]
+        if not ok_e:
+            return f'Lösungsliste steht auf einer Seite zusammen mit einer Aufgabe (S. {gemischt}) - von Hand trennen'
+        hinweis = f'Lösungsliste im Aufgaben-PDF bleibt stehen (S. {gemischt} hat auch eine Aufgabe) - von Hand trennen'
+        ok_a, ende = False, []
+    if ok_e:
+        return dict(loesungen=aus_eigen, quelle=os.path.basename(eigen), seiten=[i + 1 for i in range(len(e))],
+                    eigen=True, nur=all(nur_buchstaben(e[i]) for i in range(len(e))), bild_loesung=False,
+                    entfernen=[i + 1 for i in ende] if ok_a else [], hinweis=hinweis)
+    if ok_a:
+        return dict(loesungen=aus_aufgaben, quelle=os.path.basename(pfad), seiten=[i + 1 for i in ende],
+                    eigen=e is not None, nur=all(nur_buchstaben(a[i]) for i in ende), bild_loesung=e is not None,
+                    entfernen=[i + 1 for i in ende], hinweis=None)
+    if e is not None:
+        return f'Lösungs-PDF: {aus_eigen}; Aufgaben-PDF: {aus_aufgaben}'
+    return aus_aufgaben
 
 
 def serien(untertest):
@@ -160,6 +245,8 @@ def main():
     ap.add_argument('--probe', metavar='ORDNER', help='alles in diesen Ordner bauen, Repo unberührt')
     ap.add_argument('--schreiben', action='store_true', help='im Repo ersetzen und eintragen')
     ap.add_argument('--bericht', metavar='JSON', help='Ergebnis je Serie als JSON (für die Kontrolle)')
+    ap.add_argument('--ohne-gemeldete', action='store_true',
+                    help='mit --schreiben: Serien mit Meldung auslassen (bleiben unverändert), die anderen schreiben')
     a = ap.parse_args()
 
     liste = serien(a.untertest)
@@ -170,7 +257,19 @@ def main():
         if isinstance(r, str):
             fehler.append(f"{s['sprache']}/{s['name']}: {r}")
             continue
-        s['loesungen'], s['quelle'], s['seiten'], s['eigen'], s['nur'] = r
+        s.update(r)
+        # Figuren/Fakten 2022: auch das Einprägephase-PDF trägt hinten die Lösung
+        ep = s['pfad'][:-4] + '_Einpraegephase.pdf'
+        s['einpraegen_entfernen'] = []
+        if os.path.exists(ep):
+            d = pymupdf.open(ep)
+            ende = seiten_am_ende(d)
+            if ende:
+                l = liste_aus(d, ende)
+                if l != s['loesungen']:
+                    fehler.append(f"{s['sprache']}/{s['name']}: Lösung im Einprägephase-PDF passt nicht ({l})")
+                    s['abweichung'] = ['Einprägephase']
+                s['einpraegen_entfernen'] = [i + 1 for i in ende]
         if s['sprache'] == 'de':
             de[s['name']] = s['loesungen']
         ergebnis.append(s)
@@ -182,7 +281,9 @@ def main():
 
     for s in ergebnis:
         print(f"{s['sprache']}/{s['name']:34} {''.join(s['loesungen'])}  aus {s['quelle']} S.{s['seiten']}"
-              f"{'' if s['nur'] else '  + Erklärseiten'}")
+              f"{'' if s['nur'] else '  + Erklärseiten'}{'  (Bild-Lösung)' if s['bild_loesung'] else ''}"
+              f"{'  raus aus Aufgaben: S.' + str(s['entfernen']) if s['entfernen'] else ''}"
+              f"{'  raus aus Einprägephase: S.' + str(s['einpraegen_entfernen']) if s['einpraegen_entfernen'] else ''}")
     print(f'\n{len(ergebnis)} Serien gelesen, {len(fehler)} Meldungen')
     for f in fehler:
         print('  MELDUNG', f)
@@ -192,8 +293,10 @@ def main():
                       f, ensure_ascii=False, indent=1)
     if not (a.probe or a.schreiben):
         return 0
-    if a.schreiben and fehler:
-        sys.exit('Es gibt Meldungen - erst klären (oder die betroffenen Serien bewusst auslassen). Nichts geschrieben.')
+    if a.schreiben and fehler and not a.ohne_gemeldete:
+        sys.exit('Es gibt Meldungen - erst klären oder mit --ohne-gemeldete auslassen. Nichts geschrieben.')
+    if a.ohne_gemeldete:
+        ergebnis = [s for s in ergebnis if not s.get('abweichung')]
 
     ziel_wurzel = os.path.abspath(a.probe) if a.probe else ORDNER
     auftraege, entfernen = [], []
@@ -202,17 +305,34 @@ def main():
         aufgaben_ziel = os.path.join(ziel_wurzel, rel)
         loesung_ziel = aufgaben_ziel[:-4] + '_Loesung.pdf'
         os.makedirs(os.path.dirname(aufgaben_ziel), exist_ok=True)
+        # Was hinten ins neue Lösungs-PDF kommt (zuerst in Kopien - die
+        # Quellen werden gleich ersetzt):
+        #  - das alte Lösungs-PDF ganz, wenn es mehr als Buchstaben enthält
+        #    (Erklärungen, Rechenwege) oder nur Bilder mit markierter Antwort
+        #  - Lösungsseiten aus dem Aufgaben-PDF, wenn dort mehr als die Liste
+        #    steht («Hinweise zu den Lösungen», Erklärung zu einer Aufgabe)
         anhang = []
-        if not s['nur']:
-            quelle = s['pfad'][:-4] + '_Loesung.pdf' if s['eigen'] else s['pfad']
-            # Erklärseiten zuerst in eine Kopie (die Quelle wird gleich ersetzt)
-            kopie = tempfile.mktemp(suffix='.pdf')
-            shutil.copy(quelle, kopie)
-            anhang = [{'pdf': kopie, 'seiten': s['seiten']}]
-        if not s['eigen']:
-            entfernen.append((s['pfad'], aufgaben_ziel, s['seiten']))
+        alt_loesung = s['pfad'][:-4] + '_Loesung.pdf'
+        if os.path.exists(alt_loesung):
+            alt = pymupdf.open(alt_loesung)
+            if s['bild_loesung'] or not all(nur_buchstaben(alt[i]) for i in range(len(alt))):
+                kopie = tempfile.mktemp(suffix='.pdf')
+                shutil.copy(alt_loesung, kopie)
+                anhang.append({'pdf': kopie, 'seiten': list(range(1, len(alt) + 1))})
+        if s['entfernen']:
+            auf = pymupdf.open(s['pfad'])
+            mehr = [x for x in s['entfernen'] if not nur_buchstaben(auf[x - 1])]
+            if mehr:
+                kopie = tempfile.mktemp(suffix='.pdf')
+                shutil.copy(s['pfad'], kopie)
+                anhang.append({'pdf': kopie, 'seiten': mehr})
+            entfernen.append((s['pfad'], aufgaben_ziel, s['entfernen']))
         elif a.probe:
             shutil.copy(s['pfad'], aufgaben_ziel)
+        if s['einpraegen_entfernen']:
+            ep = s['pfad'][:-4] + '_Einpraegephase.pdf'
+            entfernen.append((ep, os.path.join(ziel_wurzel, os.path.relpath(ep, ORDNER)), s['einpraegen_entfernen']))
+        s['anhang_seiten'] = sum(len(x['seiten']) for x in anhang)
         titel = SERIE[s['sprache']].format(n=s['nr'], j=s['jahr'])
         auftraege.append({'sprache': s['sprache'], 'titel': titel, 'untertest-schluessel': SPALTE[s['thema']],
                           **({'untertest': UNTERTEST[s['thema']][s['sprache']]} if s['thema'] in UNTERTEST else {}),
@@ -269,7 +389,7 @@ def daten_eintragen(untertest, ergebnis):
 def downloads_anpassen(ergebnis):
     """Serien, deren Lösung jetzt in einer eigenen Datei steht, aus
     «mit_loesung» nehmen (sonst hiesse der Knopf «Aufgaben mit Lösung»)."""
-    weg = {(s['name'] if s['sprache'] == 'de' else f"{s['sprache']}/{s['name']}") for s in ergebnis if not s['eigen']}
+    weg = {(s['name'] if s['sprache'] == 'de' else f"{s['sprache']}/{s['name']}") for s in ergebnis if s['entfernen']}
     with open(DOWNLOADS, encoding='utf-8') as f:
         zeilen = f.read().split('\n')
     neu = [z for z in zeilen if not (z.startswith('  - ') and z[4:].strip() in weg)]
