@@ -885,8 +885,9 @@ ne manca uno, il generatore mostra un avviso). FR e IT hanno `grammatik: fr|it`:
 caratteristiche con una forma per genere (`{ m: "nervoso", w: "nervosa" }`), articolo davanti
 alle professioni (`fragen.artikel_beruf`: L'avvocata, Lo psicologo), «d'» davanti alle diagnosi
 in francese (`fragen.praep_de`), in italiano diagnosi con articolo sotto `dativ`; professioni
-solo con forma femminile visibilmente diversa. L'Excel qui sotto esiste solo in tedesco –
-modificare FR/IT direttamente nello YAML, poi `node scripts/fakten-generator-sprachen-pruefen.mjs`. Non sciogliere le categorie: una vera serie
+solo con forma femminile visibilmente diversa. L'Excel qui sotto esiste solo in tedesco;
+nomi e gruppi di nomi vengono però ripresi anche in FR e IT durante l'importazione. Professioni,
+malattie e tratti FR/IT: modificare direttamente nello YAML, poi `node scripts/fakten-generator-sprachen-pruefen.mjs`. Non sciogliere le categorie: una vera serie
 dà a ogni fascia d'età tre professioni di **un** campo e tre malattie di **tre** tipi. Le
 domande nascono da modelli di frase (`fragen`), più `namensgruppen`, `dativ`,
 `nicht_attributiv`. Il browser ricorda i gruppi di nomi estratti per ultimi e li riprende solo

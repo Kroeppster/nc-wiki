@@ -900,7 +900,8 @@ caractéristiques avec une forme par genre (`{ m: "nerveux", w: "nerveuse" }`), 
 les professions (`fragen.artikel_beruf` : L'avocate, Lo psicologo), « d' » devant les
 diagnostics (`fragen.praep_de`), en italien diagnostics avec article sous `dativ` ; professions
 uniquement avec une forme féminine visiblement différente. L'Excel ci-dessous n'existe qu'en
-allemand – modifier FR/IT directement dans le YAML, puis
+allemand ; ses noms et groupes de noms sont toutefois repris aussi en FR et en IT lors de
+l'importation. Professions, maladies et traits FR/IT : modifier directement dans le YAML, puis
 `node scripts/fakten-generator-sprachen-pruefen.mjs`. Ne pas dissoudre
 les catégories : une vraie série donne à chaque groupe d'âge trois professions d'**un**
 domaine et trois maladies de **trois** sortes. Les questions naissent de modèles de phrases

@@ -276,7 +276,10 @@ ANLEITUNG = [
      'Knochen …), die drei Nachnamen sind einander ähnlich (Meier, Meister, Mettler). Das macht die Menge lernbar - '
      'und den Untertest schwer. Deshalb braucht jedes Wort die richtige Kategorie.', 0),
     ('Die Blätter', None),
-    ('Namensgruppen: eine Zeile = drei oder mehr ähnlich klingende Namen. Ein Name darf nur in EINER Zeile stehen.', 0),
+    ('Namensgruppen: eine Zeile = drei oder mehr ähnlich klingende Namen (höchstens 8). Ein Name darf nur in EINER '
+     'Zeile stehen.', 0),
+    ('Namen und Namensgruppen gelten für ALLE DREI SPRACHEN: Beim Einlesen werden sie auch in die französische und '
+     'die italienische Liste übernommen. Berufe, Krankheiten und Merkmale gelten nur für Deutsch.', 0),
     ('Einzelne Namen: Nachnamen ohne Gruppe. Mindestens 15, sonst blendet sich der Generator aus.', 0),
     ('Berufe: Berufsfeld (kurz, klein, ohne Leerzeichen, z. B. technik_bau) - männliche Form - weibliche Form. '
      'BEIDE Formen sind Pflicht («Apotheker» und «Apothekerin»): Der Generator würfelt pro Person eine der beiden '
@@ -290,7 +293,7 @@ ANLEITUNG = [
      '«mit Herzprobleme». Links die Form der Liste, rechts die Form nach «mit».', 0),
     ('Was diese Datei nicht ändert', None),
     ('Die Altersangaben und die Fragevorlagen bleiben in der Datei data/fakten-generator/de.yaml. Auch deren langer '
-     'Erklärkommentar bleibt unangetastet.', 0),
+     'Erklärkommentar bleibt unangetastet. In fr.yaml und it.yaml ändert die Datei nur Namen und Namensgruppen.', 0),
 ]
 
 
@@ -705,6 +708,37 @@ def _ersetzen(zeilen, schluessel, neu):
     return zeilen[:start] + neu + zeilen[ende + 1:]
 
 
+SPRACHEN_NAMEN = ('fr', 'it')
+
+
+def namen_vorbereiten(de_pfad, d):
+    """Namen und Namensgruppen sind in allen drei Sprachen gleich. Gibt für
+    fr.yaml und it.yaml (im selben Ordner wie die deutsche Datei) den neuen
+    Text zurück: [(pfad, alter_text, neuer_text)]. Nur diese zwei Abschnitte
+    werden ersetzt, alles andere (Grammatik, Berufe, Fragen) bleibt Zeichen
+    für Zeichen. Fehlt eine Datei (z. B. in einer Testkopie), wird sie
+    übersprungen. Fehler werfen ValueError - dann wird NICHTS geschrieben."""
+    b = bloecke(d)
+    raus = []
+    for sprache in SPRACHEN_NAMEN:
+        pfad = os.path.join(os.path.dirname(os.path.abspath(de_pfad)), f'{sprache}.yaml')
+        if not os.path.isfile(pfad):
+            continue
+        with open(pfad, encoding='utf-8') as f:
+            alt = f.read()
+        zeilen = alt.split('\n')
+        for schluessel in ('namensgruppen', 'namen'):
+            zeilen = _ersetzen(zeilen, schluessel, b[schluessel])
+        neu = '\n'.join(zeilen)
+        probe = yaml.safe_load(neu) or {}
+        if ([[_text(n) for n in g] for g in probe.get('namensgruppen') or []] != d['gruppen']
+                or [_text(n) for n in probe.get('namen') or []] != d['namen']):
+            raise ValueError(f'Interner Fehler: Die Namen in {sprache}.yaml liessen sich nicht sauber übernehmen. '
+                             'Es wurde nichts verändert.')
+        raus.append((pfad, alt, neu))
+    return raus
+
+
 def yaml_schreiben(pfad, d):
     with open(pfad, encoding='utf-8') as f:
         text = f.read()
@@ -841,13 +875,23 @@ def main(argv=None):
             m.h('Die Datei enthält keine Stand-Kennung (nicht aus der frischen Datei entstanden?). Bitte im Pull '
                 'Request genau ansehen, was wegfällt.')
     geschrieben = False
+    andere = []
     if not m.fehler and not args.probe:
         try:
-            yaml_schreiben(args.yaml, neu)
+            andere = namen_vorbereiten(args.yaml, neu)      # zuerst alles prüfen ...
+            yaml_schreiben(args.yaml, neu)                  # ... dann schreiben
+            for pfad, alt_text, neu_text in andere:
+                if neu_text != alt_text:
+                    with open(pfad, 'w', encoding='utf-8', newline='') as f:
+                        f.write(neu_text)
             geschrieben = True
         except ValueError as ex:
             m.fehler.append(str(ex))
     text = bericht(os.path.basename(args.datei), alt, neu, m, geschrieben)
+    geaendert = [os.path.basename(p) for p, alt_text, neu_text in andere if neu_text != alt_text]
+    if geschrieben and geaendert:
+        text += ('\n\nNamen und Namensgruppen sind in allen drei Sprachen gleich und wurden auch in '
+                 + ', '.join(geaendert) + ' übernommen.')
     if args.bericht:
         with open(args.bericht, 'w', encoding='utf-8') as f:
             f.write(text + '\n')

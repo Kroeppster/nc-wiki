@@ -880,7 +880,8 @@ eine, zeigt der Generator dort einen Hinweis). FR und IT haben `grammatik: fr|it
 einer Form je Geschlecht (`{ m: "nerveux", w: "nerveuse" }`), Artikel vor Berufen
 (`fragen.artikel_beruf`: L'avocate, Lo psicologo), «d'» vor Diagnosen (`fragen.praep_de`), IT
 Diagnosen mit Artikel unter `dativ`; Berufe nur mit sichtbar verschiedener weiblicher Form.
-Die Excel unten gibt es nur für Deutsch – FR/IT direkt in der YAML bearbeiten, danach
+Die Excel unten gibt es nur für Deutsch; ihre Namen und Namensgruppen übernimmt das Einlesen aber auch in
+FR und IT. Berufe, Krankheiten und Merkmale für FR/IT direkt in der YAML bearbeiten, danach
 `node scripts/fakten-generator-sprachen-pruefen.mjs`. Kategorien nicht auflösen: Eine
 echte Serie gibt jeder Altersgruppe drei Berufe aus **einem** Feld und drei Krankheiten aus
 **drei** Arten. Fragen entstehen aus Satzvorlagen (`fragen`), dazu `namensgruppen`,

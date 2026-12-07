@@ -206,6 +206,36 @@ def gefuellt(a, blatt, spalte):
     return [r for r in range(wl.ERSTE, ws.max_row + 1) if ws.cell(row=r, column=spalte).value]
 
 
+def sprachen(ordner):
+    print('\n=== Namen gelten fuer alle drei Sprachen (fr.yaml, it.yaml) ===')
+    a = Arbeit(ordner, 'sprachen')
+    for sp in ('fr', 'it'):
+        shutil.copy(os.path.join(os.path.dirname(YAML_ECHT), f'{sp}.yaml'), os.path.join(a.ordner, f'{sp}.yaml'))
+    vorher = {sp: lies(os.path.join(a.ordner, f'{sp}.yaml')) for sp in ('fr', 'it')}
+    import yaml
+    # Fehler in der Excel: dann bleibt auch fr/it unberuehrt
+    a.neu('Einzelne Namen', 'Wulf')                                   # doppelt -> Fehler
+    rc, _ = a.einlesen()
+    pruef('Fehler in der Excel: fr.yaml und it.yaml unveraendert',
+          rc != 0 and all(lies(os.path.join(a.ordner, f'{sp}.yaml')) == vorher[sp] for sp in ('fr', 'it')))
+    r2 = max(x for x in gefuellt(a, 'Einzelne Namen', 1) if a.wb['Einzelne Namen'].cell(row=x, column=1).value == 'Wulf')
+    a.leeren('Einzelne Namen', r2, 1)                                 # das doppelte Wulf wieder weg
+    a.neu('Einzelne Namen', 'Zurbriggen')
+    a.neu('Namensgruppen', 'Imboden', 'Imfeld', 'Imhasly')
+    rc, aus = a.einlesen()
+    d = a.daten()
+    pruef('Einlesen mit neuen Namen gelingt', rc == 0, aus[-300:])
+    for sp in ('fr', 'it'):
+        t = lies(os.path.join(a.ordner, f'{sp}.yaml'))
+        y = yaml.safe_load(t)
+        pruef(f'{sp}.yaml: gleiche Namen und Namensgruppen wie Deutsch',
+              y['namen'] == d['namen'] and y['namensgruppen'] == d['gruppen'] and 'Zurbriggen' in y['namen'])
+        pruef(f'{sp}.yaml: alles andere Zeichen fuer Zeichen gleich',
+              vorher[sp].split('\nnamensgruppen:')[0] == t.split('\nnamensgruppen:')[0]
+              and vorher[sp].split('\nberufe:')[1] == t.split('\nberufe:')[1])
+    pruef('Bericht nennt fr.yaml und it.yaml', 'fr.yaml, it.yaml' in aus, aus[-300:])
+
+
 def felder_leeren(a, felder):
     ws = a.wb['Berufe']
     for r in range(wl.ERSTE, ws.max_row + 1):
@@ -417,17 +447,20 @@ def main():
     ap.add_argument('--ohne-bau', action='store_true', help='Website nicht bauen (schneller)')
     args = ap.parse_args()
     echt_vorher = lies(YAML_ECHT)
+    echt_sp = {sp: lies(os.path.join(os.path.dirname(YAML_ECHT), f'{sp}.yaml')) for sp in ('fr', 'it')}
     ordner = tempfile.mkdtemp(prefix='ncwiki-wortliste-')
     try:
         rundlauf(ordner)
         aenderungen(ordner)
+        sprachen(ordner)
         tippfehler(ordner)
         fehlerfaelle(ordner)
         stand(ordner)
         formeln(ordner)
         if not args.ohne_bau:
             bauen(ordner)
-        pruef('die echte YAML-Datei wurde nie angefasst', lies(YAML_ECHT) == echt_vorher)
+        pruef('die echten YAML-Dateien wurden nie angefasst', lies(YAML_ECHT) == echt_vorher
+              and all(lies(os.path.join(os.path.dirname(YAML_ECHT), f'{sp}.yaml')) == echt_sp[sp] for sp in ('fr', 'it')))
     finally:
         if args.behalten:
             print(f'\nArbeitsordner: {ordner}')
