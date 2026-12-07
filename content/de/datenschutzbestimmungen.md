@@ -7,7 +7,7 @@ menu:
     weight: 3
 ---
 
-Verantwortliche Stelle im Sinne der Datenschutzgesetze, insbesondere der EU-Datenschutzgrundverordnung (DSGVO), ist:
+Verantwortlich für die Bearbeitung von Personendaten auf dieser Website ist:
 
 NCWiki
 8000 Zürich
@@ -17,26 +17,21 @@ Website: https://nc-wiki.ch/
 
 ## Allgemeiner Hinweis
 
-Gestützt auf Artikel 13 der schweizerischen Bundesverfassung und den datenschutzrechtlichen Bestimmungen des Bundes (Datenschutzgesetz, DSG) hat jede Person Anspruch auf Schutz ihrer Privatsphäre sowie auf Schutz vor Missbrauch ihrer persönlichen Daten. Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre Personendaten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.
+Gestützt auf Artikel 13 der schweizerischen Bundesverfassung und das Bundesgesetz über den Datenschutz (DSG) hat jede Person Anspruch auf Schutz ihrer Privatsphäre sowie auf Schutz vor Missbrauch ihrer persönlichen Daten. Wir nehmen den Schutz Ihrer Personendaten ernst und behandeln sie vertraulich, nach den gesetzlichen Vorschriften und dieser Datenschutzerklärung.
 
 In Zusammenarbeit mit unseren Hosting-Providern bemühen wir uns, die Daten so gut wie möglich vor fremden Zugriffen, Verlusten, Missbrauch oder vor Fälschung zu schützen.
 
-Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.
+Wir weisen darauf hin, dass die Datenübertragung im Internet (z. B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.
 
-Durch die Nutzung dieser Website erklären Sie sich mit der Erhebung, Verarbeitung und Nutzung von Daten gemäss der nachfolgenden Beschreibung einverstanden. Diese Website kann grundsätzlich ohne Registrierung besucht werden. Dabei werden Daten wie beispielsweise aufgerufene Seiten bzw. Namen der abgerufenen Datei, Datum und Uhrzeit zu statistischen Zwecken auf dem Server gespeichert, ohne dass diese Daten unmittelbar auf Ihre Person bezogen werden. Personenbezogene Daten, insbesondere Name, Adresse oder E-Mail-Adresse, werden soweit möglich auf freiwilliger Basis erhoben. Ohne Ihre Einwilligung erfolgt keine Weitergabe der Daten an Dritte.
+Diese Website kann ohne Registrierung besucht werden. Personendaten wie Name oder E-Mail-Adresse geben Sie uns nur freiwillig an, etwa über ein Formular oder bei der Anmeldung zum Newsletter. Personendaten werden nur an die in dieser Datenschutzerklärung genannten Dienstleister weitergegeben oder wenn eine gesetzliche Verpflichtung dazu besteht.
 
 ## Bearbeitung von Personendaten
 
-Personendaten sind alle Angaben, die sich auf eine bestimmte oder bestimmbare Person beziehen. Eine betroffene Person ist eine Person, über die Personendaten bearbeitet werden. Bearbeiten umfasst jeden Umgang mit Personendaten, unabhängig von den angewandten Mitteln und Verfahren, insbesondere das Aufbewahren, Bekanntgeben, Beschaffen, Löschen, Speichern, Verändern, Vernichten und Verwenden von Personendaten.
+Personendaten sind alle Angaben, die sich auf eine bestimmte oder bestimmbare Person beziehen. Bearbeiten umfasst jeden Umgang mit Personendaten, unabhängig von den angewandten Mitteln und Verfahren, insbesondere das Beschaffen, Speichern, Verwenden, Bekanntgeben und Löschen.
 
-Wir bearbeiten Personendaten im Einklang mit dem schweizerischen Datenschutzrecht. Im Übrigen bearbeiten wir – soweit und sofern die EU-DSGVO anwendbar ist – Personendaten gemäss folgenden Rechtsgrundlagen im Zusammenhang mit Art. 6 Abs. 1 DSGVO:
+Wir bearbeiten Personendaten nach dem schweizerischen Datenschutzrecht, insbesondere dem DSG.
 
-- **Einwilligung** (Art. 6 Abs. 1 S. 1 lit. a DSGVO) – Die betroffene Person hat ihre Einwilligung in die Verarbeitung der sie betreffenden personenbezogenen Daten für einen spezifischen Zweck oder mehrere bestimmte Zwecke gegeben.
-- **Vertragserfüllung und vorvertragliche Anfragen** (Art. 6 Abs. 1 S. 1 lit. b DSGVO) – Die Verarbeitung ist für die Erfüllung eines Vertrags, dessen Vertragspartei die betroffene Person ist, oder zur Durchführung vorvertraglicher Massnahmen erforderlich, die auf Anfrage der betroffenen Person erfolgen.
-- **Rechtliche Verpflichtung** (Art. 6 Abs. 1 S. 1 lit. c DSGVO) – Die Verarbeitung ist zur Erfüllung einer rechtlichen Verpflichtung erforderlich, der der Verantwortliche unterliegt.
-- **Berechtigte Interessen** (Art. 6 Abs. 1 S. 1 lit. f DSGVO) – Die Verarbeitung ist zur Wahrung der berechtigten Interessen des Verantwortlichen oder eines Dritten erforderlich, sofern nicht die Interessen oder Grundrechte und Grundfreiheiten der betroffenen Person, die den Schutz personenbezogener Daten erfordern, überwiegen.
-
-Wir bearbeiten Personendaten für jene Dauer, die für den jeweiligen Zweck oder die jeweiligen Zwecke erforderlich ist. Bei länger dauernden Aufbewahrungspflichten aufgrund von gesetzlichen und sonstigen Pflichten, denen wir unterliegen, schränken wir die Bearbeitung entsprechend ein.
+Wir bewahren Personendaten nur so lange auf, wie es für den jeweiligen Zweck nötig ist: Anfragen und Meldungen über ein Formular, solange es für die Bearbeitung und die Nachverfolgung nötig ist; Newsletter-Adressen bis zur Abmeldung; veröffentlichte Erfahrungsberichte bis zum Widerruf. Längere gesetzliche Aufbewahrungspflichten bleiben vorbehalten.
 
 ## Sicherheitsmassnahmen
 
@@ -46,7 +41,25 @@ Zu den Massnahmen gehören insbesondere die Sicherung der Vertraulichkeit, Integ
 
 ## Übermittlung von Personendaten
 
-Im Rahmen unserer Verarbeitung von Personendaten kommt es vor, dass die Daten an andere Stellen, Unternehmen, rechtlich selbstständige Organisationseinheiten oder Personen übermittelt oder ihnen gegenüber offengelegt werden – zum Beispiel an mit IT-Aufgaben beauftragte Dienstleister oder Anbieter von Diensten, die in die Website eingebunden werden. In solchen Fällen beachten wir die gesetzlichen Vorgaben und schliessen insbesondere entsprechende Verträge bzw. Vereinbarungen, die dem Schutz Ihrer Daten dienen, mit den Empfängern Ihrer Daten ab.
+Im Rahmen unserer Bearbeitung kommt es vor, dass Personendaten an Dienstleister übermittelt werden, etwa an Anbieter, die unsere Website hosten oder Formulare und den Newsletter für uns abwickeln. Welche das sind, steht in den folgenden Abschnitten. Mit diesen Dienstleistern bestehen, soweit erforderlich, Verträge über die Auftragsbearbeitung.
+
+## Übermittlung ins Ausland
+
+Einige dieser Dienstleister haben ihren Sitz im Ausland:
+
+- **USA:** GitHub Inc. (Hosting der Website und Downloads), Formspree Inc. (Formulare) und Google LLC (Google Analytics, nur mit Ihrer Einwilligung). GitHub und Google sind nach dem Swiss-US Data Privacy Framework zertifiziert; die Schweiz anerkennt für diese Unternehmen einen angemessenen Datenschutz.
+- **Frankreich (EU):** Sendinblue SAS, Betreiberin von Brevo (Newsletter). Frankreich verfügt aus Schweizer Sicht über einen angemessenen Datenschutz.
+
+## Ihre Rechte
+
+Nach dem Datenschutzgesetz haben Sie insbesondere das Recht,
+
+- Auskunft darüber zu verlangen, ob und welche Personendaten wir über Sie bearbeiten,
+- unrichtige Personendaten berichtigen und Personendaten löschen zu lassen,
+- die Herausgabe Ihrer Personendaten oder ihre Übertragung an eine andere Stelle zu verlangen,
+- eine erteilte Einwilligung jederzeit mit Wirkung für die Zukunft zu widerrufen.
+
+Für solche Anfragen genügt eine E-Mail an info@nc-wiki.ch. Sie haben ausserdem das Recht, beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB, [www.edoeb.admin.ch](https://www.edoeb.admin.ch)) eine Anzeige einzureichen.
 
 ## Datenschutzerklärung für SSL-/TLS-Verschlüsselung
 
@@ -54,11 +67,13 @@ Diese Website nutzt aus Gründen der Sicherheit und zum Schutz der Übertragung 
 
 ## Datenschutzerklärung für Server-Logdateien
 
-Der Provider dieser Website (GitHub Pages) erhebt und speichert automatisch Informationen in sogenannten Server-Logdateien, die Ihr Browser automatisch übermittelt. Dies sind insbesondere Browsertyp und -version, verwendetes Betriebssystem, Referrer-URL und Uhrzeit der Serveranfrage. Diese Daten sind nicht bestimmten Personen zuordenbar; eine Zusammenführung mit anderen Datenquellen findet nicht statt.
+Der Provider dieser Website, GitHub Pages (GitHub Inc., USA), erhebt und speichert automatisch Informationen in sogenannten Server-Logdateien, die Ihr Browser übermittelt. Dies sind insbesondere die IP-Adresse, Browsertyp und -version, das verwendete Betriebssystem, die Referrer-URL und die Uhrzeit der Anfrage. Dasselbe gilt für Downloads wie die Testsimulationen und das Kursskript-Archiv: Sie liegen bei GitHub Releases (github.com). Wir ziehen aus diesen Daten keine Rückschlüsse auf Ihre Person und führen sie nicht mit anderen Datenquellen zusammen.
 
-## Kontaktformular und Erfahrungsberichte
+## Formulare und Erfahrungsberichte
 
-Wenn Sie uns über ein Formular auf dieser Website (z.B. Kontaktformular, Anmeldung zum Mitmachen, Erfahrungsbericht einreichen, Fehler melden) Angaben zukommen lassen, werden diese inklusive der von Ihnen angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage bzw. Veröffentlichung des Berichts gespeichert. Diese Formulare werden über den Dienstleister Formspree verarbeitet, siehe Abschnitt «Dienste von Dritten» unten. Ohne Ihre Einwilligung geben wir Ihre Daten nicht an Dritte weiter. Für Erfahrungsberichte gilt zusätzlich das gesonderte Einverständnis zur Veröffentlichung, das beim Einreichen eingeholt wird.
+Wenn Sie uns über ein Formular auf dieser Website (Kontakt, Mitmachen, Erfahrungsbericht einreichen, Fehler melden) Angaben zukommen lassen, werden diese samt Ihren Kontaktdaten über den Dienstleister Formspree Inc. (USA) an uns übermittelt. Wir verwenden sie nur, um Ihre Anfrage, Meldung oder Einreichung zu bearbeiten, und bewahren sie so lange auf, wie es für die Bearbeitung und die Nachverfolgung nötig ist.
+
+Erfahrungsberichte veröffentlichen wir nur mit Ihrem Einverständnis, das wir beim Einreichen einholen. Sie können es jederzeit formlos per E-Mail an info@nc-wiki.ch widerrufen. Wir entfernen dann Ihren Bericht bzw. Ihren Namen von der Website.
 
 ## Newsletter
 
@@ -66,7 +81,7 @@ Wenn Sie unseren Newsletter abonnieren, verwenden wir Ihre E-Mail-Adresse aussch
 
 Für die Anmeldung nutzen wir das Verfahren der doppelten Bestätigung (Double-Opt-in): Nach dem Absenden des Formulars erhalten Sie eine E-Mail mit einem Bestätigungslink. Erst nach dem Klick darauf sind Sie angemeldet. So stellen wir sicher, dass niemand eine fremde E-Mail-Adresse eintragen kann. Damit sich die Einwilligung nachweisen lässt, werden Angaben zur Anmeldung gespeichert, etwa der Zeitpunkt der Anmeldung und der Bestätigung.
 
-Versand und Verwaltung der Adressen übernimmt der Dienstleister Brevo, siehe Abschnitt «Dienste von Dritten» unten. Brevo erfasst dabei, ob ein Newsletter geöffnet und welche Links darin angeklickt werden (Öffnungs- und Klickstatistik).
+Versand und Verwaltung der Adressen übernimmt Brevo, betrieben von Sendinblue SAS mit Sitz in Frankreich. Die Daten werden in der EU verarbeitet. Brevo erfasst dabei, ob ein Newsletter geöffnet und welche Links darin angeklickt werden (Öffnungs- und Klickstatistik).
 
 Sie können Ihre Einwilligung jederzeit widerrufen: über den Abmeldelink in jedem Newsletter, über das Formular auf der Seite «Newsletter abmelden» oder per E-Mail an info@nc-wiki.ch. Danach erhalten Sie keinen Newsletter mehr. Auf Wunsch löschen wir Ihre Adresse vollständig.
 
@@ -78,33 +93,35 @@ Antwortbögen und Konzentrationstests können Sie auf dieser Website per Foto, S
 
 Diese Website nutzt folgende externe Dienste:
 
-- **Formspree** (Formularversand für Kontaktformular, Anmeldung zum Mitmachen, Erfahrungsberichte und Fehlermeldungen) – dabei werden die eingegebenen Daten an Formspree Inc. (USA) übermittelt.
-- **Brevo** (Versand des Newsletters und Verwaltung der Anmeldungen) – dabei werden Ihre E-Mail-Adresse und die Angaben zur Anmeldung an Sendinblue SAS (Frankreich) übermittelt, den Betreiber von Brevo.
-- **Pagefind** (Suchfunktion) und selbst gehostete Schriftarten – laufen vollständig im Browser bzw. werden von unserem eigenen Hosting ausgeliefert, es werden dabei keine Daten an Dritte übertragen.
-- **Google Analytics** (Reichweitenmessung) – wird ausschliesslich dann geladen, wenn Sie im Cookie-Banner aktiv "Akzeptieren" wählen (siehe Abschnitt «Cookies» unten). Ohne diese Einwilligung wird kein Google-Skript nachgeladen und kein entsprechendes Cookie gesetzt. Bei Einwilligung erhebt Google Analytics u.a. Angaben zu besuchten Seiten, Verweildauer und grober geografischer Herkunft (Land/Region, nicht der genaue Standort) und verarbeitet diese auf Servern von Google Ireland Limited bzw. Google LLC (USA). Die Einwilligung kann jederzeit widerrufen werden: über den Link «Cookie-Einstellungen» unten auf jeder Seite und dort «Ablehnen», oder durch Löschen der Browser-Daten dieser Website, wonach der Cookie-Banner erneut erscheint.
+- **GitHub Pages und GitHub Releases** (Hosting der Website und Downloads) – GitHub Inc. (USA), siehe «Datenschutzerklärung für Server-Logdateien».
+- **Formspree** (Formulare) – Formspree Inc. (USA), siehe «Formulare und Erfahrungsberichte».
+- **Brevo** (Newsletter) – Sendinblue SAS (Frankreich), siehe «Newsletter».
+- **Pagefind** (Suchfunktion) und selbst gehostete Schriftarten – laufen vollständig im Browser bzw. werden von unserem eigenen Hosting ausgeliefert; dabei werden keine Daten an Dritte übertragen.
+- **Google Analytics** (Reichweitenmessung) – siehe «Cookies und lokaler Speicher».
 
-Weitere eingebundene Drittanbieter-Inhalte (z.B. Links zu Instagram) führen erst beim aktiven Anklicken zu einer Datenübertragung an den jeweiligen Anbieter.
+Links zu anderen Angeboten (z. B. Instagram oder Discord) führen erst beim Anklicken zu einer Datenübertragung an den jeweiligen Anbieter.
 
-## Urheberrechte
+## Cookies und lokaler Speicher
 
-Die Urheber- und alle anderen Rechte an Inhalten, Bildern oder anderen Dateien auf der Website gehören ausschliesslich NCWiki oder den speziell genannten Rechteinhabern (siehe Lizenzhinweis bei den Übungsaufgaben). Für die Reproduktion von Dateien ausserhalb dieser Lizenz ist die schriftliche Zustimmung des Urheberrechtsträgers im Voraus einzuholen.
+Für die Website selbst setzen wir keine Cookies. Einige Einstellungen speichern wir im lokalen Speicher Ihres Browsers; sie verlassen Ihr Gerät nicht:
 
-## Allgemeiner Haftungsausschluss
+- Ihr Farbschema (hell oder dunkel),
+- Ihre Auswahl im Cookie-Banner,
+- ob Sie ein Hinweis-Fenster schon gesehen haben,
+- ein selbst hochgeladener Konzentrationstest (siehe «Auswertung per Foto»),
+- Ihr gespeicherter eigener Ablauf im Simulationsmodus,
+- die zuletzt gezogenen Namensgruppen im Fakten-Generator.
 
-Alle Angaben unseres Internetangebotes wurden sorgfältig geprüft. Wir bemühen uns, unser Informationsangebot aktuell, inhaltlich richtig und vollständig anzubieten. Trotzdem kann das Auftreten von Fehlern nicht völlig ausgeschlossen werden, womit wir keine Garantie für Vollständigkeit, Richtigkeit und Aktualität von Informationen übernehmen können. Haftungsansprüche aus Schäden materieller oder ideeller Art, die durch die Nutzung der angebotenen Informationen verursacht wurden, sind ausgeschlossen, sofern kein nachweislich vorsätzliches oder grob fahrlässiges Verschulden vorliegt.
+Diese Einträge können Sie jederzeit entfernen, indem Sie die Browser-Daten dieser Website löschen.
 
-Wir übernehmen keine Verantwortung und Haftung für die Inhalte und die Verfügbarkeit von Websites Dritter, die über externe Links dieser Website erreichbar sind. Für den Inhalt der verlinkten Seiten sind ausschliesslich deren Betreiber verantwortlich.
+**Google Analytics:** Im Cookie-Banner können Sie Google Analytics zur Reichweitenmessung zulassen. Nur wenn Sie aktiv «Akzeptieren» wählen, wird das Skript von Google geladen und ein Cookie gesetzt; ohne Einwilligung werden keine Daten an Google übertragen. Mit Einwilligung erfasst Google Analytics unter anderem die besuchten Seiten, die Verweildauer und die ungefähre Herkunft (Land oder Region, nicht den genauen Standort). Google Analytics 4 speichert keine vollständigen IP-Adressen. Die Daten werden von Google Ireland Limited bzw. Google LLC (USA) bearbeitet; Einzelheiten stehen in der [Datenschutzerklärung von Google](https://policies.google.com/privacy?hl=de). Ihre Einwilligung können Sie jederzeit widerrufen: über den Link «Cookie-Einstellungen» unten auf jeder Seite und dort «Ablehnen», oder indem Sie die Browser-Daten dieser Website löschen; danach erscheint der Cookie-Banner erneut.
 
 ## Änderungen
 
-Wir können diese Datenschutzerklärung jederzeit anpassen. Es gilt die jeweils aktuelle, auf dieser Website publizierte Fassung.
+Wir können diese Datenschutzerklärung jederzeit anpassen. Es gilt die jeweils aktuelle, auf dieser Website veröffentlichte Fassung.
 
 ## Fragen zum Datenschutz
 
-Wenn Sie Fragen zum Datenschutz haben, schreiben Sie uns bitte eine E-Mail an info@nc-wiki.ch.
+Wenn Sie Fragen zum Datenschutz haben, schreiben Sie uns eine E-Mail an info@nc-wiki.ch.
 
-## Cookies
-
-Technisch notwendig sind nur wenige Einträge im lokalen Speicher Ihres Browsers, kein echtes Cookie – etwa Ihre Farbschema-Einstellung und Ihre Cookie-Auswahl selbst.
-
-Zusätzlich bieten wir im Cookie-Banner die Möglichkeit, Google Analytics zur Reichweitenmessung zu aktivieren. Dieses wird nur bei aktiver Einwilligung geladen und setzt erst dann ein Cookie; ohne Einwilligung findet keinerlei Übermittlung an Google statt. Details siehe Abschnitt «Dienste von Dritten» oben.
+Stand: Dezember 2026

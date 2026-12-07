@@ -21,3 +21,5 @@ Teniamo molto alla correttezza delle nostre informazioni sull'AMS. Fanno comunqu
 Le testimonianze riflettono le esperienze e le opinioni personali di chi le ha scritte.
 
 Ci riserviamo il diritto di abbreviare o di non pubblicare le testimonianze inviate, in particolare se contengono affermazioni offensive o inappropriate.
+
+Non ci assumiamo alcuna responsabilità per i contenuti e la disponibilità dei siti di terzi a cui rimandiamo. Ne sono responsabili esclusivamente i rispettivi gestori.

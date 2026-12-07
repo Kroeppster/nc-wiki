@@ -7,7 +7,7 @@ menu:
     weight: 3
 ---
 
-Il responsabile del trattamento ai sensi delle leggi sulla protezione dei dati, in particolare del Regolamento generale sulla protezione dei dati dell'UE (GDPR), è:
+Il titolare del trattamento dei dati personali su questo sito è:
 
 NCWiki
 8000 Zurigo
@@ -17,26 +17,21 @@ Sito web: https://nc-wiki.ch/
 
 ## Avviso generale
 
-In base all'articolo 13 della Costituzione federale svizzera e alle disposizioni federali in materia di protezione dei dati (Legge sulla protezione dei dati, LPD), ogni persona ha diritto alla tutela della propria sfera privata e alla protezione dall'uso improprio dei propri dati personali. I gestori di queste pagine prendono molto sul serio la protezione dei Suoi dati personali. Trattiamo i Suoi dati personali in modo confidenziale e conformemente alle disposizioni di legge sulla protezione dei dati nonché alla presente informativa.
+In base all'articolo 13 della Costituzione federale svizzera e alla legge federale sulla protezione dei dati (LPD), ogni persona ha diritto alla tutela della propria sfera privata e alla protezione dall'uso improprio dei propri dati personali. Prendiamo sul serio la protezione dei Suoi dati personali e li trattiamo in modo confidenziale, conformemente alle disposizioni di legge e alla presente informativa.
 
-In collaborazione con i nostri fornitori di hosting, ci impegniamo a proteggere il più possibile i dati da accessi non autorizzati, perdite, abusi o falsificazioni.
+In collaborazione con i nostri provider di hosting ci impegniamo a proteggere il più possibile i dati da accessi non autorizzati, perdite, abusi o falsificazioni.
 
-Segnaliamo che la trasmissione dei dati su Internet (ad es. nella comunicazione via e-mail) può presentare delle falle di sicurezza. Una protezione completa dei dati dall'accesso di terzi non è possibile.
+Facciamo presente che la trasmissione di dati su Internet (ad es. nella comunicazione via e-mail) può presentare lacune di sicurezza. Una protezione completa dei dati dall'accesso da parte di terzi non è possibile.
 
-Utilizzando questo sito, accetta la raccolta, il trattamento e l'utilizzo dei dati secondo quanto descritto di seguito. Questo sito può in linea di principio essere consultato senza registrazione. In tal caso vengono memorizzati sul server, a scopo statistico, dati come le pagine visitate ovvero il nome del file richiesto, la data e l'ora, senza che tali dati siano direttamente riconducibili alla Sua persona. I dati personali, in particolare nome, indirizzo o indirizzo e-mail, vengono raccolti per quanto possibile su base volontaria. Senza il Suo consenso, i dati non vengono trasmessi a terzi.
+Questo sito può essere visitato senza registrazione. Dati personali come il nome o l'indirizzo e-mail ce li comunica solo volontariamente, ad esempio tramite un modulo o con l'iscrizione alla newsletter. I dati personali vengono trasmessi solo ai fornitori di servizi indicati nella presente informativa o quando lo impone un obbligo di legge.
 
 ## Trattamento dei dati personali
 
-I dati personali sono tutte le informazioni riferite a una persona identificata o identificabile. Una persona interessata è una persona i cui dati personali vengono trattati. Il trattamento comprende qualsiasi gestione di dati personali, indipendentemente dai mezzi e dalle procedure utilizzate, in particolare la conservazione, la comunicazione, l'acquisizione, la cancellazione, la memorizzazione, la modifica, la distruzione e l'utilizzo di dati personali.
+Per dati personali si intendono tutte le informazioni che si riferiscono a una persona identificata o identificabile. Il trattamento comprende qualsiasi operazione relativa ai dati personali, indipendentemente dai mezzi e dalle procedure utilizzati, in particolare la raccolta, la conservazione, l'utilizzo, la comunicazione e la cancellazione.
 
-Trattiamo i dati personali in conformità con il diritto svizzero sulla protezione dei dati. Inoltre, nella misura in cui è applicabile il GDPR UE, trattiamo i dati personali secondo le seguenti basi giuridiche in relazione all'art. 6 par. 1 GDPR:
+Trattiamo i dati personali conformemente al diritto svizzero sulla protezione dei dati, in particolare alla LPD.
 
-- **Consenso** (art. 6 par. 1 lett. a GDPR) – l'interessato ha espresso il consenso al trattamento dei propri dati personali per una o più finalità specifiche.
-- **Esecuzione di un contratto e richieste precontrattuali** (art. 6 par. 1 lett. b GDPR) – il trattamento è necessario all'esecuzione di un contratto di cui è parte l'interessato, o all'esecuzione di misure precontrattuali adottate su richiesta dello stesso.
-- **Obbligo legale** (art. 6 par. 1 lett. c GDPR) – il trattamento è necessario per adempiere un obbligo legale al quale è soggetto il titolare del trattamento.
-- **Interessi legittimi** (art. 6 par. 1 lett. f GDPR) – il trattamento è necessario per il perseguimento del legittimo interesse del titolare del trattamento o di terzi, a condizione che non prevalgano gli interessi o i diritti e le libertà fondamentali dell'interessato.
-
-Trattiamo i dati personali per il periodo necessario alla rispettiva finalità o alle rispettive finalità. In caso di obblighi di conservazione più lunghi derivanti da obblighi legali o di altro tipo, limitiamo di conseguenza il trattamento.
+Conserviamo i dati personali solo per il tempo necessario allo scopo: le richieste e le segnalazioni inviate tramite un modulo, finché è necessario per la loro elaborazione e il loro seguito; gli indirizzi della newsletter, fino alla disiscrizione; le testimonianze pubblicate, fino alla revoca del consenso. Restano riservati obblighi di conservazione più lunghi previsti dalla legge.
 
 ## Misure di sicurezza
 
@@ -46,7 +41,25 @@ Tra queste misure rientrano in particolare la garanzia della riservatezza, dell'
 
 ## Trasmissione di dati personali
 
-Nell'ambito del trattamento dei dati personali, può accadere che i dati vengano trasmessi ad altri enti, aziende o persone, o vengano loro comunicati – ad esempio a fornitori di servizi incaricati di compiti informatici o a fornitori di servizi integrati nel sito. In tali casi rispettiamo le disposizioni di legge e concludiamo in particolare contratti o accordi appropriati a tutela dei Suoi dati con i destinatari degli stessi.
+Nell'ambito del nostro trattamento può accadere che i dati personali vengano trasmessi a fornitori di servizi, ad esempio a chi ospita il nostro sito o gestisce per noi i moduli e la newsletter. Sono indicati nelle sezioni seguenti. Con questi fornitori esistono, per quanto necessario, contratti per il trattamento dei dati per conto terzi.
+
+## Trasmissione all'estero
+
+Alcuni di questi fornitori hanno sede all'estero:
+
+- **Stati Uniti:** GitHub Inc. (hosting del sito e download), Formspree Inc. (moduli) e Google LLC (Google Analytics, solo con il Suo consenso). GitHub e Google sono certificati secondo lo Swiss-US Data Privacy Framework; la Svizzera riconosce per queste aziende un livello adeguato di protezione dei dati.
+- **Francia (UE):** Sendinblue SAS, gestore di Brevo (newsletter). Dal punto di vista svizzero, la Francia garantisce un livello adeguato di protezione dei dati.
+
+## I Suoi diritti
+
+Secondo la legge sulla protezione dei dati, Lei ha in particolare il diritto di:
+
+- chiedere se e quali dati personali che La riguardano trattiamo,
+- far rettificare dati inesatti e far cancellare i Suoi dati personali,
+- chiedere la consegna dei Suoi dati personali o la loro trasmissione a un altro titolare,
+- revocare in qualsiasi momento, con effetto per il futuro, un consenso dato.
+
+Per queste richieste basta un'e-mail a info@nc-wiki.ch. Ha inoltre il diritto di presentare una denuncia all'Incaricato federale della protezione dei dati e della trasparenza (IFPDT, [www.edoeb.admin.ch](https://www.edoeb.admin.ch/it)).
 
 ## Informativa sulla crittografia SSL/TLS
 
@@ -54,11 +67,13 @@ Questo sito utilizza, per motivi di sicurezza e per proteggere la trasmissione d
 
 ## Informativa sui file di log del server
 
-Il fornitore di questo sito (GitHub Pages) raccoglie e memorizza automaticamente informazioni nei cosiddetti file di log del server, che il Suo browser trasmette automaticamente. Si tratta in particolare del tipo e della versione del browser, del sistema operativo utilizzato, dell'URL di provenienza e dell'orario della richiesta al server. Questi dati non sono riconducibili a persone determinate; non viene effettuato alcun incrocio con altre fonti di dati.
+Il provider di questo sito, GitHub Pages (GitHub Inc., Stati Uniti), raccoglie e memorizza automaticamente informazioni nei cosiddetti file di log del server, che il Suo browser trasmette. Si tratta in particolare dell'indirizzo IP, del tipo e della versione del browser, del sistema operativo utilizzato, dell'URL di provenienza e dell'ora della richiesta. Lo stesso vale per i download, come le simulazioni del test e l'archivio delle dispense del corso: si trovano su GitHub Releases (github.com). Da questi dati non traiamo conclusioni sulla Sua persona e non li combiniamo con altre fonti di dati.
 
-## Modulo di contatto e testimonianze
+## Moduli e testimonianze
 
-Se ci trasmette informazioni tramite un modulo di questo sito (ad es. modulo di contatto, iscrizione per partecipare, invio di una testimonianza, segnalazione di un errore), queste, inclusi i dati di contatto forniti, vengono memorizzate ai fini della gestione della richiesta ovvero della pubblicazione della testimonianza. Questi moduli vengono elaborati tramite il fornitore Formspree, veda la sezione «Servizi di terzi» qui sotto. Senza il Suo consenso non trasmettiamo i Suoi dati a terzi. Per le testimonianze viene inoltre richiesto un consenso separato alla pubblicazione al momento dell'invio.
+Se ci trasmette informazioni tramite un modulo di questo sito (contatto, partecipare, inviare una testimonianza, segnalare un errore), queste ci arrivano, insieme ai Suoi dati di contatto, tramite il fornitore Formspree Inc. (Stati Uniti). Le utilizziamo solo per elaborare la Sua richiesta, segnalazione o testimonianza e le conserviamo finché è necessario per la loro elaborazione e il loro seguito.
+
+Pubblichiamo le testimonianze solo con il Suo consenso, che raccogliamo al momento dell'invio. Può revocarlo in qualsiasi momento, senza formalità, con un'e-mail a info@nc-wiki.ch. Rimuoviamo quindi dal sito la Sua testimonianza o il Suo nome.
 
 ## Newsletter
 
@@ -66,7 +81,7 @@ Se si iscrive alla nostra newsletter, utilizziamo il Suo indirizzo e-mail esclus
 
 Per l'iscrizione utilizziamo la procedura di doppia conferma (double opt-in): dopo l'invio del modulo riceve un'e-mail con un link di conferma. L'iscrizione è valida solo dopo aver cliccato su questo link. In questo modo ci assicuriamo che nessuno possa inserire l'indirizzo e-mail di un'altra persona. Per poter dimostrare il consenso vengono memorizzate informazioni sull'iscrizione, ad esempio la data e l'ora dell'iscrizione e della conferma.
 
-L'invio della newsletter e la gestione degli indirizzi sono affidati al fornitore Brevo, veda la sezione «Servizi di terzi» qui sotto. Brevo rileva se una newsletter viene aperta e quali link vengono cliccati (statistiche di apertura e di clic).
+L'invio della newsletter e la gestione degli indirizzi sono affidati a Brevo, gestito da Sendinblue SAS con sede in Francia. I dati vengono trattati nell'UE. Brevo rileva se una newsletter viene aperta e quali link vengono cliccati (statistiche di apertura e di clic).
 
 Può revocare il Suo consenso in qualsiasi momento: tramite il link di disiscrizione presente in ogni newsletter, tramite il modulo della pagina «Annullare l'iscrizione alla newsletter» o per e-mail a info@nc-wiki.ch. Da quel momento non riceverà più la newsletter. Su richiesta cancelliamo completamente il Suo indirizzo.
 
@@ -78,33 +93,37 @@ Su questo sito può far valutare fogli delle risposte e test di concentrazione a
 
 Questo sito utilizza i seguenti servizi esterni:
 
-- **Formspree** (invio dei moduli di contatto, iscrizione per partecipare, testimonianze e segnalazioni di errori) – i dati inseriti vengono trasmessi a Formspree Inc. (USA).
-- **Brevo** (invio della newsletter e gestione delle iscrizioni) – il Suo indirizzo e-mail e le informazioni sull'iscrizione vengono trasmessi a Sendinblue SAS (Francia), che gestisce Brevo.
-- **Pagefind** (funzione di ricerca) e font ospitati sul nostro server – funzionano interamente nel browser o vengono forniti dal nostro stesso hosting, senza trasmissione di dati a terzi.
-- **Google Analytics** (misurazione dell'audience) – viene caricato solo se sceglie attivamente «Accetta» nel banner dei cookie (veda la sezione «Cookie» qui sotto). Senza questo consenso non viene caricato alcuno script Google e non viene impostato alcun cookie corrispondente. In caso di consenso, Google Analytics raccoglie tra l'altro informazioni sulle pagine visitate, la durata della visita e un'origine geografica approssimativa (paese/regione, non la posizione esatta), trattate su server di Google Ireland Limited o Google LLC (USA). Il consenso può essere revocato in qualsiasi momento: tramite il link «Impostazioni dei cookie» in fondo a ogni pagina e poi «Rifiuta», oppure cancellando i dati del browser relativi a questo sito, dopodiché il banner dei cookie ricomparirà.
+- **GitHub Pages e GitHub Releases** (hosting del sito e download) – GitHub Inc. (Stati Uniti), vedi «Informativa sui file di log del server».
+- **Formspree** (moduli) – Formspree Inc. (Stati Uniti), vedi «Moduli e testimonianze».
+- **Brevo** (newsletter) – Sendinblue SAS (Francia), vedi «Newsletter».
+- **Pagefind** (funzione di ricerca) e caratteri ospitati sul nostro server – funzionano interamente nel browser o vengono forniti dal nostro hosting; nessun dato viene trasmesso a terzi.
+- **Google Analytics** (misurazione del traffico) – vedi «Cookie e memoria locale».
 
-Altri contenuti di terzi integrati (ad es. link a Instagram) comportano una trasmissione di dati al rispettivo fornitore solo in caso di clic attivo.
+I link ad altre offerte (ad es. Instagram o Discord) comportano una trasmissione di dati al rispettivo fornitore solo nel momento in cui li si clicca.
 
-## Diritti d'autore
+## Cookie e memoria locale
 
-I diritti d'autore e tutti gli altri diritti su contenuti, immagini o altri file del sito appartengono esclusivamente a NCWiki o ai titolari dei diritti espressamente indicati (veda l'avviso di licenza per gli esercizi). Per la riproduzione di file al di fuori di questa licenza è necessario il consenso scritto preventivo del titolare dei diritti d'autore.
+Il sito stesso non imposta cookie. Alcune impostazioni vengono salvate nella memoria locale del Suo browser; non lasciano il Suo dispositivo:
 
-## Esclusione generale di responsabilità
+- il Suo tema (chiaro o scuro),
+- la Sua scelta nel banner dei cookie,
+- se ha già visto una finestra informativa,
+- un test di concentrazione caricato da Lei (vedi «Valutazione tramite foto»),
+- il Suo svolgimento personale salvato nella modalità simulazione,
+- gli ultimi gruppi di nomi estratti nel generatore di esercizi per la memorizzazione di fatti.
 
-Tutte le informazioni della nostra offerta online sono state accuratamente verificate. Ci impegniamo a offrire informazioni aggiornate, corrette e complete. Ciononostante non si può escludere del tutto la presenza di errori, per cui non possiamo garantire la completezza, la correttezza e l'attualità delle informazioni. Sono escluse pretese di responsabilità per danni materiali o immateriali causati dall'utilizzo delle informazioni offerte, salvo dolo o colpa grave comprovati.
+Può rimuovere questi dati in qualsiasi momento cancellando i dati di navigazione di questo sito.
 
-Non ci assumiamo alcuna responsabilità per i contenuti e la disponibilità di siti web di terzi raggiungibili tramite link esterni presenti su questo sito. Per il contenuto delle pagine collegate sono responsabili esclusivamente i rispettivi gestori.
+**Google Analytics:** nel banner dei cookie può consentire Google Analytics per la misurazione del traffico. Lo script di Google viene caricato e un cookie impostato solo se sceglie attivamente «Accetta»; senza consenso nessun dato viene trasmesso a Google. Con il Suo consenso, Google Analytics registra tra l'altro le pagine visitate, la durata della visita e la provenienza approssimativa (paese o regione, non la posizione esatta). Google Analytics 4 non memorizza indirizzi IP completi. I dati sono trattati da Google Ireland Limited o Google LLC (Stati Uniti); i dettagli si trovano nell'[informativa sulla privacy di Google](https://policies.google.com/privacy?hl=it). Può revocare il Suo consenso in qualsiasi momento: tramite il link «Impostazioni dei cookie» in fondo a ogni pagina e poi «Rifiuta», oppure cancellando i dati di navigazione di questo sito; il banner dei cookie riappare quindi.
 
 ## Modifiche
 
-Possiamo adattare questa informativa sulla privacy in qualsiasi momento. Fa fede la versione attuale pubblicata su questo sito.
+Possiamo modificare la presente informativa in qualsiasi momento. Fa fede la versione attuale pubblicata su questo sito.
 
 ## Domande sulla protezione dei dati
 
-Per domande relative alla protezione dei dati, ci scriva a info@nc-wiki.ch.
+Per qualsiasi domanda sulla protezione dei dati, ci scriva un'e-mail a info@nc-wiki.ch.
 
-## Cookie
+La presente informativa è una traduzione della versione tedesca. In caso di divergenze tra le versioni linguistiche, fa fede la versione tedesca.
 
-Nella memoria locale del Suo browser conserviamo solo pochi elementi tecnicamente necessari, non un vero e proprio cookie – ad esempio la Sua impostazione del tema e questa stessa scelta relativa ai cookie.
-
-Inoltre, tramite il banner dei cookie può attivare Google Analytics per la misurazione dell'audience. Questo viene caricato solo con il Suo consenso attivo e imposta un cookie solo a quel punto; senza consenso non avviene alcuna trasmissione a Google. Dettagli nella sezione «Servizi di terzi» qui sopra.
+Stato: dicembre 2026

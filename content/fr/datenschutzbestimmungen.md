@@ -7,7 +7,7 @@ menu:
     weight: 3
 ---
 
-Le responsable du traitement au sens du droit de la protection des données, notamment du Règlement général sur la protection des données de l'UE (RGPD), est :
+Le responsable du traitement des données personnelles sur ce site est :
 
 NCWiki
 8000 Zurich
@@ -17,26 +17,21 @@ Site web : https://nc-wiki.ch/
 
 ## Remarque générale
 
-En vertu de l'article 13 de la Constitution fédérale suisse et des dispositions fédérales en matière de protection des données (loi sur la protection des données, LPD), toute personne a droit à la protection de sa sphère privée ainsi qu'à une protection contre l'usage abusif de ses données personnelles. Les exploitants de ces pages prennent très au sérieux la protection de vos données personnelles. Nous traitons vos données à caractère personnel de manière confidentielle et conformément aux dispositions légales en matière de protection des données ainsi qu'à la présente déclaration.
+En vertu de l'article 13 de la Constitution fédérale suisse et de la loi fédérale sur la protection des données (LPD), toute personne a droit à la protection de sa sphère privée ainsi qu'à une protection contre l'usage abusif de ses données personnelles. Nous prenons au sérieux la protection de vos données personnelles et les traitons de manière confidentielle, conformément aux dispositions légales et à la présente déclaration.
 
 En collaboration avec nos hébergeurs, nous nous efforçons de protéger au mieux les données contre les accès non autorisés, les pertes, les abus ou la falsification.
 
 Nous attirons votre attention sur le fait que la transmission de données sur Internet (par exemple lors d'une communication par e-mail) peut présenter des failles de sécurité. Une protection intégrale des données contre l'accès par des tiers n'est pas possible.
 
-En utilisant ce site, vous acceptez la collecte, le traitement et l'utilisation des données conformément à la description suivante. Ce site peut en principe être consulté sans inscription. Des données telles que les pages consultées, le nom du fichier demandé, la date et l'heure sont alors enregistrées sur le serveur à des fins statistiques, sans être directement rattachées à votre personne. Les données à caractère personnel, notamment le nom, l'adresse ou l'adresse e-mail, sont collectées dans la mesure du possible sur une base volontaire. Sans votre consentement, aucune donnée n'est transmise à des tiers.
+Ce site peut être consulté sans inscription. Vous ne nous communiquez des données personnelles comme votre nom ou votre adresse e-mail que volontairement, par exemple via un formulaire ou lors de l'inscription à la newsletter. Les données personnelles ne sont transmises qu'aux prestataires mentionnés dans la présente déclaration ou lorsqu'une obligation légale l'exige.
 
 ## Traitement des données personnelles
 
-Les données personnelles sont toutes les informations se rapportant à une personne identifiée ou identifiable. La personne concernée est une personne dont les données personnelles sont traitées. Le traitement comprend toute opération relative aux données personnelles, quels que soient les moyens et procédés utilisés, notamment la conservation, la communication, l'obtention, l'effacement, l'enregistrement, la modification, la destruction et l'utilisation de données personnelles.
+Les données personnelles sont toutes les informations se rapportant à une personne identifiée ou identifiable. Le traitement comprend toute opération relative aux données personnelles, quels que soient les moyens et procédés utilisés, notamment la collecte, l'enregistrement, l'utilisation, la communication et l'effacement.
 
-Nous traitons les données personnelles conformément au droit suisse de la protection des données. Par ailleurs, dans la mesure où le RGPD est applicable, nous traitons les données personnelles selon les bases légales suivantes en lien avec l'art. 6 al. 1 RGPD :
+Nous traitons les données personnelles conformément au droit suisse de la protection des données, en particulier la LPD.
 
-- **Consentement** (art. 6 al. 1 phr. 1 let. a RGPD) – la personne concernée a donné son consentement au traitement des données la concernant pour une ou plusieurs finalités spécifiques.
-- **Exécution d'un contrat et démarches précontractuelles** (art. 6 al. 1 phr. 1 let. b RGPD) – le traitement est nécessaire à l'exécution d'un contrat auquel la personne concernée est partie, ou à des mesures précontractuelles prises à sa demande.
-- **Obligation légale** (art. 6 al. 1 phr. 1 let. c RGPD) – le traitement est nécessaire au respect d'une obligation légale à laquelle le responsable est soumis.
-- **Intérêts légitimes** (art. 6 al. 1 phr. 1 let. f RGPD) – le traitement est nécessaire aux fins des intérêts légitimes poursuivis par le responsable ou par un tiers, à moins que ne prévalent les intérêts ou les droits et libertés fondamentaux de la personne concernée.
-
-Nous traitons les données personnelles pendant la durée nécessaire à la finalité ou aux finalités concernées. En cas d'obligations de conservation plus longues résultant d'obligations légales ou autres, nous limitons le traitement en conséquence.
+Nous ne conservons les données personnelles que le temps nécessaire à la finalité concernée : les demandes et signalements envoyés via un formulaire, aussi longtemps que nécessaire à leur traitement et à leur suivi ; les adresses de la newsletter, jusqu'à la désinscription ; les témoignages publiés, jusqu'à la révocation du consentement. Les obligations légales de conservation plus longues demeurent réservées.
 
 ## Mesures de sécurité
 
@@ -46,7 +41,25 @@ Ces mesures comprennent notamment la garantie de la confidentialité, de l'inté
 
 ## Transmission de données personnelles
 
-Dans le cadre de notre traitement de données personnelles, il peut arriver que des données soient transmises à d'autres organismes, entreprises ou personnes, ou leur soient divulguées – par exemple à des prestataires chargés de tâches informatiques ou à des fournisseurs de services intégrés au site. Dans ces cas, nous respectons les exigences légales et concluons notamment les contrats ou accords appropriés servant à la protection de vos données avec les destinataires de celles-ci.
+Dans le cadre de notre traitement, il arrive que des données personnelles soient transmises à des prestataires, par exemple à ceux qui hébergent notre site ou qui gèrent pour nous les formulaires et la newsletter. Ils sont indiqués dans les sections suivantes. Avec ces prestataires, des contrats de sous-traitance existent dans la mesure où ils sont nécessaires.
+
+## Transmission à l'étranger
+
+Certains de ces prestataires ont leur siège à l'étranger :
+
+- **États-Unis :** GitHub Inc. (hébergement du site et téléchargements), Formspree Inc. (formulaires) et Google LLC (Google Analytics, uniquement avec votre consentement). GitHub et Google sont certifiés selon le Swiss-US Data Privacy Framework ; la Suisse reconnaît pour ces entreprises un niveau de protection des données adéquat.
+- **France (UE) :** Sendinblue SAS, exploitante de Brevo (newsletter). Du point de vue suisse, la France dispose d'un niveau de protection des données adéquat.
+
+## Vos droits
+
+Selon la loi sur la protection des données, vous avez notamment le droit :
+
+- de demander si nous traitons des données personnelles vous concernant et lesquelles,
+- de faire rectifier des données inexactes et de faire effacer vos données personnelles,
+- de demander la remise de vos données personnelles ou leur transmission à un autre organisme,
+- de révoquer à tout moment, avec effet pour l'avenir, un consentement donné.
+
+Un e-mail à info@nc-wiki.ch suffit pour ces demandes. Vous avez en outre le droit de vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT, [www.edoeb.admin.ch](https://www.edoeb.admin.ch/fr)) par voie de dénonciation.
 
 ## Déclaration de protection des données pour le chiffrement SSL/TLS
 
@@ -54,11 +67,13 @@ Ce site utilise, pour des raisons de sécurité et afin de protéger la transmis
 
 ## Déclaration de protection des données pour les fichiers journaux du serveur
 
-Le fournisseur de ce site (GitHub Pages) collecte et enregistre automatiquement des informations dans des fichiers journaux du serveur que votre navigateur transmet automatiquement. Il s'agit notamment du type et de la version du navigateur, du système d'exploitation utilisé, de l'URL de provenance et de l'heure de la requête au serveur. Ces données ne permettent pas d'identifier une personne déterminée ; elles ne sont pas recoupées avec d'autres sources de données.
+Le fournisseur de ce site, GitHub Pages (GitHub Inc., États-Unis), collecte et enregistre automatiquement des informations dans des fichiers journaux du serveur que votre navigateur transmet. Il s'agit notamment de l'adresse IP, du type et de la version du navigateur, du système d'exploitation utilisé, de l'URL de provenance et de l'heure de la requête. Il en va de même pour les téléchargements comme les simulations de test et les archives des scripts de cours : ils sont hébergés sur GitHub Releases (github.com). Nous ne tirons de ces données aucune conclusion sur votre personne et ne les recoupons pas avec d'autres sources de données.
 
-## Formulaire de contact et témoignages
+## Formulaires et témoignages
 
-Lorsque vous nous transmettez des informations via un formulaire de ce site (par ex. formulaire de contact, inscription pour s'engager, soumission d'un témoignage, signalement d'une erreur), celles-ci, y compris les coordonnées indiquées, sont enregistrées afin de traiter votre demande ou de publier votre témoignage. Ces formulaires sont traités via le prestataire Formspree, voir la section « Services de tiers » ci-dessous. Sans votre consentement, nous ne transmettons pas vos données à des tiers. Pour les témoignages, un consentement distinct à la publication est en outre recueilli lors de la soumission.
+Lorsque vous nous transmettez des informations via un formulaire de ce site (contact, s'engager, soumettre un témoignage, signaler une erreur), celles-ci nous parviennent, avec vos coordonnées, par l'intermédiaire du prestataire Formspree Inc. (États-Unis). Nous les utilisons uniquement pour traiter votre demande, votre signalement ou votre envoi, et les conservons aussi longtemps que nécessaire à leur traitement et à leur suivi.
+
+Nous ne publions les témoignages qu'avec votre accord, recueilli lors de la soumission. Vous pouvez le révoquer à tout moment, sans formalité, par e-mail à info@nc-wiki.ch. Nous retirons alors votre témoignage ou votre nom du site.
 
 ## Newsletter
 
@@ -66,7 +81,7 @@ Si vous vous abonnez à notre newsletter, nous utilisons votre adresse e-mail un
 
 L'inscription se fait selon la procédure de double confirmation (double opt-in) : après l'envoi du formulaire, vous recevez un e-mail contenant un lien de confirmation. Vous n'êtes inscrit·e qu'après avoir cliqué sur ce lien. Nous nous assurons ainsi que personne ne peut inscrire l'adresse e-mail d'une autre personne. Afin que votre consentement puisse être prouvé, des informations sur l'inscription sont enregistrées, par exemple l'heure de l'inscription et de la confirmation.
 
-L'envoi de la newsletter et la gestion des adresses sont assurés par le prestataire Brevo, voir la section « Services de tiers » ci-dessous. Brevo enregistre à cette occasion si une newsletter est ouverte et quels liens y sont cliqués (statistiques d'ouverture et de clics).
+L'envoi et la gestion des adresses sont assurés par Brevo, exploité par Sendinblue SAS, dont le siège est en France. Les données sont traitées dans l'UE. Brevo enregistre à cette occasion si une newsletter est ouverte et quels liens y sont cliqués (statistiques d'ouverture et de clics).
 
 Vous pouvez retirer votre consentement à tout moment : via le lien de désinscription figurant dans chaque newsletter, via le formulaire de la page « Se désabonner de la newsletter » ou par e-mail à info@nc-wiki.ch. Vous ne recevez ensuite plus de newsletter. Sur demande, nous supprimons entièrement votre adresse.
 
@@ -78,22 +93,28 @@ Sur ce site, vous pouvez faire évaluer des feuilles de réponses et des tests d
 
 Ce site utilise les services externes suivants :
 
-- **Formspree** (envoi des formulaires de contact, d'inscription pour s'engager, de témoignages et de signalement d'erreurs) – les données saisies sont alors transmises à Formspree Inc. (États-Unis).
-- **Brevo** (envoi de la newsletter et gestion des inscriptions) – votre adresse e-mail et les informations sur l'inscription sont alors transmises à Sendinblue SAS (France), l'exploitant de Brevo.
-- **Pagefind** (fonction de recherche) et polices auto-hébergées – fonctionnent entièrement dans le navigateur ou sont fournies par notre propre hébergement, aucune donnée n'est transmise à des tiers à cette occasion.
-- **Google Analytics** (mesure d'audience) – n'est chargé que si vous choisissez activement « Accepter » dans la bannière de cookies (voir la section « Cookies » ci-dessous). Sans ce consentement, aucun script Google n'est chargé et aucun cookie correspondant n'est déposé. En cas de consentement, Google Analytics collecte notamment des informations sur les pages visitées, la durée de visite et une origine géographique approximative (pays/région, pas la position exacte), traitées sur des serveurs de Google Ireland Limited ou de Google LLC (États-Unis). Le consentement peut être révoqué à tout moment : via le lien « Paramètres des cookies » en bas de chaque page puis « Refuser », ou en supprimant les données de navigateur de ce site, ce qui fera réapparaître la bannière de cookies.
+- **GitHub Pages et GitHub Releases** (hébergement du site et téléchargements) – GitHub Inc. (États-Unis), voir « Déclaration de protection des données pour les fichiers journaux du serveur ».
+- **Formspree** (formulaires) – Formspree Inc. (États-Unis), voir « Formulaires et témoignages ».
+- **Brevo** (newsletter) – Sendinblue SAS (France), voir « Newsletter ».
+- **Pagefind** (fonction de recherche) et polices auto-hébergées – fonctionnent entièrement dans le navigateur ou sont fournies par notre propre hébergement ; aucune donnée n'est transmise à des tiers à cette occasion.
+- **Google Analytics** (mesure d'audience) – voir « Cookies et stockage local ».
 
-D'autres contenus de tiers intégrés (par ex. liens vers Instagram) n'entraînent une transmission de données au fournisseur concerné qu'en cas de clic actif.
+Les liens vers d'autres offres (par ex. Instagram ou Discord) n'entraînent une transmission de données au fournisseur concerné qu'au moment du clic.
 
-## Droits d'auteur
+## Cookies et stockage local
 
-Les droits d'auteur et tous les autres droits sur les contenus, images ou autres fichiers de ce site appartiennent exclusivement à NCWiki ou aux titulaires de droits expressément mentionnés (voir la mention de licence des exercices). Pour toute reproduction de fichiers en dehors de cette licence, l'accord écrit préalable du titulaire des droits d'auteur est requis.
+Le site lui-même ne dépose pas de cookies. Certains réglages sont enregistrés dans le stockage local de votre navigateur ; ils ne quittent pas votre appareil :
 
-## Exclusion générale de responsabilité
+- votre thème (clair ou sombre),
+- votre choix dans la bannière de cookies,
+- le fait que vous ayez déjà vu une fenêtre d'information,
+- un test de concentration que vous avez chargé vous-même (voir « Évaluation par photo »),
+- votre propre déroulement enregistré dans le mode simulation,
+- les derniers groupes de noms tirés dans le générateur d'exercices de mémorisation de faits.
 
-Toutes les informations de notre offre en ligne ont été soigneusement vérifiées. Nous nous efforçons de proposer une offre d'information actuelle, correcte et complète. Néanmoins, la survenue d'erreurs ne peut être totalement exclue, de sorte que nous ne pouvons garantir l'exhaustivité, l'exactitude et l'actualité des informations. Toute prétention en responsabilité pour des dommages matériels ou immatériels causés par l'utilisation des informations proposées est exclue, sauf faute intentionnelle ou grave négligence prouvée.
+Vous pouvez supprimer ces entrées à tout moment en effaçant les données de navigation de ce site.
 
-Nous n'assumons aucune responsabilité pour le contenu et la disponibilité des sites web de tiers accessibles via des liens externes de ce site. Le contenu des pages liées relève exclusivement de la responsabilité de leurs exploitants.
+**Google Analytics :** dans la bannière de cookies, vous pouvez autoriser Google Analytics pour la mesure d'audience. Le script de Google n'est chargé et un cookie n'est déposé que si vous choisissez activement « Accepter » ; sans consentement, aucune donnée n'est transmise à Google. Avec votre consentement, Google Analytics enregistre notamment les pages visitées, la durée de visite et l'origine approximative (pays ou région, pas la position exacte). Google Analytics 4 n'enregistre pas d'adresses IP complètes. Les données sont traitées par Google Ireland Limited ou Google LLC (États-Unis) ; les détails figurent dans la [politique de confidentialité de Google](https://policies.google.com/privacy?hl=fr). Vous pouvez révoquer votre consentement à tout moment : via le lien « Paramètres des cookies » en bas de chaque page puis « Refuser », ou en effaçant les données de navigation de ce site ; la bannière de cookies réapparaît alors.
 
 ## Modifications
 
@@ -101,10 +122,8 @@ Nous pouvons adapter cette déclaration de protection des données à tout momen
 
 ## Questions sur la protection des données
 
-Pour toute question relative à la protection des données, merci de nous écrire à info@nc-wiki.ch.
+Pour toute question relative à la protection des données, écrivez-nous à info@nc-wiki.ch.
 
-## Cookies
+Cette déclaration est une traduction de la version allemande. En cas de divergence entre les versions linguistiques, la version allemande fait foi.
 
-Seuls quelques éléments techniquement nécessaires sont enregistrés dans le stockage local de votre navigateur, pas un cookie à proprement parler – par exemple votre réglage de thème et votre choix relatif aux cookies lui-même.
-
-De plus, la bannière de cookies vous permet d'activer Google Analytics pour la mesure d'audience. Celui-ci n'est chargé qu'avec votre consentement actif et ne dépose un cookie qu'à ce moment-là ; sans consentement, aucune transmission à Google n'a lieu. Détails dans la section « Services de tiers » ci-dessus.
+État : décembre 2026

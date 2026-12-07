@@ -21,3 +21,5 @@ Wir legen grossen Wert darauf, dass unsere Informationen zum EMS korrekt sind. V
 Die Erfahrungsberichte geben die persönlichen Erfahrungen und Meinungen ihrer Verfasser\*innen wieder.
 
 Wir behalten uns vor, eingereichte Erfahrungsberichte zu kürzen oder nicht zu veröffentlichen, insbesondere wenn sie beleidigende oder unangemessene Inhalte enthalten.
+
+Für Inhalte und Verfügbarkeit von Websites Dritter, auf die wir verlinken, übernehmen wir keine Verantwortung. Dafür sind ausschliesslich deren Betreiber verantwortlich.

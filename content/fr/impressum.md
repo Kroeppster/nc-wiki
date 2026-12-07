@@ -21,3 +21,5 @@ Nous tenons beaucoup à ce que nos informations sur l'AMS soient correctes. Seul
 Les témoignages reflètent les expériences et opinions personnelles de leurs auteur·e·s.
 
 Nous nous réservons le droit de raccourcir ou de ne pas publier les témoignages envoyés, en particulier s'ils contiennent des propos injurieux ou inappropriés.
+
+Nous n'assumons aucune responsabilité pour le contenu et la disponibilité des sites de tiers vers lesquels nous renvoyons. Leurs exploitants en sont seuls responsables.
