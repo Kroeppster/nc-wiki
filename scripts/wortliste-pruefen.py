@@ -143,16 +143,16 @@ def aenderungen(ordner):
     a = Arbeit(ordner, 'aendern')
     d0 = a.daten()
     # neue Woerter, mitten unter die vorhandenen und unten angehaengt
-    a.neu('Einzelne Namen', 'Zbinden')
+    a.neu('Einzelne Namen', 'Zurbuchen')
     a.neu('Einzelne Namen', 'Aebischer')
     a.neu('Berufe', 'medizin', 'Hebammerich', 'Hebamme')
     a.neu('Berufe', 'Technik Bau', 'Statiker', 'Statikerin')     # Schreibweise wird bereinigt
-    a.neu('Berufe', 'tiere', 'Tierpfleger', 'Tierpflegerin')     # Feld "tiere" hat dann 3 -> wird benutzt
+    a.neu('Berufe', 'tiere', 'Hundetrainer', 'Hundetrainerin')   # bestehendes Feld bekommt einen dazu
     for b, g in (('Raumfahrer', 'Raumfahrerin'), ('Raumfahrttechniker', 'Raumfahrttechnikerin'), ('Missionsleiter', 'Missionsleiterin')):
         a.neu('Berufe', 'raumfahrt', b, g)                       # ganz neues Feld
     a.neu('Krankheiten', 'innere', 'Gallensteine')
     a.neu('Krankheiten', 'Haut Allergie', 'Neurodermitis')       # neue Art
-    a.neu('Merkmale', 'charakter', 'bescheiden')
+    a.neu('Merkmale', 'charakter', 'gutmütig')
     a.neu('Merkmale', 'Zustand', 'berufstätig', 'x')             # Gruppe gross geschrieben, "nur nach ist"
     a.neu('Dativ-Plural', 'Gallensteine', 'Gallensteinen')
     a.neu('Namensgruppen', 'Brändli', 'Brandt', 'Brandenberger')
@@ -164,13 +164,14 @@ def aenderungen(ordner):
     rc, aus = a.einlesen()
     d = a.daten()
     pruef('Einlesen gelingt', rc == 0, aus[-500:])
-    pruef('neue Namen drin, gestrichener Name weg', {'Zbinden', 'Aebischer'} <= set(d['namen']) and 'Baier' not in d['namen'])
+    pruef('neue Namen drin, gestrichener Name weg', {'Zurbuchen', 'Aebischer'} <= set(d['namen']) and 'Baier' not in d['namen'])
     pruef('Namen alphabetisch einsortiert', d['namen'] == sorted(d['namen']))
     pruef('Beruf unten angehaengt landet im richtigen Feld, sortiert',
           ('Hebammerich', 'Hebamme') in d['berufe']['medizin'] and d['berufe']['medizin'] == sorted(d['berufe']['medizin']))
     pruef('"Technik Bau" -> technik_bau, beide Formen gespeichert',
           ('Statiker', 'Statikerin') in d['berufe']['technik_bau'] and 'Technik Bau' not in d['berufe'])
-    pruef('Feld mit nun 3 Berufen bleibt erhalten', len(d['berufe']['tiere']) == 3)
+    pruef('bestehendes Feld bekommt einen Beruf dazu', len(d['berufe']['tiere']) == len(d0['berufe']['tiere']) + 1
+          and ('Hundetrainer', 'Hundetrainerin') in d['berufe']['tiere'])
     pruef('ganz neues Berufsfeld mit drei Berufen', [b for b, _ in d['berufe']['raumfahrt']] == ['Missionsleiter', 'Raumfahrer', 'Raumfahrttechniker'])
     pruef('Reihenfolge der Berufsfelder: bestehende vorn, neue hinten',
           list(d['berufe'])[:9] == list(d0['berufe']) and list(d['berufe'])[9:] == ['raumfahrt'])
@@ -178,9 +179,9 @@ def aenderungen(ordner):
           'Gallensteine' in d['krankheiten']['innere'] and 'Karies' not in d['krankheiten']['zaehne'])
     pruef('neue Krankheits-Art "Haut Allergie" -> haut_allergie', d['krankheiten'].get('haut_allergie') == ['Neurodermitis'])
     pruef('Merkmal ergaenzt, Gruppe "Zustand" -> zustand',
-          'bescheiden' in d['merkmale']['charakter'] and 'berufstätig' in d['merkmale']['zustand'])
+          'gutmütig' in d['merkmale']['charakter'] and 'berufstätig' in d['merkmale']['zustand'])
     pruef('x in der dritten Spalte -> nicht_attributiv', d['nicht_attributiv'] == ['berufstätig', 'durcheinander'])
-    pruef('Dativ-Form ergaenzt', d['dativ'].get('Gallensteine') == 'Gallensteinen' and len(d['dativ']) == 3)
+    pruef('Dativ-Form ergaenzt', d['dativ'].get('Gallensteine') == 'Gallensteinen' and len(d['dativ']) == len(d0['dativ']) + 1)
     pruef('neue Namensgruppe angehaengt', d['gruppen'][-1] == ['Brändli', 'Brandt', 'Brandenberger'] and len(d['gruppen']) == len(d0['gruppen']) + 1)
     pruef('Bericht listet Neues und Entferntes', '**Neu (' in lies(a.bericht) and '**Entfernt (' in lies(a.bericht))
     pruef('Hinweis zur Schreibweise "Technik Bau"', 'technik_bau' in lies(a.bericht) and 'Technik Bau' in lies(a.bericht))
@@ -199,6 +200,12 @@ def aenderungen(ordner):
     return a
 
 
+def gefuellt(a, blatt, spalte):
+    """Die Zeilen eines Blatts, in denen in dieser Spalte etwas steht."""
+    ws = a.wb[blatt]
+    return [r for r in range(wl.ERSTE, ws.max_row + 1) if ws.cell(row=r, column=spalte).value]
+
+
 def felder_leeren(a, felder):
     ws = a.wb['Berufe']
     for r in range(wl.ERSTE, ws.max_row + 1):
@@ -208,7 +215,7 @@ def felder_leeren(a, felder):
 
 FEHLER = [
     # (Name, Aenderung (a)->None, erwartete Textstelle im Fehler)
-    ('zu wenige einzelne Namen', lambda a: [a.leeren('Einzelne Namen', r, 1) for r in range(wl.ERSTE + 10, wl.ERSTE + 43)],
+    ('zu wenige einzelne Namen', lambda a: [a.leeren('Einzelne Namen', r, 1) for r in gefuellt(a, 'Einzelne Namen', 1)[10:]],
      'Mindestens 15 Namen'),
     ('Namensgruppe mit nur zwei Namen', lambda a: a.setze('Namensgruppen', a.frei('Namensgruppen'), 'Anna', 'Anja'),
      'mindestens 3 Namen'),
@@ -222,18 +229,18 @@ FEHLER = [
     ('Beruf ohne Berufsfeld', lambda a: a.neu('Berufe', '', 'Apotheker', 'Apothekerin'), 'UND weibliche Form'),
     ('Beruf doppelt (maennliche Form schon da)', lambda a: a.neu('Berufe', 'sport', 'Arzt', 'Aerztin2'), 'jedes Wort nur einmal'),
     ('Beruf doppelt (weibliche Form schon da)', lambda a: a.neu('Berufe', 'sport', 'Doktor', 'Ärztin'), 'jedes Wort nur einmal'),
-    ('zu wenige Berufsfelder mit drei Berufen', lambda a: felder_leeren(a, ('medizin', 'luftfahrt', 'sport')),
+    ('zu wenige Berufsfelder mit drei Berufen', lambda a: felder_leeren(a, tuple(wl.laden(a.yaml)['berufe'])[4:]),
      'Berufsfelder mit je mindestens 3 Berufen'),
     ('Berufsfeld "No" (waere in YAML ein Wahrheitswert)', lambda a: a.neu('Berufe', 'No', 'Chirurg', 'Chirurgin'), 'nicht erlaubt'),
     ('Krankheit doppelt in zwei Arten', lambda a: a.neu('Krankheiten', 'innere', 'Karies'), 'jedes Wort nur einmal'),
     ('zu wenige Krankheits-Arten',
      lambda a: [a.setze('Krankheiten', r, 'zaehne', a.wb['Krankheiten'].cell(row=r, column=2).value)
-                for r in range(wl.ERSTE, wl.ERSTE + 42)],
+                for r in gefuellt(a, 'Krankheiten', 2)],
      'verschiedene Arten'),
-    ('zu wenige Krankheiten', lambda a: [a.leeren('Krankheiten', r, 2) for r in range(wl.ERSTE, wl.ERSTE + 33)],
+    ('zu wenige Krankheiten', lambda a: [a.leeren('Krankheiten', r, 2) for r in gefuellt(a, 'Krankheiten', 2)[9:]],
      'Mindestens 15 Krankheiten'),
     ('Merkmal mit unbekannter Gruppe', lambda a: a.neu('Merkmale', 'launen', 'heiter'), '«zustand» oder «charakter»'),
-    ('zu wenige Merkmale', lambda a: [a.leeren('Merkmale', r) for r in range(wl.ERSTE + 8, wl.ERSTE + 36)],
+    ('zu wenige Merkmale', lambda a: [a.leeren('Merkmale', r) for r in gefuellt(a, 'Merkmale', 2)[7:]],
      'klein geschriebene Merkmale'),
     ('verbotenes Zeichen', lambda a: a.neu('Einzelne Namen', '<b>Fett</b>'), 'nicht erlaubtes Zeichen'),
     ('Dativ ohne rechte Spalte', lambda a: a.neu('Dativ-Plural', 'Magenprobleme', ''), 'Beide Spalten'),
@@ -276,7 +283,7 @@ def fehlerfaelle(ordner):
     pruef('mehrere Fehler: alle genannt, jeweils mit Blatt und Zeile',
           rc == 1 and f'Berufe, Zeile {r1}' in aus and f'Berufe, Zeile {r2}' in aus, aus[-400:])
     a = Arbeit(ordner, 'probe')
-    a.neu('Einzelne Namen', 'Zbinden')
+    a.neu('Einzelne Namen', 'Zurbuchen')
     rc, aus = a.einlesen('--probe')
     pruef('--probe: Datei in Ordnung, aber nichts geschrieben', rc == 0 and lies(a.yaml) == a.vorher and 'nur geprüft' in aus, aus[-200:])
 
@@ -308,7 +315,8 @@ def formeln(ordner):
         return
     a = Arbeit(ordner, 'formeln')
     a.neu('Berufe', 'medizin', 'Hebammerich', 'Hebamme')
-    a.neu('Berufe', 'tiere', 'Tierpfleger', 'Tierpflegerin')
+    for b_, g_ in (('Raumfahrer', 'Raumfahrerin'), ('Raumfahrttechniker', 'Raumfahrttechnikerin'), ('Missionsleiter', 'Missionsleiterin')):
+        a.neu('Berufe', 'raumfahrt', b_, g_)              # neues Feld mit drei Berufen -> wird benutzt
     a.neu('Merkmale', 'charakter', 'Notfallpatient')       # Grossbuchstabe -> "nicht benutzt"
     a.neu('Namensgruppen', 'Brändli', 'Brandt')           # nur 2 Namen
     a.wb.save(a.xlsx)
@@ -326,14 +334,14 @@ def formeln(ordner):
     pruef('Uebersicht: einzelne Namen', werte['Einzelne Namen (Pflicht)'] == len(d['namen']))
     pruef('Uebersicht: Namensgruppen mit mind. 3 Namen (die mit 2 zaehlt nicht)',
           werte['Namensgruppen mit mind. 3 Namen (empfohlen)'] == len(d['gruppen']))
-    pruef('Uebersicht: Berufsfelder mit mind. 3 Berufen (tiere hat jetzt 3)',
-          werte['Berufsfelder mit mind. 3 Berufen (Pflicht)'] == 8)
+    pruef('Uebersicht: Berufsfelder mit mind. 3 Berufen (dazu das neue Feld raumfahrt)',
+          werte['Berufsfelder mit mind. 3 Berufen (Pflicht)'] == sum(1 for l in d['berufe'].values() if len(l) >= 3) + 1)
     pruef('Uebersicht: Berufe, Arten, Krankheiten',
-          werte['Berufe insgesamt'] == sum(len(l) for l in d['berufe'].values()) + 2 and werte['Krankheits-Arten (Pflicht)'] == 5 and
-          werte['Krankheiten insgesamt (Pflicht)'] == 42)
+          werte['Berufe insgesamt'] == sum(len(l) for l in d['berufe'].values()) + 4 and werte['Krankheits-Arten (Pflicht)'] == 5 and
+          werte['Krankheiten insgesamt (Pflicht)'] == sum(len(l) for l in d['krankheiten'].values()))
     pruef('Uebersicht: nur klein geschriebene Merkmale zaehlen', werte['Merkmale, die vorkommen (klein geschrieben; Pflicht)'] == sum(1 for l in d['merkmale'].values() for x in l if not x[:1].isupper()))
     b = wb['Berufe']
-    r = a.zeile_von('Berufe', 2, 'Tierpfleger')
+    r = a.zeile_von('Berufe', 2, 'Raumfahrer')
     pruef('Hinweis Berufe: Feld mit 3 Berufen wird benutzt', b.cell(row=r, column=4).value == '3 im Feld', b.cell(row=r, column=4).value)
     m = wb['Merkmale']
     r = a.zeile_von('Merkmale', 2, 'Notfallpatient')
@@ -360,7 +368,7 @@ def formeln(ordner):
     ug = wbg['Übersicht']
     pruef(f'Liste mit {gesamt} Berufen: Uebersicht zaehlt alle mit',
           ug.cell(row=wl.ERSTE + 3, column=2).value == gesamt, ug.cell(row=wl.ERSTE + 3, column=2).value)
-    pruef('Liste mit ueber 1000 Berufen: Berufsfelder mit mind. 3 Berufen zaehlt alle', ug.cell(row=wl.ERSTE + 2, column=2).value == 7 + 40,
+    pruef('Liste mit ueber 1000 Berufen: Berufsfelder mit mind. 3 Berufen zaehlt alle', ug.cell(row=wl.ERSTE + 2, column=2).value == sum(1 for f, l in d['berufe'].items() if len(l) >= 3),
           ug.cell(row=wl.ERSTE + 2, column=2).value)
     bg = wbg['Berufe']
     pruef('Hinweisspalte in der letzten Zeile der grossen Liste rechnet', str(bg.cell(row=wl.ERSTE + gesamt - 1, column=4).value).endswith('im Feld'),
@@ -388,7 +396,7 @@ def bauen(ordner):
     a = Arbeit(ordner, 'bauen')
     shutil.copy(yaml_kopie, a.yaml)
     a.vorher = lies(a.yaml)
-    a.neu('Einzelne Namen', 'Zbinden')
+    a.neu('Einzelne Namen', 'Zurbuchen')
     a.neu('Berufe', 'medizin', 'Hebammerich', 'Hebamme')
     a.neu('Krankheiten', 'innere', 'Gallensteine')
     a.neu('Dativ-Plural', 'Gallensteine', 'Gallensteinen')
@@ -400,7 +408,7 @@ def bauen(ordner):
     pruef('hugo baut mit der geaenderten Wortliste fehlerfrei', r.returncode == 0, (r.stderr or r.stdout)[-400:])
     seite = os.path.join(ordner, 'public', 'alpha', 'index.html')
     html = lies(seite) if os.path.exists(seite) else ''
-    pruef('Alpha-Seite enthaelt die neuen Woerter im Generator', 'Zbinden' in html and 'Hebamme' in html and 'Gallensteinen' in html)
+    pruef('Alpha-Seite enthaelt die neuen Woerter im Generator', 'Zurbuchen' in html and 'Hebamme' in html and 'Gallensteinen' in html)
 
 
 def main():

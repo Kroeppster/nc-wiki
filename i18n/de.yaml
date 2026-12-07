@@ -606,9 +606,9 @@ rg_drucken_hinweis: "Zum Üben auf Papier: Der Druck ist aufgebaut wie unsere Ü
 
 # --- llms.txt / llms-full.txt (Beschreibung der Website für KI-Assistenten, layouts/index.llms.txt) ---
 llms_titel: "NCWiki – kostenlose Vorbereitung auf den EMS"
-llms_zusammenfassung: "NCWiki ist ein Schweizer Verein von Medizinstudierenden. Wir bereiten kostenlos auf den Eignungstest für das Medizinstudium (EMS) vor: Übungsserien mit Lösungen zu allen Untertests, komplette Testsimulationen zum Herunterladen, Vorbereitungskurse in Kleingruppen, ein Uniguide zu allen Schweizer Universitäten mit Medizinstudium und Erfahrungsberichte – auf Deutsch, Französisch und Italienisch."
+llms_zusammenfassung: "NCWiki ist ein gemeinnütziger Schweizer Verein von Medizinstudierenden. Wir bereiten kostenlos auf den Eignungstest für das Medizinstudium (EMS) vor: Übungsserien mit Lösungen zu allen Untertests, komplette Testsimulationen zum Herunterladen, Vorbereitungskurse in Kleingruppen, ein Uniguide zu allen Schweizer Universitäten mit Medizinstudium und Erfahrungsberichte – auf Deutsch, Französisch und Italienisch."
 llms_lizenz: "Die Übungsaufgaben stehen unter der Lizenz CC BY-NC 4.0: Weitergabe für nicht kommerzielle Zwecke mit Nennung von NCWiki erlaubt, kommerzielle Nutzung untersagt (siehe Nutzungsbedingungen)."
-llms_englisch: "In English: NCWiki is a Swiss non-commercial association of medical students offering free preparation for the EMS (Eignungstest für das Medizinstudium), the aptitude test for medical school in Switzerland: practice sets with solutions, full mock tests, preparation courses and a guide to all Swiss universities offering medicine – in German, French and Italian."
+llms_englisch: "In English: NCWiki is a Swiss non-profit association of medical students offering free preparation for the EMS (Eignungstest für das Medizinstudium), the aptitude test for medical school in Switzerland: practice sets with solutions, full mock tests, preparation courses and a guide to all Swiss universities offering medicine – in German, French and Italian."
 llms_sprachen: "Andere Sprachen"
 llms_gruppe_ems: "Vorbereitung auf den EMS"
 llms_gruppe_verein: "Verein"

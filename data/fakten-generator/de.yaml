@@ -42,8 +42,9 @@
 #  - Merkmale sind bewusst NICHT medizinisch (kein "stationär", "ambulant",
 #    "privatversichert"): Das würde zur Diagnose passen und sie verraten.
 #  - Französisch und Italienisch stehen in eigenen Listen (fr.yaml, it.yaml).
-#  - Für echte Abwechslung wären ~80 Einträge je Kategorie gut; aktuell sind
-#    es rund 40. Neue Wörter einfach unten in der passenden Kategorie ergänzen.
+#  - Für echte Abwechslung rund 80 Einträge je Liste (Namen, Berufe, Krankheiten,
+#    Merkmale; Stand Dezember 2026). Neue Wörter einfach unten in der passenden
+#    Kategorie ergänzen. Französisch und Italienisch haben weniger.
 #  - Die "namensgruppen" sind nach dem Muster des Testhefts 2026 neu
 #    zusammengestellt (gleicher Anfang, gleiche Herkunft, gleiches Thema) -
 #    ebenfalls noch von niemandem durchgesehen.
@@ -115,102 +116,183 @@ namensgruppen:
 
 # Nachnamen - ohne Kategorie, frei kombinierbar.
 namen:
+  - "Ackermann"
+  - "Aebi"
+  - "Albrecht"
+  - "Arnold"
   - "Baier"
   - "Barthel"
+  - "Benz"
+  - "Bieri"
+  - "Blaser"
   - "Blumberg"
+  - "Bosshard"
+  - "Brändli"
   - "Brückener"
+  - "Bucher"
+  - "Burri"
   - "Cheng"
+  - "Dietrich"
+  - "Eberle"
   - "Eichler"
   - "Engels"
+  - "Favre"
+  - "Fischer"
+  - "Flückiger"
+  - "Gasser"
   - "Goldbaum"
   - "Haag"
+  - "Hartmann"
   - "Haupt"
   - "Heinz"
   - "Herold"
+  - "Hess"
   - "Hiller"
   - "Huber"
+  - "Imhof"
   - "Jacob"
+  - "Jost"
   - "Kahlo"
+  - "Kaufmann"
   - "Kessler"
   - "Knoll"
+  - "Kälin"
   - "Kübler"
   - "Lindemann"
+  - "Lüthi"
+  - "Marbach"
   - "Matisse"
   - "Merz"
   - "Michels"
   - "Monet"
+  - "Moser"
+  - "Nef"
   - "Noack"
   - "Noll"
+  - "Oswald"
+  - "Pfister"
   - "Reimer"
   - "Rosenstein"
   - "Ruf"
+  - "Rüegg"
   - "Scheffler"
   - "Schnyder"
+  - "Schär"
+  - "Siegrist"
   - "Specht"
   - "Steinbach"
   - "Stolz"
   - "Stöckli"
+  - "Sutter"
+  - "Tobler"
   - "Töpfer"
+  - "Vogt"
   - "Walz"
+  - "Wenger"
   - "Wichmann"
   - "Wilke"
   - "Wulf"
   - "Yang"
   - "Zander"
+  - "Zbinden"
   - "Zhuen"
 
 # Berufe, nach Themenfeld. Pro Altersgruppe zieht der Generator DREI aus
 # EINEM Feld - siehe Erklärung oben.
 berufe:
   medizin:
+    - { m: "Apotheker", w: "Apothekerin" }
     - { m: "Arzt", w: "Ärztin" }
+    - { m: "Ergotherapeut", w: "Ergotherapeutin" }
+    - { m: "Logopäde", w: "Logopädin" }
+    - { m: "Optiker", w: "Optikerin" }
+    - { m: "Pflegefachmann", w: "Pflegefachfrau" }
+    - { m: "Physiotherapeut", w: "Physiotherapeutin" }
     - { m: "Rettungssanitäter", w: "Rettungssanitäterin" }
     - { m: "Tierarzt", w: "Tierärztin" }
   technik_bau:
     - { m: "Architekt", w: "Architektin" }
     - { m: "Automechaniker", w: "Automechanikerin" }
     - { m: "Chemietechnologe", w: "Chemietechnologin" }
+    - { m: "Dachdecker", w: "Dachdeckerin" }
     - { m: "Elektroinstallateur", w: "Elektroinstallateurin" }
     - { m: "Energieberater", w: "Energieberaterin" }
     - { m: "Heizungsinstallateur", w: "Heizungsinstallateurin" }
     - { m: "Ingenieur", w: "Ingenieurin" }
     - { m: "Klavierbauer", w: "Klavierbauerin" }
     - { m: "Klavierstimmer", w: "Klavierstimmerin" }
+    - { m: "Maurer", w: "Maurerin" }
     - { m: "Mikrotechniker", w: "Mikrotechnikerin" }
     - { m: "Schreiner", w: "Schreinerin" }
     - { m: "Stromleger", w: "Stromlegerin" }
     - { m: "Techniker", w: "Technikerin" }
   luftfahrt:
     - { m: "Astronaut", w: "Astronautin" }
+    - { m: "Drohnenpilot", w: "Drohnenpilotin" }
     - { m: "Flugingenieur", w: "Flugingenieurin" }
+    - { m: "Fluglehrer", w: "Fluglehrerin" }
+    - { m: "Fluglotse", w: "Fluglotsin" }
+    - { m: "Flugzeugmechaniker", w: "Flugzeugmechanikerin" }
+    - { m: "Helikopterpilot", w: "Helikopterpilotin" }
     - { m: "Pilot", w: "Pilotin" }
     - { m: "Steward", w: "Stewardess" }
   sport:
+    - { m: "Bergführer", w: "Bergführerin" }
+    - { m: "Eishockeyspieler", w: "Eishockeyspielerin" }
     - { m: "Fussballspieler", w: "Fussballspielerin" }
+    - { m: "Radrennfahrer", w: "Radrennfahrerin" }
+    - { m: "Schiedsrichter", w: "Schiedsrichterin" }
+    - { m: "Schwimmtrainer", w: "Schwimmtrainerin" }
     - { m: "Skilehrer", w: "Skilehrerin" }
     - { m: "Sportreporter", w: "Sportreporterin" }
     - { m: "Tennisspieler", w: "Tennisspielerin" }
   kunst_kultur:
+    - { m: "Bildhauer", w: "Bildhauerin" }
     - { m: "Fotograf", w: "Fotografin" }
     - { m: "Klavierspieler", w: "Klavierspielerin" }
     - { m: "Künstler", w: "Künstlerin" }
     - { m: "Maler", w: "Malerin" }
     - { m: "Maskenbildner", w: "Maskenbildnerin" }
+    - { m: "Regisseur", w: "Regisseurin" }
+    - { m: "Schauspieler", w: "Schauspielerin" }
+    - { m: "Sänger", w: "Sängerin" }
+    - { m: "Tänzer", w: "Tänzerin" }
   bildung:
+    - { m: "Bibliothekar", w: "Bibliothekarin" }
     - { m: "Jugendleiter", w: "Jugendleiterin" }
     - { m: "Kindergärtner", w: "Kindergärtnerin" }
     - { m: "Lehrer", w: "Lehrerin" }
+    - { m: "Nachhilfelehrer", w: "Nachhilfelehrerin" }
+    - { m: "Professor", w: "Professorin" }
+    - { m: "Schulleiter", w: "Schulleiterin" }
+    - { m: "Sozialpädagoge", w: "Sozialpädagogin" }
   buero_recht:
     - { m: "Anwalt", w: "Anwältin" }
     - { m: "Assistent", w: "Assistentin" }
     - { m: "Auditor", w: "Auditorin" }
     - { m: "Berater", w: "Beraterin" }
+    - { m: "Buchhalter", w: "Buchhalterin" }
+    - { m: "Notar", w: "Notarin" }
+    - { m: "Richter", w: "Richterin" }
+    - { m: "Steuerberater", w: "Steuerberaterin" }
+    - { m: "Treuhänder", w: "Treuhänderin" }
   tiere:
+    - { m: "Hufschmied", w: "Hufschmiedin" }
     - { m: "Hundezüchter", w: "Hundezüchterin" }
     - { m: "Imker", w: "Imkerin" }
+    - { m: "Pferdetrainer", w: "Pferdetrainerin" }
+    - { m: "Schäfer", w: "Schäferin" }
+    - { m: "Tierpfleger", w: "Tierpflegerin" }
+    - { m: "Zoowärter", w: "Zoowärterin" }
   handwerk_essen:
+    - { m: "Bäcker", w: "Bäckerin" }
+    - { m: "Coiffeur", w: "Coiffeuse" }
+    - { m: "Goldschmied", w: "Goldschmiedin" }
+    - { m: "Koch", w: "Köchin" }
     - { m: "Konditor", w: "Konditorin" }
     - { m: "Kosmetiker", w: "Kosmetikerin" }
+    - { m: "Käser", w: "Käserin" }
+    - { m: "Metzger", w: "Metzgerin" }
 
 # Krankheiten, nach Art. Pro Altersgruppe je eine aus drei verschiedenen
 # Arten - siehe Erklärung oben.
@@ -218,47 +300,88 @@ krankheiten:
   zaehne:
     - "Karies"
     - "Kieferbruch"
+    - "Kiefersperre"
     - "Mundgeruch"
     - "Parodontose"
+    - "Weisheitszahnentzündung"
+    - "Zahnabszess"
+    - "Zahnfehlstellung"
     - "Zahnfleischbluten"
+    - "Zahnfleischentzündung"
+    - "Zahnfraktur"
     - "Zahnwurzelhalsbehandlung"
   herz_kreislauf:
+    - "Arteriosklerose"
+    - "Bluthochdruck"
     - "Gehirnblutung"
     - "Herzinfarkt"
+    - "Herzklappenfehler"
     - "Herzmuskelentzündung"
     - "Herzprobleme"
+    - "Herzrhythmusstörung"
+    - "Krampfadern"
     - "Kreislaufkollaps"
     - "Kreislaufschwäche"
+    - "Lungenembolie"
     - "Ohnmacht"
+    - "Schlaganfall"
     - "Schwindel"
+    - "Thrombose"
+    - "Vorhofflimmern"
   knochen_gelenke:
+    - "Arthrose"
     - "Bandscheibenvorfall"
     - "Beinbruch"
     - "Bluterguss"
     - "Gelenkrheuma"
+    - "Gicht"
+    - "Handgelenkbruch"
+    - "Hexenschuss"
     - "Knochenkrebs"
+    - "Kreuzbandriss"
     - "Meniskusentzündung"
+    - "Osteoporose"
     - "Rippenprellung"
     - "Schenkelhalsfraktur"
+    - "Schulterluxation"
     - "Schädelhirntrauma"
+    - "Sehnenscheidenentzündung"
+    - "Tennisellbogen"
   innere:
     - "Appendizitis"
+    - "Asthma"
+    - "Blasenentzündung"
     - "Brustkrebs"
     - "Covid-19"
+    - "Diabetes"
     - "Durchfall"
     - "Durst"
     - "Eisenmangel"
     - "Fieberkrampf"
+    - "Gastritis"
     - "Gerinnungsstörung"
+    - "Hepatitis"
     - "Husten"
     - "Ikterus"
+    - "Lungenentzündung"
+    - "Magengeschwür"
+    - "Nierensteine"
     - "Schnupfen"
+    - "Sodbrennen"
     - "Übelkeit"
   psyche_neuro:
+    - "Angststörung"
     - "Burnout"
     - "Demenz"
+    - "Depression"
+    - "Epilepsie"
+    - "Gedächtnisschwäche"
+    - "Konzentrationsstörung"
+    - "Migräne"
     - "Müdigkeit"
+    - "Nervenentzündung"
     - "Ohrgeräusche"
+    - "Parkinson"
     - "Schlafstörungen"
     - "Schluckauf"
     - "Sehstörung"
@@ -271,36 +394,78 @@ merkmale:
     - "geschieden"
     - "ledig"
     - "verheiratet"
+    - "verlobt"
+    - "verwitwet"
   charakter:
     - "ablehnend"
     - "ambitioniert"
+    - "aufmerksam"
     - "authentisch"
+    - "bescheiden"
     - "detailorientiert"
     - "durchblickend"
     - "durcheinander"
+    - "ehrgeizig"
+    - "ehrlich"
     - "eitel"
     - "eklig"
     - "emsig"
     - "entschlossen"
     - "erfinderisch"
+    - "fleissig"
     - "freundlich"
     - "friedlich"
     - "friedlos"
+    - "fröhlich"
+    - "geduldig"
+    - "gelassen"
     - "geschickt"
+    - "gesellig"
+    - "gesprächig"
+    - "grosszügig"
+    - "hartnäckig"
     - "herzlich"
+    - "hilfsbereit"
     - "humorvoll"
+    - "höflich"
     - "impulsiv"
     - "kinderlieb"
     - "kontaktfreudig"
+    - "kreativ"
+    - "kritisch"
+    - "launisch"
+    - "lebhaft"
     - "materialistisch"
     - "misstrauisch"
+    - "mutig"
     - "nervös"
+    - "neugierig"
+    - "optimistisch"
+    - "ordentlich"
+    - "pessimistisch"
+    - "pünktlich"
+    - "redselig"
+    - "ruhig"
+    - "schüchtern"
     - "sensibel"
     - "seriös"
     - "sinnlich"
+    - "sparsam"
+    - "spontan"
+    - "sportlich"
     - "stur"
+    - "temperamentvoll"
     - "tollpatschig"
+    - "treu"
     - "turbulent"
+    - "unordentlich"
+    - "vergesslich"
+    - "verträumt"
+    - "vorsichtig"
+    - "wortkarg"
+    - "zielstrebig"
+    - "zurückhaltend"
+    - "zuverlässig"
     - "ängstlich"
     - "übermütig"
 
@@ -332,6 +497,8 @@ nicht_attributiv: ["durcheinander"]
 dativ:
   Herzprobleme: Herzproblemen
   Ohrgeräusche: Ohrgeräuschen
+  Nierensteine: Nierensteinen
+  Krampfadern: Krampfadern
 
 fragen:
   der:     { m: "Der", w: "Die" }
