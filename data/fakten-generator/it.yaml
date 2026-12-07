@@ -46,6 +46,7 @@ namensgruppen:
 
 # Nachnamen ohne Gruppe.
 namen:
+  - "Agustoni"
   - "Albertini"
   - "Andreoli"
   - "Antonini"
@@ -55,16 +56,20 @@ namen:
   - "Bassi"
   - "Beffa"
   - "Bellini"
+  - "Bernasconi"
   - "Biaggi"
+  - "Bianchi"
   - "Boffa"
   - "Bolla"
   - "Bonetti"
   - "Borradori"
   - "Brenni"
   - "Caldelari"
+  - "Calderari"
   - "Camponovo"
   - "Canevascini"
   - "Casella"
+  - "Cattaneo"
   - "Cavadini"
   - "Ceschi"
   - "Chiesa"
@@ -81,9 +86,12 @@ namen:
   - "Gabaglio"
   - "Gamboni"
   - "Ghisletta"
+  - "Gianella"
   - "Grassi"
   - "Guscetti"
   - "Induni"
+  - "Jelmini"
+  - "Lafranchi"
   - "Lepori"
   - "Lurati"
   - "Maffei"
@@ -93,9 +101,11 @@ namen:
   - "Mariotta"
   - "Molinari"
   - "Mombelli"
+  - "Monti"
   - "Nessi"
   - "Orelli"
   - "Pagani"
+  - "Pedrazzini"
   - "Pellandini"
   - "Pestoni"
   - "Petrini"
@@ -103,12 +113,15 @@ namen:
   - "Poncini"
   - "Quadri"
   - "Ramelli"
+  - "Respini"
   - "Righetti"
   - "Rusca"
   - "Sala"
+  - "Sciolli"
   - "Soldati"
   - "Stoppa"
   - "Tettamanti"
+  - "Togni"
   - "Valsangiacomo"
   - "Vanoni"
   - "Vassalli"
@@ -122,45 +135,64 @@ berufe:
   medicina:
     - { m: "chirurgo", w: "chirurga" }
     - { m: "infermiere", w: "infermiera" }
+    - { m: "massaggiatore", w: "massaggiatrice" }
+    - { m: "ostetrico", w: "ostetrica" }
     - { m: "ottico", w: "ottica" }
     - { m: "psicologo", w: "psicologa" }
     - { m: "soccorritore", w: "soccorritrice" }
+    - { m: "tecnico di laboratorio", w: "tecnica di laboratorio" }
     - { m: "veterinario", w: "veterinaria" }
   tecnica:
     - { m: "architetto", w: "architetta" }
+    - { m: "carpentiere", w: "carpentiera" }
+    - { m: "idraulico", w: "idraulica" }
     - { m: "informatico", w: "informatica" }
     - { m: "ingegnere", w: "ingegnera" }
     - { m: "meccanico", w: "meccanica" }
+    - { m: "muratore", w: "muratrice" }
     - { m: "orologiaio", w: "orologiaia" }
     - { m: "tecnico", w: "tecnica" }
   aviazione:
     - { m: "aviatore", w: "aviatrice" }
+    - { m: "collaudatore", w: "collaudatrice" }
     - { m: "controllore di volo", w: "controllora di volo" }
     - { m: "ingegnere aeronautico", w: "ingegnera aeronautica" }
+    - { m: "istruttore di volo", w: "istruttrice di volo" }
+    - { m: "meccanico aeronautico", w: "meccanica aeronautica" }
+    - { m: "navigatore", w: "navigatrice" }
     - { m: "steward", w: "hostess" }
   sport:
     - { m: "allenatore", w: "allenatrice" }
     - { m: "calciatore", w: "calciatrice" }
+    - { m: "giocatore di tennis", w: "giocatrice di tennis" }
+    - { m: "lottatore", w: "lottatrice" }
     - { m: "maestro di sci", w: "maestra di sci" }
     - { m: "nuotatore", w: "nuotatrice" }
+    - { m: "pattinatore", w: "pattinatrice" }
     - { m: "sciatore", w: "sciatrice" }
   arti:
     - { m: "attore", w: "attrice" }
     - { m: "ballerino", w: "ballerina" }
+    - { m: "disegnatore", w: "disegnatrice" }
     - { m: "fotografo", w: "fotografa" }
     - { m: "pittore", w: "pittrice" }
+    - { m: "sarto", w: "sarta" }
     - { m: "scrittore", w: "scrittrice" }
     - { m: "scultore", w: "scultrice" }
   istruzione:
+    - { m: "bibliotecario", w: "bibliotecaria" }
     - { m: "direttore scolastico", w: "direttrice scolastica" }
     - { m: "educatore", w: "educatrice" }
+    - { m: "formatore", w: "formatrice" }
     - { m: "maestro", w: "maestra" }
     - { m: "professore", w: "professoressa" }
     - { m: "ricercatore", w: "ricercatrice" }
     - { m: "studente", w: "studentessa" }
   ufficio_diritto:
+    - { m: "assicuratore", w: "assicuratrice" }
     - { m: "avvocato", w: "avvocata" }
     - { m: "banchiere", w: "banchiera" }
+    - { m: "cancelliere", w: "cancelliera" }
     - { m: "impiegato", w: "impiegata" }
     - { m: "notaio", w: "notaia" }
     - { m: "segretario", w: "segretaria" }
@@ -172,6 +204,7 @@ berufe:
     - { m: "contadino", w: "contadina" }
     - { m: "guardiano dello zoo", w: "guardiana dello zoo" }
     - { m: "pastore", w: "pastora" }
+    - { m: "stalliere", w: "stalliera" }
   alimentazione:
     - { m: "cameriere", w: "cameriera" }
     - { m: "casaro", w: "casara" }
@@ -179,10 +212,14 @@ berufe:
     - { m: "macellaio", w: "macellaia" }
     - { m: "panettiere", w: "panettiera" }
     - { m: "pasticciere", w: "pasticciera" }
+    - { m: "salumiere", w: "salumiera" }
     - { m: "viticoltore", w: "viticoltrice" }
   commercio:
     - { m: "cassiere", w: "cassiera" }
     - { m: "commesso", w: "commessa" }
+    - { m: "fattorino", w: "fattorina" }
+    - { m: "gioielliere", w: "gioielliera" }
+    - { m: "libraio", w: "libraia" }
     - { m: "parrucchiere", w: "parrucchiera" }
     - { m: "postino", w: "postina" }
     - { m: "venditore", w: "venditrice" }
@@ -190,41 +227,90 @@ berufe:
 # Diagnosen ohne Artikel (Einprägeliste, Antworten: "soffre di …").
 krankheiten:
   denti:
+    - "afte"
     - "alitosi"
+    - "ascesso dentale"
     - "bruxismo"
+    - "candidosi orale"
     - "carie"
+    - "frattura dentale"
     - "gengivite"
+    - "glossite"
+    - "malocclusione"
+    - "nevralgia dentale"
     - "parodontite"
+    - "pulpite"
+    - "sensibilità dentale"
+    - "stomatite"
   cuore_circolazione:
+    - "aneurisma"
     - "angina pectoris"
     - "aritmia"
+    - "arteriosclerosi"
+    - "embolia polmonare"
+    - "fibrillazione atriale"
+    - "flebite"
+    - "infarto"
     - "insufficienza cardiaca"
     - "ipertensione"
+    - "ipotensione"
+    - "miocardite"
+    - "pericardite"
     - "tachicardia"
+    - "trombosi"
     - "varici"
   ossa_articolazioni:
+    - "artrite"
     - "artrosi"
+    - "borsite"
+    - "distorsione"
+    - "ernia del disco"
+    - "frattura del polso"
     - "frattura dell'omero"
+    - "gotta"
     - "lombalgia"
+    - "lussazione della spalla"
     - "osteoporosi"
     - "reumatismi"
+    - "rottura del legamento crociato"
+    - "sciatica"
     - "scoliosi"
     - "tendinite"
   interni:
     - "anemia"
+    - "appendicite"
     - "asma"
     - "bronchite"
+    - "calcoli renali"
+    - "cirrosi"
     - "cistite"
     - "colite"
     - "diabete"
+    - "epatite"
     - "gastrite"
+    - "influenza"
+    - "insufficienza renale"
+    - "nefrite"
+    - "pancreatite"
     - "polmonite"
+    - "reflusso gastrico"
     - "sinusite"
+    - "ulcera gastrica"
   psiche_neuro:
     - "acufeni"
+    - "ansia"
+    - "attacchi di panico"
+    - "burnout"
+    - "demenza"
+    - "depressione"
+    - "disturbi della memoria"
     - "emicrania"
     - "epilessia"
     - "insonnia"
+    - "meningite"
+    - "morbo di Parkinson"
+    - "paralisi facciale"
+    - "sclerosi multipla"
     - "vertigini"
 
 # Merkmale: { m: …, w: … } oder ein Wort, wenn beide Formen gleich sind.
@@ -232,46 +318,84 @@ krankheiten:
 merkmale:
   zustand:
     - { m: "divorziato", w: "divorziata" }
+    - { m: "fidanzato", w: "fidanzata" }
     - { m: "frettoloso", w: "frettolosa" }
+    - { m: "separato", w: "separata" }
     - { m: "sposato", w: "sposata" }
     - { m: "stanco", w: "stanca" }
     - { m: "vedovo", w: "vedova" }
   charakter:
+    - "affidabile"
     - { m: "allegro", w: "allegra" }
     - { m: "ambizioso", w: "ambiziosa" }
     - { m: "ansioso", w: "ansiosa" }
+    - { m: "attento", w: "attenta" }
+    - { m: "autoritario", w: "autoritaria" }
+    - { m: "brontolone", w: "brontolona" }
     - { m: "calmo", w: "calma" }
     - { m: "chiacchierone", w: "chiacchierona" }
     - { m: "coraggioso", w: "coraggiosa" }
+    - "cordiale"
+    - { m: "coscienzioso", w: "coscienziosa" }
     - { m: "creativo", w: "creativa" }
     - { m: "curioso", w: "curiosa" }
+    - { m: "deciso", w: "decisa" }
     - "diffidente"
+    - { m: "dinamico", w: "dinamica" }
     - { m: "discreto", w: "discreta" }
     - { m: "distratto", w: "distratta" }
     - { m: "educato", w: "educata" }
     - "elegante"
+    - "fedele"
+    - { m: "franco", w: "franca" }
+    - { m: "geloso", w: "gelosa" }
     - { m: "generoso", w: "generosa" }
     - "gentile"
     - "impaziente"
     - { m: "impulsivo", w: "impulsiva" }
+    - { m: "ingenuo", w: "ingenua" }
     - { m: "laborioso", w: "laboriosa" }
+    - "leale"
+    - "loquace"
     - { m: "maldestro", w: "maldestra" }
+    - { m: "meticoloso", w: "meticolosa" }
+    - { m: "modesto", w: "modesta" }
     - { m: "nervoso", w: "nervosa" }
     - { m: "onesto", w: "onesta" }
     - { m: "ordinato", w: "ordinata" }
+    - { m: "organizzato", w: "organizzata" }
     - { m: "orgoglioso", w: "orgogliosa" }
+    - { m: "ostinato", w: "ostinata" }
     - "ottimista"
     - { m: "permaloso", w: "permalosa" }
+    - "perseverante"
     - "pessimista"
+    - { m: "pigro", w: "pigra" }
+    - "previdente"
     - "prudente"
     - "puntuale"
+    - { m: "riflessivo", w: "riflessiva" }
+    - { m: "rigoroso", w: "rigorosa" }
+    - { m: "riservato", w: "riservata" }
+    - { m: "saggio", w: "saggia" }
     - "sensibile"
     - { m: "serio", w: "seria" }
+    - "servizievole"
+    - { m: "silenzioso", w: "silenziosa" }
+    - { m: "simpatico", w: "simpatica" }
     - "socievole"
     - { m: "sognatore", w: "sognatrice" }
+    - "solare"
+    - { m: "spiritoso", w: "spiritosa" }
+    - { m: "spontaneo", w: "spontanea" }
     - { m: "sportivo", w: "sportiva" }
+    - "suscettibile"
+    - "tenace"
     - { m: "testardo", w: "testarda" }
     - { m: "timido", w: "timida" }
+    - "tollerante"
+    - "vivace"
+    - { m: "volenteroso", w: "volenterosa" }
 
 nicht_attributiv: []
 
@@ -309,6 +433,55 @@ dativ:
   epilessia: "l'epilessia"
   insonnia: "l'insonnia"
   vertigini: "le vertigini"
+  ascesso dentale: "l'ascesso dentale"
+  frattura dentale: "la frattura dentale"
+  sensibilità dentale: "la sensibilità dentale"
+  malocclusione: "la malocclusione"
+  stomatite: "la stomatite"
+  glossite: "la glossite"
+  pulpite: "la pulpite"
+  afte: "le afte"
+  candidosi orale: "la candidosi orale"
+  nevralgia dentale: "la nevralgia dentale"
+  trombosi: "la trombosi"
+  embolia polmonare: "l'embolia polmonare"
+  infarto: "l'infarto"
+  arteriosclerosi: "l'arteriosclerosi"
+  flebite: "la flebite"
+  pericardite: "la pericardite"
+  miocardite: "la miocardite"
+  ipotensione: "l'ipotensione"
+  aneurisma: "l'aneurisma"
+  fibrillazione atriale: "la fibrillazione atriale"
+  artrite: "l'artrite"
+  gotta: "la gotta"
+  ernia del disco: "l'ernia del disco"
+  distorsione: "la distorsione"
+  lussazione della spalla: "la lussazione della spalla"
+  borsite: "la borsite"
+  sciatica: "la sciatica"
+  frattura del polso: "la frattura del polso"
+  rottura del legamento crociato: "la rottura del legamento crociato"
+  appendicite: "l'appendicite"
+  calcoli renali: "i calcoli renali"
+  ulcera gastrica: "l'ulcera gastrica"
+  pancreatite: "la pancreatite"
+  reflusso gastrico: "il reflusso gastrico"
+  insufficienza renale: "l'insufficienza renale"
+  cirrosi: "la cirrosi"
+  influenza: "l'influenza"
+  nefrite: "la nefrite"
+  epatite: "l'epatite"
+  depressione: "la depressione"
+  demenza: "la demenza"
+  morbo di Parkinson: "il morbo di Parkinson"
+  sclerosi multipla: "la sclerosi multipla"
+  ansia: "l'ansia"
+  disturbi della memoria: "i disturbi della memoria"
+  meningite: "la meningite"
+  burnout: "il burnout"
+  attacchi di panico: "gli attacchi di panico"
+  paralisi facciale: "la paralisi facciale"
 
 fragen:
   der:     { m: "Il", w: "La" }

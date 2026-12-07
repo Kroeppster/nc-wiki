@@ -47,6 +47,8 @@ namensgruppen:
 
 # Nachnamen ohne Gruppe.
 namen:
+  - "Allaz"
+  - "Ansermet"
   - "Aubert"
   - "Barras"
   - "Baud"
@@ -54,6 +56,7 @@ namen:
   - "Besson"
   - "Blanc"
   - "Bochud"
+  - "Bovet"
   - "Bugnon"
   - "Cardinaux"
   - "Chevalley"
@@ -61,6 +64,7 @@ namen:
   - "Cochard"
   - "Corboz"
   - "Cornaz"
+  - "Cretton"
   - "Cuche"
   - "Dafflon"
   - "Delley"
@@ -69,24 +73,30 @@ namen:
   - "Duc"
   - "Dumas"
   - "Dutoit"
+  - "Dériaz"
   - "Emery"
   - "Fellay"
   - "Ferrier"
   - "Fournier"
+  - "Fragnière"
   - "Francey"
   - "Genoud"
   - "Gillioz"
   - "Glardon"
   - "Grandjean"
+  - "Gremaud"
   - "Grosjean"
   - "Guex"
   - "Guignard"
+  - "Jaquenoud"
   - "Jobin"
   - "Joly"
   - "Lachat"
   - "Lavanchy"
   - "Leuba"
+  - "Magnin"
   - "Maillard"
+  - "Marmillod"
   - "Masson"
   - "Mayor"
   - "Michaud"
@@ -97,127 +107,211 @@ namen:
   - "Panchaud"
   - "Pasche"
   - "Pellaud"
+  - "Pernet"
   - "Pochon"
   - "Rapin"
+  - "Repond"
   - "Reymond"
   - "Rudaz"
+  - "Ruffieux"
   - "Sallin"
   - "Savoy"
   - "Sierro"
   - "Sonnay"
   - "Thévenaz"
+  - "Tinguely"
   - "Tissot"
   - "Udry"
   - "Vaucher"
+  - "Vauthey"
   - "Vionnet"
+  - "Wicht"
+  - "Yerly"
   - "Zufferey"
 
 # Berufe nach Themenfeld, immer beide Formen. Pro Altersgruppe zieht der
 # Generator drei Berufe aus EINEM Feld und würfelt je Person die Form.
 berufe:
   medecine:
+    - { m: "aide-soignant", w: "aide-soignante" }
     - { m: "ambulancier", w: "ambulancière" }
+    - { m: "assistant médical", w: "assistante médicale" }
     - { m: "chirurgien", w: "chirurgienne" }
     - { m: "infirmier", w: "infirmière" }
+    - { m: "laborantin", w: "laborantine" }
+    - { m: "masseur", w: "masseuse" }
     - { m: "opticien", w: "opticienne" }
     - { m: "pharmacien", w: "pharmacienne" }
   technique:
-    - { m: "électricien", w: "électricienne" }
+    - { m: "carrossier", w: "carrossière" }
+    - { m: "charpentier", w: "charpentière" }
     - { m: "horloger", w: "horlogère" }
     - { m: "informaticien", w: "informaticienne" }
     - { m: "ingénieur", w: "ingénieure" }
-    - { m: "mécanicien", w: "mécanicienne" }
     - { m: "menuisier", w: "menuisière" }
+    - { m: "mécanicien", w: "mécanicienne" }
+    - { m: "plombier", w: "plombière" }
+    - { m: "électricien", w: "électricienne" }
   aviation:
+    - { m: "agent d'escale", w: "agente d'escale" }
     - { m: "aviateur", w: "aviatrice" }
     - { m: "contrôleur aérien", w: "contrôleuse aérienne" }
     - { m: "ingénieur aéronautique", w: "ingénieure aéronautique" }
+    - { m: "instructeur de vol", w: "instructrice de vol" }
+    - { m: "mécanicien d'avion", w: "mécanicienne d'avion" }
+    - { m: "navigateur", w: "navigatrice" }
     - { m: "steward", w: "hôtesse de l'air" }
   sport:
     - { m: "coureur cycliste", w: "coureuse cycliste" }
     - { m: "entraîneur", w: "entraîneuse" }
+    - { m: "footballeur", w: "footballeuse" }
     - { m: "joueur de tennis", w: "joueuse de tennis" }
     - { m: "moniteur de ski", w: "monitrice de ski" }
     - { m: "nageur", w: "nageuse" }
+    - { m: "patineur", w: "patineuse" }
+    - { m: "skieur", w: "skieuse" }
   arts:
+    - { m: "acteur", w: "actrice" }
     - { m: "chanteur", w: "chanteuse" }
     - { m: "comédien", w: "comédienne" }
     - { m: "danseur", w: "danseuse" }
-    - { m: "écrivain", w: "écrivaine" }
+    - { m: "dessinateur", w: "dessinatrice" }
     - { m: "musicien", w: "musicienne" }
     - { m: "sculpteur", w: "sculptrice" }
+    - { m: "écrivain", w: "écrivaine" }
   enseignement:
     - { m: "chercheur", w: "chercheuse" }
     - { m: "directeur d'école", w: "directrice d'école" }
-    - { m: "éducateur", w: "éducatrice" }
     - { m: "enseignant", w: "enseignante" }
+    - { m: "formateur", w: "formatrice" }
+    - { m: "instituteur", w: "institutrice" }
+    - { m: "professeur", w: "professeure" }
+    - { m: "éducateur", w: "éducatrice" }
     - { m: "étudiant", w: "étudiante" }
   bureau_droit:
     - { m: "agent immobilier", w: "agente immobilière" }
+    - { m: "assistant juridique", w: "assistante juridique" }
     - { m: "avocat", w: "avocate" }
     - { m: "banquier", w: "banquière" }
     - { m: "conseiller", w: "conseillère" }
     - { m: "employé de commerce", w: "employée de commerce" }
+    - { m: "greffier", w: "greffière" }
     - { m: "traducteur", w: "traductrice" }
   animaux:
     - { m: "apiculteur", w: "apicultrice" }
     - { m: "berger", w: "bergère" }
     - { m: "dresseur", w: "dresseuse" }
-    - { m: "éleveur", w: "éleveuse" }
     - { m: "fermier", w: "fermière" }
     - { m: "gardien de zoo", w: "gardienne de zoo" }
+    - { m: "palefrenier", w: "palefrenière" }
+    - { m: "pisciculteur", w: "piscicultrice" }
+    - { m: "éleveur", w: "éleveuse" }
   alimentation:
     - { m: "boucher", w: "bouchère" }
     - { m: "boulanger", w: "boulangère" }
+    - { m: "charcutier", w: "charcutière" }
     - { m: "cuisinier", w: "cuisinière" }
     - { m: "fromager", w: "fromagère" }
     - { m: "pâtissier", w: "pâtissière" }
     - { m: "serveur", w: "serveuse" }
     - { m: "vigneron", w: "vigneronne" }
   commerce:
+    - { m: "bijoutier", w: "bijoutière" }
     - { m: "caissier", w: "caissière" }
     - { m: "coiffeur", w: "coiffeuse" }
     - { m: "facteur", w: "factrice" }
+    - { m: "livreur", w: "livreuse" }
     - { m: "vendeur", w: "vendeuse" }
+    - { m: "épicier", w: "épicière" }
 
 # Diagnosen ohne Artikel, passend nach "souffrant de …" / "souffre de …".
 krankheiten:
   dents:
+    - "abcès dentaire"
     - "aphtes"
     - "bruxisme"
+    - "candidose buccale"
     - "caries"
+    - "déchaussement dentaire"
+    - "fracture dentaire"
     - "gingivite"
+    - "glossite"
     - "halitose"
+    - "malocclusion"
+    - "névralgie dentaire"
     - "parodontite"
+    - "pulpite"
+    - "sensibilité dentaire"
+    - "stomatite"
   coeur_circulation:
     - "angine de poitrine"
+    - "anévrisme"
+    - "artériosclérose"
     - "arythmie"
+    - "embolie pulmonaire"
+    - "fibrillation auriculaire"
     - "hypertension"
+    - "hypotension"
+    - "infarctus"
     - "insuffisance cardiaque"
+    - "myocardite"
+    - "phlébite"
+    - "péricardite"
     - "tachycardie"
+    - "thrombose"
     - "varices"
   os_articulations:
+    - "arthrite"
     - "arthrose"
+    - "bursite"
+    - "entorse"
+    - "fracture de la clavicule"
+    - "fracture du fémur"
+    - "fracture du poignet"
+    - "goutte"
     - "lombalgie"
+    - "luxation de l'épaule"
     - "ostéoporose"
     - "rhumatismes"
+    - "rupture des ligaments croisés"
+    - "sciatique"
     - "scoliose"
     - "tendinite"
   interne:
     - "anémie"
+    - "appendicite"
     - "asthme"
     - "bronchite"
+    - "calculs rénaux"
+    - "cirrhose"
     - "colite"
     - "cystite"
     - "diabète"
     - "gastrite"
+    - "grippe"
+    - "insuffisance rénale"
+    - "jaunisse"
+    - "néphrite"
+    - "pancréatite"
     - "pneumonie"
+    - "reflux gastrique"
+    - "ulcère gastrique"
   psyche_neuro:
     - "acouphènes"
-    - "épilepsie"
+    - "anxiété"
+    - "burn-out"
+    - "crises de panique"
+    - "démence"
+    - "dépression"
     - "insomnie"
+    - "maladie de Parkinson"
     - "migraine"
+    - "méningite"
+    - "paralysie faciale"
+    - "sclérose en plaques"
+    - "troubles de la mémoire"
     - "vertiges"
+    - "épilepsie"
 
 # Merkmale: { m: …, w: … } oder ein Wort, wenn beide Formen gleich sind.
 # Kein "patient" (wäre "le patient patient").
@@ -226,45 +320,83 @@ merkmale:
     - "célibataire"
     - { m: "divorcé", w: "divorcée" }
     - { m: "fatigué", w: "fatiguée" }
+    - { m: "fiancé", w: "fiancée" }
     - { m: "marié", w: "mariée" }
     - { m: "pressé", w: "pressée" }
     - { m: "soigné", w: "soignée" }
+    - { m: "séparé", w: "séparée" }
     - { m: "veuf", w: "veuve" }
   charakter:
+    - "aimable"
     - { m: "ambitieux", w: "ambitieuse" }
     - { m: "anxieux", w: "anxieuse" }
+    - { m: "attentif", w: "attentive" }
+    - "autoritaire"
     - { m: "bavard", w: "bavarde" }
+    - { m: "bienveillant", w: "bienveillante" }
     - "calme"
+    - { m: "chaleureux", w: "chaleureuse" }
+    - { m: "consciencieux", w: "consciencieuse" }
     - { m: "courageux", w: "courageuse" }
     - { m: "créatif", w: "créative" }
     - { m: "curieux", w: "curieuse" }
     - { m: "discret", w: "discrète" }
     - { m: "distrait", w: "distraite" }
-    - { m: "élégant", w: "élégante" }
+    - "dynamique"
+    - { m: "décidé", w: "décidée" }
+    - { m: "enjoué", w: "enjouée" }
+    - "fidèle"
     - { m: "fier", w: "fière" }
-    - { m: "généreux", w: "généreuse" }
+    - { m: "franc", w: "franche" }
+    - { m: "gai", w: "gaie" }
     - { m: "gentil", w: "gentille" }
+    - { m: "généreux", w: "généreuse" }
     - "honnête"
     - { m: "impatient", w: "impatiente" }
     - { m: "impulsif", w: "impulsive" }
+    - { m: "indiscret", w: "indiscrète" }
+    - { m: "jaloux", w: "jalouse" }
     - { m: "joyeux", w: "joyeuse" }
+    - { m: "loyal", w: "loyale" }
     - { m: "maladroit", w: "maladroite" }
+    - { m: "minutieux", w: "minutieuse" }
+    - "modeste"
     - { m: "méfiant", w: "méfiante" }
+    - { m: "naïf", w: "naïve" }
     - { m: "nerveux", w: "nerveuse" }
+    - { m: "obstiné", w: "obstinée" }
     - "optimiste"
     - { m: "ordonné", w: "ordonnée" }
+    - { m: "organisé", w: "organisée" }
+    - { m: "paresseux", w: "paresseuse" }
+    - { m: "persévérant", w: "persévérante" }
     - "pessimiste"
     - { m: "poli", w: "polie" }
     - { m: "ponctuel", w: "ponctuelle" }
     - { m: "prudent", w: "prudente" }
+    - { m: "prévoyant", w: "prévoyante" }
+    - { m: "rigoureux", w: "rigoureuse" }
+    - { m: "râleur", w: "râleuse" }
+    - { m: "réservé", w: "réservée" }
     - { m: "rêveur", w: "rêveuse" }
+    - "sage"
     - "sensible"
-    - { m: "sérieux", w: "sérieuse" }
+    - "serviable"
+    - { m: "silencieux", w: "silencieuse" }
     - "sociable"
+    - { m: "spontané", w: "spontanée" }
     - { m: "sportif", w: "sportive" }
-    - { m: "têtu", w: "têtue" }
+    - "susceptible"
+    - { m: "sérieux", w: "sérieuse" }
+    - "tenace"
     - "timide"
+    - { m: "tolérant", w: "tolérante" }
     - { m: "travailleur", w: "travailleuse" }
+    - { m: "têtu", w: "têtue" }
+    - { m: "vif", w: "vive" }
+    - "volontaire"
+    - "économe"
+    - { m: "élégant", w: "élégante" }
 
 nicht_attributiv: []
 

@@ -44,7 +44,7 @@
 #  - Französisch und Italienisch stehen in eigenen Listen (fr.yaml, it.yaml).
 #  - Für echte Abwechslung rund 80 Einträge je Liste (Namen, Berufe, Krankheiten,
 #    Merkmale; Stand Dezember 2026). Neue Wörter einfach unten in der passenden
-#    Kategorie ergänzen. Französisch und Italienisch haben weniger.
+#    Kategorie ergänzen. Französisch und Italienisch ebenso (fr.yaml, it.yaml).
 #  - Die "namensgruppen" sind nach dem Muster des Testhefts 2026 neu
 #    zusammengestellt (gleicher Anfang, gleiche Herkunft, gleiches Thema) -
 #    ebenfalls noch von niemandem durchgesehen.
