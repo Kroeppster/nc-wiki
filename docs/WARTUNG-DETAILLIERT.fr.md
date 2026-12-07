@@ -1067,36 +1067,46 @@ PDF : `download_ordner: "downloads/mitglieder"`.
 
 ## 13. Formulaires
 
-Le site n'a pas de serveur ; les formulaires passent par **Formspree**.
+Le site n'a pas de serveur ; les formulaires passent par **Formhook** (formhook.app, données
+chez Hetzner en Allemagne, offre gratuite : 5 formulaires, 250 envois par mois). Les adresses
+se trouvent dans **`data/formulare.yaml`** – une nouvelle adresse se saisit uniquement là.
 
-| Formulaire | Où | ID Formspree | Fichier |
-| --- | --- | --- | --- |
-| Contact | `/kontakt/` | `mvkpgrpl` | `layouts/partials/contact-form.html` |
-| S'engager (inscription) | `/fr/ueber-uns/mitmachen/` | aussi `mvkpgrpl`, objet « S'engager chez NCWiki » | `layouts/partials/mitmachen-form.html` |
-| Signaler une erreur (exercices) | pages d'exercices | aussi `mvkpgrpl` | `layouts/partials/report-error-general.html` |
-| Témoignage | `/ems/erfahrungsberichte/` | `xaewqwoj` | `layouts/partials/experience-form.html` |
+| Formulaire | Où | Formulaire Formhook | va à | Fichier |
+| --- | --- | --- | --- | --- |
+| Contact | `/fr/kontakt/` | « Kontakt » | PR | `layouts/partials/contact-form.html` |
+| S'engager (inscription) | `/fr/ueber-uns/mitmachen/` | « Mitmachen » | présidence | `layouts/partials/mitmachen-form.html` |
+| Témoignage | `/fr/ems/erfahrungsberichte/bericht-einreichen/` | « Erfahrungsbericht » | IT | `layouts/partials/experience-form.html` |
+| Signaler une erreur | séries d'exercices (aperçu et sous-pages) | « Fehler melden » | QK | `layouts/partials/report-error-general.html` |
+| Demande de sponsoring | `/fr/unterstuetzer-innen/sponsoren/` | « Sponsoring » | finances | `layouts/partials/sponsoring-form.html` |
 
-Les signalements arrivent provisoirement dans la boîte de contact, avec l'objet fixe
-« Fehlermeldung Uebungsaufgaben (Website) » pour filtrer. Adresse propre plus tard :
-l'inscrire seulement dans `report-error-general.html`.
+**Qui reçoit quoi :** Formhook envoie chaque soumission par e-mail à l'adresse du compte
+(Gmail de l'association). L'offre gratuite ne permet pas une adresse par formulaire ; des
+filtres Gmail selon le nom du formulaire transfèrent à la personne responsable. Dans
+Formhook, pour chaque formulaire : notification par e-mail activée, « Origines autorisées »
+`https://kroeppster.github.io`, `https://nc-wiki.ch`, `https://www.nc-wiki.ch`, Turnstile
+désactivé (sinon un script de Cloudflare se charge chez tous les visiteurs). Formhook ne
+supprime jamais rien de lui-même : supprimer de temps en temps les soumissions traitées
+dans le tableau de bord.
 
-**Les témoignages arrivent par e-mail :** Formspree envoie chaque soumission à l'équipe,
-avec tous les champs et en plus `dateiname` (chemin dans le dépôt, dans le dossier de la
-langue dans laquelle le formulaire a été rempli) et `dateiinhalt` (le fichier prêt, avec
-les intertitres de cette langue). Vérifier le témoignage, puis le créer : dans l'éditeur web
-sous « Témoignages » de la langue, une nouvelle entrée avec les champs de l'e-mail, ou sur
-GitHub avec « Add file » sous le chemin de `dateiname` et le contenu de `dateiinhalt`. Si
-« Avant » est choisi comme année, il n'y a pas de champ `jahr:` – sans année, le témoignage
-n'apparaît pas dans la liste : demander et compléter. Avant la création, rien n'est public.
-(Une pull request automatique via Formspree n'est pas possible avec le compte Formspree
-gratuit et a été supprimée en octobre 2026.)
+**Protection anti-spam :** chaque formulaire a un champ `_gotcha` invisible pour les humains.
+Si un robot le remplit, le site n'envoie rien mais affiche « Merci ».
 
-L'envoi en arrière-plan est assuré par un script commun dans
-`layouts/partials/footer.html` pour tous les formulaires de classe `report-error`. Un
-nouveau formulaire à un nouvel endroit est une étape de développement.
+**Les témoignages arrivent par e-mail :** chaque soumission avec tous les champs, plus
+`dateiname` (chemin dans le dépôt, dans le dossier de la langue du formulaire) et
+`dateiinhalt` (le fichier prêt, avec les intertitres de cette langue). Vérifier le
+témoignage, puis le créer : dans l'éditeur web sous « Témoignages » de la langue, une
+nouvelle entrée avec les champs de l'e-mail, ou sur GitHub avec « Add file » sous le chemin
+de `dateiname` et le contenu de `dateiinhalt`. Qui choisit « Avant » comme année n'a pas
+d'entrée `jahr:` – sans année, le témoignage n'apparaît pas dans l'aperçu : demander et
+compléter. Rien n'est public avant la création.
+
+L'envoi en arrière-plan est assuré par `layouts/partials/formular-senden.html` (contact,
+s'engager, sponsoring), un script dans `experience-form.html` et un dans
+`layouts/partials/footer.html` (formulaires avec la classe `report-error`). Un nouveau
+formulaire à un nouvel endroit relève du développement ; compléter ensuite la déclaration
+de protection des données (section formulaires) et `scripts/verhalten-pruefen.mjs`.
 
 ---
-
 ## 14. Réglages dans hugo.toml
 
 Sous `[params]` :
@@ -1244,7 +1254,7 @@ npx http-server public -p 8099 -s &
 BREITEN=1280,768,390 MODI=light,dark node scripts/seiten-pruefen.mjs  # mise en page, contraste, images
 python3 scripts/struktur-pruefen.py                                  # doublons, pages inaccessibles, liens morts
 python3 scripts/ausgabe-pruefen.py public                            # adresses, titres, h1, langue (comme la construction)
-npx pagefind --site public && node scripts/verhalten-pruefen.mjs     # utilisation, formulaires (Formspree intercepté)
+npx pagefind --site public && node scripts/verhalten-pruefen.mjs     # utilisation, formulaires (Formhook intercepté)
 node scripts/fakten-generator-pruefen.mjs                            # 150 sets + PDF
 node scripts/fakten-generator-sprachen-pruefen.mjs                    # sets FR/IT + impression
 node scripts/figuren-generator-pruefen.mjs                           # 12 sets + PDF
@@ -1271,7 +1281,7 @@ vraie erreur connue et supprimer les fausses alertes – sinon plus personne ne 
 | --- | --- |
 | GitHub Pages / Actions | hébergement et automatisation. Le passage à `nc-wiki.ch` est préparé mais pas actif (pas de `CNAME`, DNS pas modifié). |
 | Domaine `nc-wiki.ch` | Enregistré chez **Hostpoint**, DNS (serveurs de noms) chez **Servertown** – modifier donc les entrées DNS (site, Brevo, mail) chez Servertown, pas dans le panneau Hostpoint. Entrées Brevo (DKIM, DMARC) depuis décembre 2026 ; ne rien y supprimer. |
-| Formspree | formulaires ([13](#13-formulaires)) |
+| Formhook | formulaires ([13](#13-formulaires)) |
 | Pages CMS | éditeur web ([4](#4-éditeur-web-pages-cms-en-détail)) |
 | Pagefind | recherche, tourne entièrement dans le navigateur |
 | Google Analytics | seulement après consentement |
@@ -1279,8 +1289,8 @@ vraie erreur connue et supprimer les fausses alertes – sinon plus personne ne 
 
 **Les accès n'ont jamais leur place dans le dépôt** – même les fichiers supprimés restent
 lisibles dans l'historique. Ils vont dans un gestionnaire de mots de passe commun de
-l'association, au minimum : owners/admins du dépôt, `MITGLIEDER_PASSWORT`, login Formspree
-(quel ID pour quoi, quelle adresse destinataire), le jeton GitHub dans Formspree, admins
+l'association, au minimum : owners/admins du dépôt, `MITGLIEDER_PASSWORT`, login Formhook
+(quel formulaire pour quoi, filtres Gmail de transfert), admins
 d'Instagram/Discord, registraire et accès du domaine `nc-wiki.ch`, la boîte
 `sponsoring@nc-wiki.ch`.
 

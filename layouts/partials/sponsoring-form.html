@@ -1,0 +1,48 @@
+{{- /*
+  ============================================================================
+  SPONSORING-ANFRAGE (Seite «Sponsor*innen», im Baustein sponsoring-kontakt)
+  ============================================================================
+  Schickt an das Formhook-Formular «Sponsoring» (data/formulare.yaml), das
+  per Gmail-Filter bei den Finanzen landet. Sie-Form wie die ganze Seite.
+  Senden im Hintergrund: formular-senden.html (wie Kontakt und Mitmachen).
+  ============================================================================
+*/ -}}
+<form class="contact-form sponsoring-form" action="{{ hugo.Data.formulare.sponsoring }}" method="POST">
+  <div>
+    <label for="sf-firma">{{ i18n "sponsoring_form_firma" }}</label>
+    <input type="text" name="firma" id="sf-firma" autocomplete="organization" required>
+  </div>
+  <div>
+    <label for="sf-name">{{ i18n "sponsoring_form_name" }}</label>
+    <input type="text" name="name" id="sf-name" autocomplete="name" required>
+  </div>
+  <div>
+    <label for="sf-email">{{ i18n "form_email" }}</label>
+    <input type="email" name="email" id="sf-email" autocomplete="email" required>
+  </div>
+  <div>
+    <label for="sf-telefon">{{ i18n "sponsoring_form_telefon" }}</label>
+    <input type="tel" name="telefon" id="sf-telefon" autocomplete="tel">
+  </div>
+  <div>
+    <label for="sf-message">{{ i18n "sponsoring_form_nachricht" }}</label>
+    <textarea name="message" id="sf-message" required></textarea>
+  </div>
+  <input type="hidden" name="_subject" value="Sponsoring-Anfrage (Website)">
+  <input type="hidden" name="sprache" value="{{ site.Language.Lang }}">
+  <div class="visually-hidden-field" aria-hidden="true">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+  </div>
+
+  <button type="submit" class="btn btn-primary">{{ i18n "sponsoring_form_senden" }}</button>
+
+  <div class="form-success" role="status" tabindex="-1" hidden>
+    <strong>{{ i18n "sponsoring_form_danke" }}</strong>
+    <p>{{ i18n "sponsoring_form_danke_text" }}</p>
+  </div>
+  <div class="form-error" role="alert" tabindex="-1" hidden>
+    <strong>{{ i18n "experience_form_error_heading" }}</strong>
+    <p>{{ i18n "sponsoring_form_fehler_text" }}</p>
+  </div>
+</form>
+{{ partial "formular-senden.html" . }}

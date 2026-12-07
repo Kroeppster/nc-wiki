@@ -47,7 +47,9 @@ Nell'ambito del nostro trattamento può accadere che i dati personali vengano tr
 
 Alcuni di questi fornitori hanno sede all'estero:
 
-- **Stati Uniti:** GitHub Inc. (hosting del sito e download), Formspree Inc. (moduli) e Google LLC (Google Analytics, solo con il Suo consenso). GitHub e Google sono certificati secondo lo Swiss-US Data Privacy Framework; la Svizzera riconosce per queste aziende un livello adeguato di protezione dei dati.
+- **Stati Uniti:** GitHub Inc. (hosting del sito e download), Google LLC (Google Analytics, solo con il Suo consenso) e Cloudflare Inc. (inoltra gli invii dei moduli a Formhook senza memorizzarli). Queste aziende sono certificate secondo lo Swiss-US Data Privacy Framework; la Svizzera riconosce per loro un livello adeguato di protezione dei dati.
+- **Germania (UE):** Formhook (moduli) memorizza gli invii presso Hetzner Online GmbH in Germania. Dal punto di vista svizzero, la Germania garantisce un livello adeguato di protezione dei dati.
+- **Serbia:** Formhook è gestito dalla Serbia e da lì accede occasionalmente ai dati memorizzati, ad esempio per manutenzione e sicurezza. Questo accesso è tutelato da clausole contrattuali standard, che fanno parte del nostro contratto con Formhook.
 - **Francia (UE):** Sendinblue SAS, gestore di Brevo (newsletter). Dal punto di vista svizzero, la Francia garantisce un livello adeguato di protezione dei dati.
 
 ## I Suoi diritti
@@ -71,7 +73,7 @@ Il provider di questo sito, GitHub Pages (GitHub Inc., Stati Uniti), raccoglie e
 
 ## Moduli e testimonianze
 
-Se ci trasmette informazioni tramite un modulo di questo sito (contatto, partecipare, inviare una testimonianza, segnalare un errore), queste ci arrivano, insieme ai Suoi dati di contatto, tramite il fornitore Formspree Inc. (Stati Uniti). Le utilizziamo solo per elaborare la Sua richiesta, segnalazione o testimonianza e le conserviamo finché è necessario per la loro elaborazione e il loro seguito.
+Se ci trasmette informazioni tramite un modulo di questo sito (contatto, partecipare, inviare una testimonianza, segnalare un errore, richiesta di sponsoring), queste ci arrivano, insieme ai Suoi dati di contatto, tramite il fornitore Formhook e vengono memorizzate presso Hetzner in Germania. Le utilizziamo solo per elaborare la Sua richiesta, segnalazione o testimonianza e le conserviamo finché è necessario per la loro elaborazione e il loro seguito.
 
 Pubblichiamo le testimonianze solo con il Suo consenso, che raccogliamo al momento dell'invio. Può revocarlo in qualsiasi momento, senza formalità, con un'e-mail a info@nc-wiki.ch. Rimuoviamo quindi dal sito la Sua testimonianza o il Suo nome.
 
@@ -94,7 +96,7 @@ Su questo sito può far valutare fogli delle risposte e test di concentrazione a
 Questo sito utilizza i seguenti servizi esterni:
 
 - **GitHub Pages e GitHub Releases** (hosting del sito e download) – GitHub Inc. (Stati Uniti), vedi «Informativa sui file di log del server».
-- **Formspree** (moduli) – Formspree Inc. (Stati Uniti), vedi «Moduli e testimonianze».
+- **Formhook** (moduli) – gestito dalla Serbia, dati in Germania, vedi «Moduli e testimonianze» e «Trasmissione all'estero».
 - **Brevo** (newsletter) – Sendinblue SAS (Francia), vedi «Newsletter».
 - **Pagefind** (funzione di ricerca) e caratteri ospitati sul nostro server – funzionano interamente nel browser o vengono forniti dal nostro hosting; nessun dato viene trasmesso a terzi.
 - **Google Analytics** (misurazione del traffico) – vedi «Cookie e memoria locale».

@@ -47,7 +47,9 @@ Dans le cadre de notre traitement, il arrive que des données personnelles soien
 
 Certains de ces prestataires ont leur siège à l'étranger :
 
-- **États-Unis :** GitHub Inc. (hébergement du site et téléchargements), Formspree Inc. (formulaires) et Google LLC (Google Analytics, uniquement avec votre consentement). GitHub et Google sont certifiés selon le Swiss-US Data Privacy Framework ; la Suisse reconnaît pour ces entreprises un niveau de protection des données adéquat.
+- **États-Unis :** GitHub Inc. (hébergement du site et téléchargements), Google LLC (Google Analytics, uniquement avec votre consentement) et Cloudflare Inc. (achemine les envois de formulaires vers Formhook sans les enregistrer). Ces entreprises sont certifiées selon le Swiss-US Data Privacy Framework ; la Suisse reconnaît pour elles un niveau de protection des données adéquat.
+- **Allemagne (UE) :** Formhook (formulaires) enregistre les envois chez Hetzner Online GmbH en Allemagne. Du point de vue suisse, l'Allemagne dispose d'un niveau de protection des données adéquat.
+- **Serbie :** Formhook est exploité depuis la Serbie et accède occasionnellement de là aux données enregistrées, par exemple pour la maintenance et la sécurité. Cet accès est encadré par des clauses contractuelles types, qui font partie de notre contrat avec Formhook.
 - **France (UE) :** Sendinblue SAS, exploitante de Brevo (newsletter). Du point de vue suisse, la France dispose d'un niveau de protection des données adéquat.
 
 ## Vos droits
@@ -71,7 +73,7 @@ Le fournisseur de ce site, GitHub Pages (GitHub Inc., États-Unis), collecte et 
 
 ## Formulaires et témoignages
 
-Lorsque vous nous transmettez des informations via un formulaire de ce site (contact, s'engager, soumettre un témoignage, signaler une erreur), celles-ci nous parviennent, avec vos coordonnées, par l'intermédiaire du prestataire Formspree Inc. (États-Unis). Nous les utilisons uniquement pour traiter votre demande, votre signalement ou votre envoi, et les conservons aussi longtemps que nécessaire à leur traitement et à leur suivi.
+Lorsque vous nous transmettez des informations via un formulaire de ce site (contact, s'engager, soumettre un témoignage, signaler une erreur, demande de sponsoring), celles-ci nous parviennent, avec vos coordonnées, par l'intermédiaire du prestataire Formhook et sont enregistrées chez Hetzner en Allemagne. Nous les utilisons uniquement pour traiter votre demande, votre signalement ou votre envoi, et les conservons aussi longtemps que nécessaire à leur traitement et à leur suivi.
 
 Nous ne publions les témoignages qu'avec votre accord, recueilli lors de la soumission. Vous pouvez le révoquer à tout moment, sans formalité, par e-mail à info@nc-wiki.ch. Nous retirons alors votre témoignage ou votre nom du site.
 
@@ -94,7 +96,7 @@ Sur ce site, vous pouvez faire évaluer des feuilles de réponses et des tests d
 Ce site utilise les services externes suivants :
 
 - **GitHub Pages et GitHub Releases** (hébergement du site et téléchargements) – GitHub Inc. (États-Unis), voir « Déclaration de protection des données pour les fichiers journaux du serveur ».
-- **Formspree** (formulaires) – Formspree Inc. (États-Unis), voir « Formulaires et témoignages ».
+- **Formhook** (formulaires) – exploité depuis la Serbie, données en Allemagne, voir « Formulaires et témoignages » et « Transmission à l'étranger ».
 - **Brevo** (newsletter) – Sendinblue SAS (France), voir « Newsletter ».
 - **Pagefind** (fonction de recherche) et polices auto-hébergées – fonctionnent entièrement dans le navigateur ou sont fournies par notre propre hébergement ; aucune donnée n'est transmise à des tiers à cette occasion.
 - **Google Analytics** (mesure d'audience) – voir « Cookies et stockage local ».

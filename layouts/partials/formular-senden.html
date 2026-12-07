@@ -1,11 +1,11 @@
 {{- /*
-  Senden der Formulare mit class="contact-form" (Kontakt, Mitmachen) an
-  Formspree. Je Seite nur einmal einbinden.
+  Senden der Formulare mit class="contact-form" (Kontakt, Mitmachen, Sponsoring) an
+  Formhook (Adressen in data/formulare.yaml). Je Seite nur einmal einbinden.
 */ -}}
-{{/* Senden im Hintergrund statt Seitenwechsel zu Formspree: Man bleibt auf
+{{/* Senden im Hintergrund statt Seitenwechsel zu Formhook: Man bleibt auf
      der Website, sieht gleich, ob es geklappt hat, und bei einem Fehler
      (z. B. kein Netz) bleibt die Nachricht im Feld stehen. Ohne JavaScript
-     schickt der Browser das Formular wie früher direkt an Formspree. */}}
+     schickt der Browser das Formular wie früher direkt an Formhook. */}}
 <script>
 (function(){
   var sendingLabel = {{ i18n "experience_form_sending" }};
@@ -27,11 +27,14 @@
       error.hidden = true;
       submitBtn.disabled = true;
       submitBtn.textContent = sendingLabel;
-      fetch(form.action, {
+      (form.elements['_gotcha'] && form.elements['_gotcha'].value ? Promise.resolve({ ok: true }) : fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        {{/* Als normale Formulardaten (urlencoded), wie ein Browser ohne
+             JavaScript: Formhook nimmt nur das oder JSON (multipart nur fuer
+             Datei-Uploads im bezahlten Tarif). */}}
+        body: new URLSearchParams(new FormData(form)),
         headers: { 'Accept': 'application/json' }
-      }).then(function(response){
+      })).then(function(response){
         if(!response.ok){ throw new Error('request failed'); }
         form.querySelectorAll('input, textarea, button').forEach(function(el){ el.disabled = true; });
         submitBtn.textContent = submitLabel;

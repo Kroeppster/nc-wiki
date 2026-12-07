@@ -378,7 +378,7 @@ spenden_sponsoring_knopf: "Weitere Informationen"
 spenden_twint_hinweis: "Mit der TWINT-App scannen – den Betrag wählst du selbst."
 
 # Baustein "sponsoring-kontakt" (Seite Sponsoren)
-sponsoring_kontakt_email: "Gerne sind wir per E-Mail für Sie da"
+sponsoring_kontakt_email: "Lieber direkt per E-Mail?"
 sponsoring_kontakt_telefon: "oder telefonisch für Sie erreichbar"
 
 # Unterrichtssprachen im Uniguide (Schlüssel = Wert in data/unis.yaml, Feld "sprache")
@@ -616,3 +616,13 @@ llms_berichte: "Berichte"
 llms_volltext: "der ganze Text aller öffentlichen Seiten in einer Datei"
 llms_volltext_hinweis: "Ganzer Text aller öffentlichen Seiten von NCWiki in einer Datei (Markdown). Kurzfassung mit Links:"
 llms_adresse: "Adresse"
+
+# --- Sponsoring-Anfrage (layouts/partials/sponsoring-form.html, Sie-Form) ---
+sponsoring_form_firma: "Firma oder Organisation"
+sponsoring_form_name: "Ansprechperson"
+sponsoring_form_telefon: "Telefon (freiwillig)"
+sponsoring_form_nachricht: "Ihre Nachricht"
+sponsoring_form_senden: "Anfrage senden"
+sponsoring_form_danke: "Vielen Dank für Ihre Anfrage"
+sponsoring_form_danke_text: "Wir haben sie erhalten und melden uns so bald wie möglich bei Ihnen."
+sponsoring_form_fehler_text: "Bitte versuchen Sie es nochmals oder schreiben Sie uns direkt an info@nc-wiki.ch."

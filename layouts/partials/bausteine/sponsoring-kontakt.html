@@ -1,6 +1,7 @@
 {{- /*
   ============================================================================
-  SPONSORING-KONTAKT: E-Mail- (und optional Telefon-) Knopf
+  SPONSORING-KONTAKT: Anfrage-Formular, darunter E-Mail- (und optional
+  Telefon-) Knopf
   ============================================================================
   Auf der Seite "Sponsoren" als Code-Block:
 
@@ -13,6 +14,7 @@
   ============================================================================
 */ -}}
 {{- $d := hugo.Data.sponsoring -}}
+{{ partial "sponsoring-form.html" . }}
 <div class="sponsoring-kontakt">
   {{- with $d.email }}
   <p class="sponsoring-kontakt-label">{{ i18n "sponsoring_kontakt_email" }}</p>

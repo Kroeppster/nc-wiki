@@ -28,28 +28,16 @@
   Formular mit dieser Klasse automatisch gleich (Senden per Fetch im
   Hintergrund, Status-Text direkt im Knopf statt Seitenwechsel).
 
-  ZUR FORMSPREE-ADRESSE: Dieses Formular sendet bewusst an DIESELBE Adresse
-  wie das Kontaktformular (contact-form.html). Vorher stand hier nur ein
-  Platzhalter - jede Meldung ging damit ins Leere, waehrend die meldende
-  Person eine Bestaetigung sah. Das ist schlimmer als gar kein Formular,
-  deshalb die Zwischenloesung: Fehlermeldungen landen jetzt im
-  Kontakt-Postfach, zusammen mit den normalen Anfragen.
-
-  Damit sie dort trotzdem sofort erkennbar sind, setzt das versteckte Feld
-  "_subject" weiter unten einen festen Betreff - danach laesst sich im
-  Postfach filtern. Der Betreff ist absichtlich immer deutsch, egal in
-  welcher Sprache jemand die Seite benutzt: Er ist eine interne Sortierhilfe
-  fuers Team, kein Text, den die meldende Person je zu sehen bekommt, und ein
-  Filter funktioniert nur, wenn der Betreff immer gleich lautet.
-
-  Sobald ein eigenes Formspree-Formular fuer Fehlermeldungen eingerichtet
-  ist, hier einfach dessen Adresse eintragen - sonst aendert sich nichts.
+  ZIEL: das Formhook-Formular «Fehler melden» (data/formulare.yaml), das
+  per Gmail-Filter bei der Qualitätskontrolle (QK) landet. Das versteckte
+  Feld "_subject" gibt einen festen, immer deutschen Betreff mit - eine
+  interne Sortierhilfe, die die meldende Person nie sieht.
   ============================================================================
 */ -}}
 {{- $page := .page }}
 {{- $uebung := default "" .uebung }}
 {{- $p := default "ef" .praefix }}
-<form class="contact-form report-error report-error-general" action="https://formspree.io/f/mvkpgrpl" method="POST">
+<form class="contact-form report-error report-error-general" action="{{ hugo.Data.formulare.fehler }}" method="POST">
   {{/* Fester Betreff, damit die Meldung im gemeinsamen Kontakt-Postfach
        sofort auffaellt und sich filtern laesst - siehe Kommentar oben. */}}
   <input type="hidden" name="_subject" value="Fehlermeldung Uebungsaufgaben (Website)">

@@ -38,7 +38,7 @@
  *     einen Timeout. Deshalb nur echte Kennungen aus dem Markup verwenden
  *     (data-pm-start, #pm-los, .pm-c-aufgaben ...).
  *
- * Formspree und Brevo (sibforms.com, Newsletter) werden abgefangen und
+ * Formhook und Brevo (sibforms.com, Newsletter) werden abgefangen und
  * beantwortet - es geht NIE eine echte Nachricht oder Anmeldung raus.
  * ============================================================================
  */
@@ -412,14 +412,28 @@ console.log('\n=== Simulationsmodus: Figuren/Fakten nur Zeit, nicht Aufgabenzahl
 }
 
 console.log('\n=== Formulare: Pflichtfelder und Absenden ===');
+// Roboter-Falle: Ist das versteckte Feld ausgefuellt, wird nichts gesendet
+{
+  const {ctx,p,js}=await neu();
+  let gesendet=null;
+  await p.route('**/formhook.app/**', r=>{ gesendet=r.request().postData(); r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}); });
+  await p.goto(B+'/kontakt/',{waitUntil:'networkidle'});
+  await p.fill('#cf-name','Roboter'); await p.fill('#cf-email','bot@example.org'); await p.fill('#cf-message','Spam');
+  await p.evaluate(()=>{ document.querySelector('form.contact-form input[name=_gotcha]').value='http://spam.example'; });
+  await p.click('form.contact-form [type=submit]'); await p.waitForTimeout(800);
+  pruef('Roboter-Falle: nichts gesendet, aber Danke angezeigt', gesendet===null && await p.isVisible('form.contact-form .form-success'));
+  pruef('Roboter-Falle: keine JS-Fehler', js.length===0, js.join(' | '));
+  await ctx.close();
+}
 for (const [name, url, sel, fuellen] of [
   ['Kontakt','/kontakt/','form.contact-form', async p=>{ await p.fill('#cf-name','Testperson'); await p.fill('#cf-email','test@example.org'); await p.fill('#cf-message','Testnachricht.'); }],
   ['Mitmachen','/ueber-uns/mitmachen/','form.mitmachen-form', async p=>{ await p.fill('#mf-name','Testperson'); await p.fill('#mf-email','test@example.org'); await p.fill('#mf-uni','Universität Bern, 2. Jahr'); await p.check('input[name=interesse_qualitaet]'); }],
   ['Fehlermeldung','/ems/uebungsaufgaben/','form.report-error-general', async p=>{ await p.fill('#ef-item','Muster zuordnen'); await p.fill('#ef-desc','Aufgabe 3 hat zwei richtige Antworten.'); }],
+  ['Sponsoring','/unterstuetzer-innen/sponsoren/','form.sponsoring-form', async p=>{ await p.fill('#sf-firma','Testfirma AG'); await p.fill('#sf-name','Testperson'); await p.fill('#sf-email','test@example.org'); await p.fill('#sf-message','Testanfrage.'); }],
 ]) {
   const {ctx,p,js}=await neu();
-  let gesendet=null;
-  await p.route('**/formspree.io/**', r=>{ gesendet=r.request().postData(); r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}); });
+  let gesendet=null, ziel=null, art=null;
+  await p.route('**/formhook.app/**', r=>{ gesendet=r.request().postData(); ziel=r.request().url(); art=r.request().headers()['content-type']; r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}); });
   await p.goto(B+url,{waitUntil:'networkidle'});
   const f=await p.$(sel);
   pruef(`${name}: Formular vorhanden`, !!f);
@@ -432,6 +446,11 @@ for (const [name, url, sel, fuellen] of [
     await fuellen(p);
     await p.click(`${sel} [type=submit]`); await p.waitForTimeout(1500);
     pruef(`${name}: ausgefuellt wird gesendet`, gesendet!==null, String(gesendet).slice(0,70));
+    // jedes Formular an sein eigenes Formhook-Formular (data/formulare.yaml)
+    const schluessel = { Kontakt: 'fh_aoq2', Mitmachen: 'fh_iAH4', Fehlermeldung: 'fh_F64S', Sponsoring: 'fh_JLtn' }[name];
+    pruef(`${name}: geht an das richtige Formhook-Formular`, String(ziel).includes('/f/' + schluessel), ziel);
+    // Formhook nimmt Formulardaten (urlencoded) oder JSON, multipart nur fuer Dateien
+    pruef(`${name}: als normale Formulardaten gesendet`, /^application\/x-www-form-urlencoded/.test(String(art)), art);
   }
   pruef(`${name}: keine JS-Fehler`, js.length===0, js.join(' | '));
   await ctx.close();

@@ -11,16 +11,16 @@
     2. Das JavaScript weiter unten baut daraus im Hintergrund eine fertige
        Markdown-Datei - genau so, wie der Bericht später im Repo liegt
        (Zwischentitel in der Sprache der Seite, Seitenkopf wie in
-       archetypes/erfahrungsbericht.md) - und schickt alles an Formspree, den
+       archetypes/erfahrungsbericht.md) - und schickt alles an Formhook, den
        Formular-Dienst, der auch das Kontaktformular bedient.
-    3. Formspree schickt dem Team eine E-Mail mit allen Feldern, darunter
+    3. Formhook schickt dem Team eine E-Mail mit allen Feldern, darunter
        "dateiname" (Pfad im Repo) und "dateiinhalt" (die fertige Datei).
     4. Das Team prüft den Bericht und legt ihn an: im Web-Editor unter
        "Erfahrungsberichte" (Felder aus der Mail übernehmen) oder auf GitHub
        mit "Add file" unter dem Pfad aus "dateiname" und dem Inhalt aus
        "dateiinhalt". Erst dann ist er auf der Website.
 
-  Bis Oktober 2026 sollte Formspree die Einsendung zusätzlich an GitHub
+  Bis Oktober 2026 sollte Formspree (der frühere Formulardienst) die Einsendung zusätzlich an GitHub
   weiterreichen, das daraus einen Pull Request baute. Das geht mit dem
   kostenlosen Formspree-Konto nicht (keine Webhooks) und ist nie gelaufen;
   der Ablauf wurde deshalb entfernt. Vor dem Anlegen ist so nichts öffentlich,
@@ -31,7 +31,7 @@
        (gebaut wird bei jeder Änderung, also immer mit dem aktuellen Jahr). */ -}}
 {{- $years := seq now.Year -1 2020 }}
 
-<form class="contact-form experience-form" action="https://formspree.io/f/xaewqwoj" method="POST" novalidate>
+<form class="contact-form experience-form" action="{{ hugo.Data.formulare.erfahrungsbericht }}" method="POST" novalidate>
   <div>
     <label for="ef-name">{{ i18n "experience_form_display_name" }}</label>
     <input type="text" name="display_name" id="ef-name" required>
@@ -78,13 +78,13 @@
 
   {{/* Für Menschen unsichtbares Extra-Feld, das nur Spam-Roboter ausfüllen
        (die füllen automatisch JEDES Feld aus, echte Besucher:innen sehen es
-       gar nicht und lassen es deshalb leer). Formspree erkennt daran Spam. */}}
+       gar nicht und lassen es deshalb leer). Formhook erkennt daran Spam. */}}
   <div class="visually-hidden-field" aria-hidden="true">
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
   </div>
 
   {{- /* Von JS beim Absenden befüllt - siehe <script> unten. Kein Unterstrich am Namensanfang
-     (ausser _subject), sonst behandelt Formspree das Feld als Steuerfeld statt als Formulardaten. */}}
+     (ausser _subject): Solche Namen gelten bei Formulardiensten oft als Steuerfelder statt als Formulardaten. */}}
   {{- /* Sprache der Seite: Der Workflow legt den Bericht dann in
          content/<sprache>/ an statt immer im deutschen Ordner. */}}
   <input type="hidden" name="sprache" value="{{ site.Language.Lang }}">
@@ -219,12 +219,12 @@
         submitBtn.textContent = sendingLabel;
       }
       {{/* Schickt das Formular per "fetch" (moderne Art, Daten im Hintergrund
-           zu verschicken, ohne die Seite neu zu laden) an Formspree. */}}
-      fetch(form.action, {
+           zu verschicken, ohne die Seite neu zu laden) an Formhook. */}}
+      (form.elements['_gotcha'] && form.elements['_gotcha'].value ? Promise.resolve({ ok: true }) : fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body: new URLSearchParams(new FormData(form)),
         headers: { 'Accept': 'application/json' }
-      }).then(function(response){
+      })).then(function(response){
         if(!response.ok){ throw new Error('request failed'); }
         form.querySelectorAll('input, textarea, select, button').forEach(function(el){ el.disabled = true; });
         {{/* nicht für immer «Wird gesendet …» auf dem (jetzt gesperrten) Knopf */}}

@@ -2,13 +2,12 @@
   ============================================================================
   MITMACHEN-FORMULAR (Seite /ueber-uns/mitmachen, "mitmachen_form: true")
   ============================================================================
-  Geht an dasselbe Formspree-Formular wie das Kontaktformular; der Betreff
-  (_subject) zeigt im Postfach, dass es eine Anmeldung zum Mitmachen ist.
-  Die Interessen sind je ein eigenes Feld (ja/leer), damit sie in der E-Mail
-  von Formspree einzeln lesbar sind.
+  Geht an das Formhook-Formular «Mitmachen» (data/formulare.yaml, landet per
+  Gmail-Filter beim Präsidium). Jede Angabe ist ein eigenes Feld, damit sie
+  in der Benachrichtigung einzeln lesbar ist.
   ============================================================================
 */ -}}
-<form class="contact-form mitmachen-form" action="https://formspree.io/f/mvkpgrpl" method="POST">
+<form class="contact-form mitmachen-form" action="{{ hugo.Data.formulare.mitmachen }}" method="POST">
   <div>
     <label for="mf-name">{{ i18n "form_name" }}</label>
     <input type="text" name="name" id="mf-name" autocomplete="name" required>

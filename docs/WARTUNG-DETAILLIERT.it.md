@@ -1047,36 +1047,45 @@ PDF: `download_ordner: "downloads/mitglieder"`.
 
 ## 13. Moduli
 
-Il sito non ha un server; i moduli passano per **Formspree**.
+Il sito non ha un server; i moduli passano per **Formhook** (formhook.app, dati presso
+Hetzner in Germania, piano gratuito: 5 moduli, 250 invii al mese). Gli indirizzi si trovano
+in **`data/formulare.yaml`** – un nuovo indirizzo si inserisce solo lì.
 
-| Modulo | Dove | ID Formspree | File |
-| --- | --- | --- | --- |
-| Contatto | `/kontakt/` | `mvkpgrpl` | `layouts/partials/contact-form.html` |
-| Partecipare (iscrizione) | `/it/ueber-uns/mitmachen/` | anche `mvkpgrpl`, oggetto «Partecipare a NCWiki» | `layouts/partials/mitmachen-form.html` |
-| Segnalare un errore (esercizi) | pagine degli esercizi | anche `mvkpgrpl` | `layouts/partials/report-error-general.html` |
-| Resoconto | `/ems/erfahrungsberichte/` | `xaewqwoj` | `layouts/partials/experience-form.html` |
+| Modulo | Dove | Modulo Formhook | va a | File |
+| --- | --- | --- | --- | --- |
+| Contatto | `/it/kontakt/` | «Kontakt» | PR | `layouts/partials/contact-form.html` |
+| Partecipare (iscrizione) | `/it/ueber-uns/mitmachen/` | «Mitmachen» | presidenza | `layouts/partials/mitmachen-form.html` |
+| Testimonianza | `/it/ems/erfahrungsberichte/bericht-einreichen/` | «Erfahrungsbericht» | IT | `layouts/partials/experience-form.html` |
+| Segnalare un errore | serie di esercizi (panoramica e sottopagine) | «Fehler melden» | QK | `layouts/partials/report-error-general.html` |
+| Richiesta di sponsoring | `/it/unterstuetzer-innen/sponsoren/` | «Sponsoring» | finanze | `layouts/partials/sponsoring-form.html` |
 
-Le segnalazioni finiscono provvisoriamente nella casella dei contatti, con l'oggetto fisso
-«Fehlermeldung Uebungsaufgaben (Website)» per filtrare. Indirizzo proprio più avanti:
-inserirlo solo in `report-error-general.html`.
+**Chi riceve cosa:** Formhook invia ogni invio per e-mail all'indirizzo dell'account (Gmail
+dell'associazione). Il piano gratuito non permette un indirizzo per modulo; dei filtri Gmail
+in base al nome del modulo inoltrano alla persona responsabile. In Formhook, per ogni
+modulo: notifica e-mail attiva, «Origini consentite» `https://kroeppster.github.io`,
+`https://nc-wiki.ch`, `https://www.nc-wiki.ch`, Turnstile disattivato (altrimenti si carica
+uno script di Cloudflare per tutti i visitatori). Formhook non cancella mai nulla da solo:
+cancellare di tanto in tanto gli invii evasi nella dashboard.
 
-**Le testimonianze arrivano per e-mail:** Formspree invia ogni invio al team, con tutti i
-campi e in più `dateiname` (percorso nel repository, nella cartella della lingua in cui è
-stato compilato il modulo) e `dateiinhalt` (il file pronto, con i sottotitoli di quella
-lingua). Controllare la testimonianza, poi crearla: nell'editor web sotto «Testimonianze»
-della lingua, una nuova voce con i campi dell'e-mail, oppure su GitHub con «Add file» nel
-percorso di `dateiname` e con il contenuto di `dateiinhalt`. Se come anno si sceglie
-«Prima», manca il campo `jahr:` – senza anno la testimonianza non compare nell'elenco:
-chiedere e completare. Prima della creazione non è pubblico nulla. (Una pull request
-automatica tramite Formspree non è possibile con l'account Formspree gratuito ed è stata
-rimossa nell'ottobre 2026.)
+**Protezione antispam:** ogni modulo ha un campo `_gotcha` invisibile per le persone. Se un
+robot lo compila, il sito non invia nulla ma mostra «Grazie».
 
-L'invio in background è gestito da uno script comune in `layouts/partials/footer.html` per
-tutti i moduli con la classe `report-error`. Un nuovo modulo in un nuovo punto è un passo
-di sviluppo.
+**Le testimonianze arrivano per e-mail:** ogni invio con tutti i campi, più `dateiname`
+(percorso nel repository, nella cartella della lingua del modulo) e `dateiinhalt` (il file
+pronto, con i sottotitoli di quella lingua). Verificare la testimonianza, poi crearla:
+nell'editor web sotto «Testimonianze» della lingua, una nuova voce con i campi dell'e-mail,
+oppure su GitHub con «Add file» sotto il percorso di `dateiname` e il contenuto di
+`dateiinhalt`. Chi sceglie «Prima» come anno non ha la voce `jahr:` – senza anno la
+testimonianza non appare nella panoramica: chiedere e completare. Prima della creazione
+nulla è pubblico.
+
+L'invio in background è gestito da `layouts/partials/formular-senden.html` (contatto,
+partecipare, sponsoring), da uno script in `experience-form.html` e da uno in
+`layouts/partials/footer.html` (moduli con la classe `report-error`). Un nuovo modulo in un
+nuovo punto è un intervento di sviluppo; completare poi l'informativa sulla privacy
+(sezione moduli) e `scripts/verhalten-pruefen.mjs`.
 
 ---
-
 ## 14. Impostazioni in hugo.toml
 
 Sotto `[params]`:
@@ -1218,7 +1227,7 @@ npx http-server public -p 8099 -s &
 BREITEN=1280,768,390 MODI=light,dark node scripts/seiten-pruefen.mjs  # layout, contrasto, immagini
 python3 scripts/struktur-pruefen.py                                  # doppioni, pagine irraggiungibili, link morti
 python3 scripts/ausgabe-pruefen.py public                            # indirizzi, titoli, h1, lingua (come la costruzione)
-npx pagefind --site public && node scripts/verhalten-pruefen.mjs     # uso, moduli (Formspree intercettato)
+npx pagefind --site public && node scripts/verhalten-pruefen.mjs     # uso, moduli (Formhook intercettato)
 node scripts/fakten-generator-pruefen.mjs                            # 150 set + PDF
 node scripts/fakten-generator-sprachen-pruefen.mjs                    # set FR/IT + stampa
 node scripts/figuren-generator-pruefen.mjs                           # 12 set + PDF
@@ -1245,7 +1254,7 @@ noto, e togliere i falsi allarmi – altrimenti presto nessuno la legge più.
 | --- | --- |
 | GitHub Pages / Actions | hosting e automazione. Il passaggio a `nc-wiki.ch` è preparato ma non attivo (nessun `CNAME`, DNS non cambiato). |
 | Dominio `nc-wiki.ch` | Registrato presso **Hostpoint**, DNS (nameserver) presso **Servertown** – modificare quindi le voci DNS (sito, Brevo, mail) presso Servertown, non nel pannello Hostpoint. Voci Brevo (DKIM, DMARC) da dicembre 2026; non eliminarle. |
-| Formspree | moduli ([13](#13-moduli)) |
+| Formhook | moduli ([13](#13-moduli)) |
 | Pages CMS | editor web ([4](#4-editor-web-pages-cms-nel-dettaglio)) |
 | Pagefind | ricerca, gira tutta nel browser |
 | Google Analytics | solo dopo consenso |
@@ -1253,8 +1262,8 @@ noto, e togliere i falsi allarmi – altrimenti presto nessuno la legge più.
 
 **Gli accessi non vanno mai nel repository** – anche i file eliminati restano leggibili
 nella cronologia. Vanno in un gestore di password comune dell'associazione, almeno:
-owner/admin del repository, `MITGLIEDER_PASSWORT`, login Formspree (quale ID per cosa, quale
-indirizzo destinatario), il token GitHub in Formspree, admin di Instagram/Discord,
+owner/admin del repository, `MITGLIEDER_PASSWORT`, login Formhook (quale modulo per cosa,
+filtri Gmail di inoltro), admin di Instagram/Discord,
 registrar e accesso del dominio `nc-wiki.ch`, la casella `sponsoring@nc-wiki.ch`.
 
 ---

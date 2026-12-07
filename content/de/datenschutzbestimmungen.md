@@ -47,7 +47,9 @@ Im Rahmen unserer Bearbeitung kommt es vor, dass Personendaten an Dienstleister 
 
 Einige dieser Dienstleister haben ihren Sitz im Ausland:
 
-- **USA:** GitHub Inc. (Hosting der Website und Downloads), Formspree Inc. (Formulare) und Google LLC (Google Analytics, nur mit Ihrer Einwilligung). GitHub und Google sind nach dem Swiss-US Data Privacy Framework zertifiziert; die Schweiz anerkennt für diese Unternehmen einen angemessenen Datenschutz.
+- **USA:** GitHub Inc. (Hosting der Website und Downloads), Google LLC (Google Analytics, nur mit Ihrer Einwilligung) und Cloudflare Inc. (leitet Formular-Einsendungen an Formhook durch, ohne sie zu speichern). Diese Unternehmen sind nach dem Swiss-US Data Privacy Framework zertifiziert; die Schweiz anerkennt für sie einen angemessenen Datenschutz.
+- **Deutschland (EU):** Formhook (Formulare) speichert die Einsendungen bei Hetzner Online GmbH in Deutschland. Deutschland verfügt aus Schweizer Sicht über einen angemessenen Datenschutz.
+- **Serbien:** Formhook wird von Serbien aus betrieben und greift von dort gelegentlich auf die gespeicherten Daten zu, etwa für Wartung und Sicherheit. Dieser Zugriff ist durch Standardvertragsklauseln abgesichert, die Teil unseres Vertrags mit Formhook sind.
 - **Frankreich (EU):** Sendinblue SAS, Betreiberin von Brevo (Newsletter). Frankreich verfügt aus Schweizer Sicht über einen angemessenen Datenschutz.
 
 ## Ihre Rechte
@@ -71,7 +73,7 @@ Der Provider dieser Website, GitHub Pages (GitHub Inc., USA), erhebt und speiche
 
 ## Formulare und Erfahrungsberichte
 
-Wenn Sie uns über ein Formular auf dieser Website (Kontakt, Mitmachen, Erfahrungsbericht einreichen, Fehler melden) Angaben zukommen lassen, werden diese samt Ihren Kontaktdaten über den Dienstleister Formspree Inc. (USA) an uns übermittelt. Wir verwenden sie nur, um Ihre Anfrage, Meldung oder Einreichung zu bearbeiten, und bewahren sie so lange auf, wie es für die Bearbeitung und die Nachverfolgung nötig ist.
+Wenn Sie uns über ein Formular auf dieser Website (Kontakt, Mitmachen, Erfahrungsbericht einreichen, Fehler melden, Sponsoring-Anfrage) Angaben zukommen lassen, werden diese samt Ihren Kontaktdaten über den Dienstleister Formhook an uns übermittelt und bei Hetzner in Deutschland gespeichert. Wir verwenden sie nur, um Ihre Anfrage, Meldung oder Einreichung zu bearbeiten, und bewahren sie so lange auf, wie es für die Bearbeitung und die Nachverfolgung nötig ist.
 
 Erfahrungsberichte veröffentlichen wir nur mit Ihrem Einverständnis, das wir beim Einreichen einholen. Sie können es jederzeit formlos per E-Mail an info@nc-wiki.ch widerrufen. Wir entfernen dann Ihren Bericht bzw. Ihren Namen von der Website.
 
@@ -94,7 +96,7 @@ Antwortbögen und Konzentrationstests können Sie auf dieser Website per Foto, S
 Diese Website nutzt folgende externe Dienste:
 
 - **GitHub Pages und GitHub Releases** (Hosting der Website und Downloads) – GitHub Inc. (USA), siehe «Datenschutzerklärung für Server-Logdateien».
-- **Formspree** (Formulare) – Formspree Inc. (USA), siehe «Formulare und Erfahrungsberichte».
+- **Formhook** (Formulare) – betrieben aus Serbien, Daten in Deutschland, siehe «Formulare und Erfahrungsberichte» und «Übermittlung ins Ausland».
 - **Brevo** (Newsletter) – Sendinblue SAS (Frankreich), siehe «Newsletter».
 - **Pagefind** (Suchfunktion) und selbst gehostete Schriftarten – laufen vollständig im Browser bzw. werden von unserem eigenen Hosting ausgeliefert; dabei werden keine Daten an Dritte übertragen.
 - **Google Analytics** (Reichweitenmessung) – siehe «Cookies und lokaler Speicher».

@@ -33,7 +33,7 @@ VIER ERGEBNISSE je Adresse:
                    Wird nur aufgelistet - ab und zu von Hand anklicken.
 
 AUSGELASSEN: die eigene Website (localhost, ohne Adresse gebaut) und die
-Empfänger der Formulare (Formspree, Brevo) - sie nehmen nur abgeschickte
+Empfänger der Formulare (Formhook, Brevo) - sie nehmen nur abgeschickte
 Formulare an.
 
 ADRESSEN AUSPROBIEREN: Zusätzliche Adressen in der Umgebungsvariable PROBE
@@ -58,7 +58,7 @@ import urllib.request
 ZEIT = 12          # Sekunden je Versuch
 GLEICHZEITIG = 8
 PAUSEN = (0, 5, 20)  # Sekunden vor dem ersten, zweiten und dritten Versuch
-AUSLASSEN = re.compile(r'^https?://(localhost|127\.0\.0\.1)|^https://formspree\.io/|sibforms\.com')
+AUSLASSEN = re.compile(r'^https?://(localhost|127\.0\.0\.1)|^https://formhook\.app/f/|sibforms\.com')
 NICHT_PRUEFBAR = {401, 403, 405, 429, 999}
 KOPF = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
         'Accept': 'text/html,application/xhtml+xml,*/*;q=0.8', 'Accept-Language': 'de-CH,de;q=0.9,fr;q=0.8,it;q=0.7'}

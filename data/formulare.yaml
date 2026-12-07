@@ -1,0 +1,25 @@
+# ============================================================================
+# FORMULARE: wohin die Formulare der Website ihre Einsendungen schicken
+# ============================================================================
+# Die Website hat keinen eigenen Server. Formulare schicken ihre Daten an
+# Formhook (formhook.app, Daten bei Hetzner in Deutschland). Formhook schickt
+# jede Einsendung per E-Mail an das Konto (Gmail des Vereins); dort verteilen
+# Gmail-Filter nach Formularname weiter an die zuständige Person.
+#
+# Je Formular eine eigene Adresse ("POST-URL" in Formhook unter dem
+# Formularnamen). Die Adressen sind nicht geheim - sie stehen ohnehin im
+# Code jeder Seite mit dem Formular. Neue Adresse: hier eintragen, fertig.
+#
+#   kontakt           Seite «Kontakt»                    -> PR
+#   mitmachen         Seite «Mitmachen»                  -> Präsidium
+#   erfahrungsbericht «Erfahrungsbericht einreichen»     -> IT
+#   fehler            «Fehler melden» bei Übungsserien   -> QK
+#   sponsoring        Seite «Sponsor*innen»              -> Finanzen
+#
+# Siehe docs/WARTUNG-DETAILLIERT.md, Abschnitt «Formulare».
+# ============================================================================
+kontakt: "https://formhook.app/f/fh_aoq2HWnuhhtzXA2CNnWa5kXqrImedZqi"
+mitmachen: "https://formhook.app/f/fh_iAH4Qhd9iNHP96A2519DiIXex9rMK2L4"
+erfahrungsbericht: "https://formhook.app/f/fh_ujqQaD2QQNitq2kYrTuJo287Qlusty9K"
+fehler: "https://formhook.app/f/fh_F64S3JSXV2oAkwcAF9YnTW5fde0oN3HI"
+sponsoring: "https://formhook.app/f/fh_JLtnkhbnIuwnXW0KSqCsi3iRduQ4qqEZ"
