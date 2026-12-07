@@ -27,13 +27,68 @@ altersgruppen_abstand: 5
 
 # Je Altersgruppe drei ähnlich klingende Namen aus einer Zeile.
 namensgruppen:
+  - ["Meier", "Meister", "Mäder", "Mettler"]
+  - ["Zürcher", "Basler", "Berner", "Luzerner", "Genfer"]
+  - ["Ferrari", "Maserati", "Lancia", "Bugatti", "Ferraro", "Ferretti", "Ferrante"]
+  - ["Kowalski", "Kowalczyk", "Kowalewski", "Nowak", "Kowal"]
+  - ["Garcia", "Gracia", "Garza", "Garrido"]
+  - ["Koskinen", "Korhonen", "Kokkonen", "Karjalainen"]
+  - ["D'Angelo", "D'Amico", "D'Alessio", "D'Onofrio"]
+  - ["Tanaka", "Takahashi", "Nakamura", "Nakano"]
+  - ["Ulrich", "Udry", "Uhlmann", "Urech"]
+  - ["Hansen", "Jansen", "Jensen", "Larsen"]
+  - ["Schmid", "Schmidt", "Schmied", "Schmidlin"]
+  - ["Bauer", "Baumann", "Baumeister", "Bäumler"]
+  - ["Weiss", "Schwarz", "Roth", "Braun"]
+  - ["Fink", "Specht", "Adler", "Sperling"]
+  - ["de Vries", "de Groot", "de Jong", "de Boer"]
+  - ["Dubois", "Dupont", "Dumont", "Durand", "Dupuis"]
+  - ["Papadakis", "Papadopoulos", "Pappas", "Papageorgiou"]
+  - ["Keller", "Koller", "Kohler", "Köhler"]
+  - ["O'Brien", "O'Connor", "O'Neill", "O'Hara"]
+  - ["Lindemann", "Lindner", "Lindgren", "Lindqvist"]
+  - ["Huber", "Hubacher", "Hubmann", "Hug"]
+  - ["Brunner", "Bruderer", "Brügger", "Brun"]
+  - ["Frei", "Frey", "Freiburghaus", "Freitag"]
+  - ["Graf", "Grob", "Gross", "Gruber"]
+  - ["Steiner", "Steinmann", "Steinegger", "Steinlin"]
+  - ["Wyss", "Wyler", "Wyrsch", "Wymann"]
+  - ["Zimmermann", "Zimmerli", "Zingg", "Zollinger"]
+  - ["Bachmann", "Bacher", "Bachofen", "Bachstein"]
+  - ["Rossi", "Russo", "Rossetti", "Rossini", "Rosselli"]
+  - ["Müller", "Möller", "Mühlemann", "Mülhauser"]
+  - ["Fuchs", "Wolf", "Hirsch", "Bär"]
+  - ["Berger", "Bergmann", "Bergen", "Berglund"]
+  - ["Ammann", "Amstutz", "Amrein", "Ambühl"]
+  - ["Lehmann", "Lehner", "Leuenberger", "Leutwyler"]
+  - ["Petrović", "Petrov", "Petrenko", "Petersen"]
+  - ["Yilmaz", "Yildiz", "Yildirim", "Yüksel"]
+  - ["Santos", "Santoro", "Santini", "Sanchez"]
+  - ["Gerber", "Gerster", "Gertsch", "Gehrig"]
+  - ["Sommer", "Winter", "Herbst", "Frühling"]
+  - ["Kunz", "Kuhn", "Kurz", "Kunzmann"]
+  - ["Egli", "Eggli", "Eggenberger", "Eggimann"]
+  - ["Marti", "Martin", "Martinez", "Martinelli", "Martini", "Martinetti", "Martinoni"]
+  - ["Favre", "Fabre", "Faivre", "Fabri"]
+  - ["Rochat", "Rochet", "Roch", "Rochaix"]
+  - ["Perret", "Perrin", "Perroud", "Perrot"]
+  - ["Girard", "Girod", "Giroud", "Girardet"]
+  - ["Bonvin", "Bonnet", "Bonny", "Bonzon"]
+  - ["Mottier", "Mottet", "Mottaz", "Mottiez"]
+  - ["Chappuis", "Chappaz", "Chapuisat", "Chapelle"]
+  - ["Jaquet", "Jaccard", "Jacot", "Jaquier"]
+  - ["Rossier", "Rossel", "Rossat", "Rosset"]
+  - ["Gaillard", "Gaille", "Gaudin", "Gaudard"]
+  - ["Monnier", "Monney", "Monnard", "Monnet"]
+  - ["Meylan", "Meystre", "Meillard", "Meyrat"]
+  - ["Vuilleumier", "Vuillemin", "Vuille", "Vuillaume"]
+  - ["Pittet", "Piguet", "Pidoux", "Pilet"]
+  - ["Da Silva", "Da Costa", "Da Cunha", "Da Rocha"]
+  - ["Haddad", "Hamdi", "Hamid", "Hadji"]
   - ["Bernasconi", "Bernardi", "Bernardoni", "Bernasca"]
-  - ["Rossi", "Rossini", "Rossetti", "Rosselli"]
-  - ["Ferrari", "Ferraro", "Ferretti", "Ferrante"]
   - ["Colombo", "Colombi", "Colombini", "Colombera"]
   - ["Bianchi", "Bianchetti", "Bianconi", "Bianco"]
   - ["Galli", "Gallo", "Gallina", "Gallacchi"]
-  - ["Martinelli", "Martini", "Martinetti", "Martinoni"]
   - ["Moretti", "Morelli", "Moro", "Morandi"]
   - ["Lombardi", "Lombardo", "Lombardini", "Lombardoni"]
   - ["Fontana", "Fontanella", "Fontanesi", "Fontani"]
@@ -41,93 +96,252 @@ namensgruppen:
   - ["Pedrazzini", "Pedrazzi", "Pedroni", "Pedrini"]
   - ["Cattaneo", "Cattani", "Cattori", "Cattarin"]
   - ["Gianella", "Gianola", "Gianini", "Giannini"]
-  - ["Da Silva", "Da Costa", "Da Cunha", "Da Rocha"]
-  - ["Kowalski", "Kowalczyk", "Kowalewski", "Kowal"]
 
 # Nachnamen ohne Gruppe.
 namen:
+  - "Ackermann"
+  - "Aebi"
   - "Agustoni"
   - "Albertini"
+  - "Albrecht"
+  - "Allaz"
   - "Andreoli"
+  - "Ansermet"
   - "Antonini"
   - "Arcioni"
+  - "Arnold"
+  - "Aubert"
+  - "Baier"
   - "Balestra"
   - "Barenco"
+  - "Barras"
+  - "Barthel"
   - "Bassi"
+  - "Baud"
   - "Beffa"
   - "Bellini"
+  - "Benz"
   - "Bernasconi"
+  - "Berthoud"
+  - "Besson"
   - "Biaggi"
   - "Bianchi"
+  - "Bieri"
+  - "Blanc"
+  - "Blaser"
+  - "Blumberg"
+  - "Bochud"
   - "Boffa"
   - "Bolla"
   - "Bonetti"
   - "Borradori"
+  - "Bosshard"
+  - "Bovet"
   - "Brenni"
+  - "Brändli"
+  - "Brückener"
+  - "Bucher"
+  - "Bugnon"
+  - "Burri"
   - "Caldelari"
   - "Calderari"
   - "Camponovo"
   - "Canevascini"
+  - "Cardinaux"
   - "Casella"
   - "Cattaneo"
   - "Cavadini"
   - "Ceschi"
+  - "Cheng"
+  - "Chevalley"
   - "Chiesa"
+  - "Clerc"
+  - "Cochard"
   - "Codoni"
   - "Conti"
+  - "Corboz"
+  - "Cornaz"
   - "Cotti"
+  - "Cretton"
   - "Croci"
+  - "Cuche"
+  - "Dafflon"
+  - "Delley"
   - "Delmenico"
+  - "Demierre"
+  - "Descloux"
+  - "Dietrich"
   - "Donati"
+  - "Duc"
+  - "Dumas"
+  - "Dutoit"
+  - "Dériaz"
+  - "Eberle"
+  - "Eichler"
+  - "Emery"
+  - "Engels"
   - "Fasola"
+  - "Favre"
+  - "Fellay"
+  - "Ferrier"
+  - "Fischer"
+  - "Flückiger"
   - "Foletti"
+  - "Fournier"
+  - "Fragnière"
+  - "Francey"
   - "Franscini"
   - "Fumagalli"
   - "Gabaglio"
   - "Gamboni"
+  - "Gasser"
+  - "Genoud"
   - "Ghisletta"
   - "Gianella"
+  - "Gillioz"
+  - "Glardon"
+  - "Goldbaum"
+  - "Grandjean"
   - "Grassi"
+  - "Gremaud"
+  - "Grosjean"
+  - "Guex"
+  - "Guignard"
   - "Guscetti"
+  - "Haag"
+  - "Hartmann"
+  - "Haupt"
+  - "Heinz"
+  - "Herold"
+  - "Hess"
+  - "Hiller"
+  - "Huber"
+  - "Imhof"
   - "Induni"
+  - "Jacob"
+  - "Jaquenoud"
   - "Jelmini"
+  - "Jobin"
+  - "Joly"
+  - "Jost"
+  - "Kahlo"
+  - "Kaufmann"
+  - "Kessler"
+  - "Knoll"
+  - "Kälin"
+  - "Kübler"
+  - "Lachat"
   - "Lafranchi"
+  - "Lavanchy"
   - "Lepori"
+  - "Leuba"
+  - "Lindemann"
   - "Lurati"
+  - "Lüthi"
   - "Maffei"
   - "Magginetti"
+  - "Magnin"
+  - "Maillard"
   - "Manzoni"
+  - "Marbach"
   - "Marcionetti"
   - "Mariotta"
+  - "Marmillod"
+  - "Masson"
+  - "Matisse"
+  - "Mayor"
+  - "Merz"
+  - "Michaud"
+  - "Michels"
   - "Molinari"
   - "Mombelli"
+  - "Monet"
   - "Monti"
+  - "Morand"
+  - "Morel"
+  - "Moser"
+  - "Nef"
   - "Nessi"
+  - "Nicolet"
+  - "Noack"
+  - "Noll"
+  - "Oberson"
   - "Orelli"
+  - "Oswald"
   - "Pagani"
+  - "Panchaud"
+  - "Pasche"
   - "Pedrazzini"
   - "Pellandini"
+  - "Pellaud"
+  - "Pernet"
   - "Pestoni"
   - "Petrini"
+  - "Pfister"
   - "Pini"
+  - "Pochon"
   - "Poncini"
   - "Quadri"
   - "Ramelli"
+  - "Rapin"
+  - "Reimer"
+  - "Repond"
   - "Respini"
+  - "Reymond"
   - "Righetti"
+  - "Rosenstein"
+  - "Rudaz"
+  - "Ruf"
+  - "Ruffieux"
   - "Rusca"
+  - "Rüegg"
   - "Sala"
+  - "Sallin"
+  - "Savoy"
+  - "Scheffler"
+  - "Schnyder"
+  - "Schär"
   - "Sciolli"
+  - "Siegrist"
+  - "Sierro"
   - "Soldati"
+  - "Sonnay"
+  - "Specht"
+  - "Steinbach"
+  - "Stolz"
   - "Stoppa"
+  - "Stöckli"
+  - "Sutter"
   - "Tettamanti"
+  - "Thévenaz"
+  - "Tinguely"
+  - "Tissot"
+  - "Tobler"
   - "Togni"
+  - "Töpfer"
+  - "Udry"
   - "Valsangiacomo"
   - "Vanoni"
   - "Vassalli"
+  - "Vaucher"
+  - "Vauthey"
+  - "Vionnet"
+  - "Vogt"
+  - "Walz"
+  - "Wenger"
+  - "Wichmann"
+  - "Wicht"
+  - "Wilke"
+  - "Wulf"
+  - "Yang"
+  - "Yerly"
+  - "Zander"
   - "Zanetti"
   - "Zappa"
+  - "Zbinden"
+  - "Zhuen"
   - "Zorzi"
+  - "Zufferey"
 
 # Berufe nach Themenfeld, immer beide Formen. Pro Altersgruppe zieht der
 # Generator drei Berufe aus EINEM Feld und würfelt je Person die Form.

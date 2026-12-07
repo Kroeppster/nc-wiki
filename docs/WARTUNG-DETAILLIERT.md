@@ -885,10 +885,11 @@ Die Excel unten gibt es nur für Deutsch – FR/IT direkt in der YAML bearbeiten
 echte Serie gibt jeder Altersgruppe drei Berufe aus **einem** Feld und drei Krankheiten aus
 **drei** Arten. Fragen entstehen aus Satzvorlagen (`fragen`), dazu `namensgruppen`,
 `dativ`, `nicht_attributiv`. Zuletzt gezogene Namensgruppen merkt sich der Browser und nimmt
-sie erst wieder, wenn die anderen durch sind (bei 42 Gruppen: acht Sets ohne Wiederholung) –
+sie erst wieder, wenn die anderen durch sind (bei 69 Gruppen: 13 Sets ohne Wiederholung) –
 je mehr Gruppen, desto mehr Abwechslung. `scripts/fakten-listen-auslesen.py` liest Wörter aus den PDFs,
 überschreibt die YAML aber nicht. Die Kategorien sind freigegeben (November 2026). Alle drei
-Sprachen haben rund 80 Einträge je Liste (Namen, Berufe, Krankheiten, Merkmale).
+Sprachen haben rund 80 Einträge je Liste (Berufe, Krankheiten, Merkmale); Namen und
+Namensgruppen sind in allen drei Sprachen gleich (243 Namen, 69 Gruppen) - neue Namen in allen drei Dateien ergänzen.
 
 **Pflege per Excel** (eigene Datei, nicht die Textmappen): `ncwiki-wortliste-fakten-generator.xlsx`,
 immer frisch unter *Releases → Textmappen* (https://github.com/Kroeppster/nc-wiki/releases/download/textmappen/ncwiki-wortliste-fakten-generator.xlsx).

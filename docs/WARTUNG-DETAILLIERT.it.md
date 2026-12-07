@@ -890,10 +890,11 @@ modificare FR/IT direttamente nello YAML, poi `node scripts/fakten-generator-spr
 dà a ogni fascia d'età tre professioni di **un** campo e tre malattie di **tre** tipi. Le
 domande nascono da modelli di frase (`fragen`), più `namensgruppen`, `dativ`,
 `nicht_attributiv`. Il browser ricorda i gruppi di nomi estratti per ultimi e li riprende solo
-quando gli altri sono esauriti (con 42 gruppi: otto set senza ripetizioni) – più gruppi,
+quando gli altri sono esauriti (con 69 gruppi: 13 set senza ripetizioni) – più gruppi,
 più varietà. `scripts/fakten-listen-auslesen.py` estrae parole dai PDF ma non
 sovrascrive lo YAML. Le categorie sono approvate (novembre 2026). Tutte e tre
-le lingue hanno circa 80 voci per lista (nomi, professioni, malattie, tratti).
+le lingue hanno circa 80 voci per lista (professioni, malattie, tratti); nomi e gruppi di
+nomi sono uguali nelle tre lingue (243 nomi, 69 gruppi) - aggiungere un nuovo nome in tutti e tre i file.
 
 **Gestione con Excel** (file a sé, non le cartelle di testi): `ncwiki-wortliste-fakten-generator.xlsx`,
 sempre aggiornato sotto *Releases → Textmappen* (https://github.com/Kroeppster/nc-wiki/releases/download/textmappen/ncwiki-wortliste-fakten-generator.xlsx).

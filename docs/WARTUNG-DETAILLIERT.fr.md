@@ -905,11 +905,12 @@ allemand – modifier FR/IT directement dans le YAML, puis
 les catégories : une vraie série donne à chaque groupe d'âge trois professions d'**un**
 domaine et trois maladies de **trois** sortes. Les questions naissent de modèles de phrases
 (`fragen`), plus `namensgruppen`, `dativ`, `nicht_attributiv`. Le navigateur retient les
-groupes de noms tirés en dernier et ne les reprend qu'une fois les autres épuisés (avec 42
-groupes : huit sets sans répétition) – plus il y a de groupes, plus il y a de variété.
+groupes de noms tirés en dernier et ne les reprend qu'une fois les autres épuisés (avec 69
+groupes : 13 sets sans répétition) – plus il y a de groupes, plus il y a de variété.
 `scripts/fakten-listen-auslesen.py` extrait des mots des PDF mais n'écrase pas le YAML. Les
 catégories sont validées (novembre 2026). Les trois
-langues ont environ 80 entrées par liste (noms, professions, maladies, traits).
+langues ont environ 80 entrées par liste (professions, maladies, traits) ; les noms et
+groupes de noms sont identiques dans les trois langues (243 noms, 69 groupes) - ajouter un nouveau nom dans les trois fichiers.
 
 **Gestion par Excel** (fichier propre, pas les classeurs de textes) : `ncwiki-wortliste-fakten-generator.xlsx`,
 toujours à jour sous *Releases → Textmappen* (https://github.com/Kroeppster/nc-wiki/releases/download/textmappen/ncwiki-wortliste-fakten-generator.xlsx).
