@@ -773,6 +773,16 @@ Dateiname unter `mit_loesung:` – der Knopf heisst dann „Aufgaben mit Lösung
 Dateien (Testhefte, Auswertungen, Kursskripte) bekommen unter `overrides:` einen Namen mit
 Übersetzungen, bei Testsimulationen ohne Jahreszahl. Das Format steht im Kopf der Datei.
 
+**Lösungen einheitlich (seit Dezember 2026):** Jede Serie hat ein Aufgaben-PDF ohne Lösung
+und daneben `_Loesung.pdf` im Format des Formatierungstools – Lösungstabelle und
+Lösungsschlüssel auf dem echten Antwortbogen (nur die Spalte des Untertests schwarz),
+dahinter allfällige alte Erklärseiten. Konztests haben die Musterlösung (□/■) im Layout des
+Bogens, Testsimulationen den Lösungsschlüssel als erste Seite ihres Lösungs-PDFs. Neue Serien
+deshalb immer mit dem Lösungs-PDF aus dem Tool hochladen. Umgestellt wurde mit
+`scripts/loesungen-vereinheitlichen.py <ordner> --schreiben` (liest alte Listen, baut über
+`werkzeug/loesungen_nachbauen.py` des Tools, Sonderfälle in `VON_HAND`); `mit_loesung:` gilt
+nur noch für die alten Serien, die ihre Lösung weiter im selben PDF tragen (vor allem 2021).
+
 **Je Sprache eigene Dateien:** Übungsserien, Testsimulationen, Kursskripte und das
 Kursskript-Archiv gibt es je Sprache. Deutsche Dateien liegen direkt im Ordner,
 französische im Unterordner `fr/`, italienische in `it/` – gleich benannt. Jede

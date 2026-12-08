@@ -777,6 +777,18 @@ sotto `mit_loesung:` – il pulsante si chiama allora «Esercizi con soluzione»
 file (fascicoli del test, valutazioni, dispense) ricevono sotto `overrides:` un nome con
 traduzioni, per le simulazioni del test senza l'anno. Il formato è spiegato in testa al file.
 
+**Soluzioni uniformi (da dicembre 2026):** ogni serie ha un PDF degli esercizi senza
+soluzione e accanto `_Loesung.pdf` nel formato dello strumento di impaginazione – tabella
+delle soluzioni e chiave di correzione sul vero foglio delle risposte (in nero solo la
+colonna del sottotest), seguite da eventuali vecchie pagine di spiegazione. I test di
+concentrazione hanno la soluzione modello (□/■) nell'impaginazione del foglio, le simulazioni
+del test la chiave di correzione come prima pagina del loro PDF delle soluzioni. Le nuove
+serie vanno quindi sempre caricate con il PDF delle soluzioni dello strumento. La conversione
+è stata fatta con `scripts/loesungen-vereinheitlichen.py <cartella> --schreiben` (legge le
+vecchie liste, costruisce tramite `werkzeug/loesungen_nachbauen.py` dello strumento, casi
+particolari in `VON_HAND`); `mit_loesung:` vale ormai solo per le vecchie serie che tengono
+la soluzione nello stesso PDF (soprattutto 2021).
+
 **File per lingua:** serie di esercizi, simulazioni del test, dispense e archivio delle
 dispense esistono per lingua. I file tedeschi stanno direttamente nella cartella, quelli
 francesi nella sottocartella `fr/`, quelli italiani in `it/` – con lo stesso nome. Ogni

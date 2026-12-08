@@ -140,6 +140,7 @@ serien:
     thema: quantitative-probleme
     loesungen:
       de: BDDCCABEDCCDACABDE
+      fr: BDDCCABEDCCDACABDE
       it: BDDCCABEDCCDACABDE
   2022_schlauchfiguren_S03:
     ordner: objekte-im-raum
@@ -272,6 +273,7 @@ serien:
     thema: quantitative-probleme
     loesungen:
       de: BABDEBECBCEDBEBCDA
+      fr: BABDEBECACEDCEBCDA
   2024_quantitative-probleme_S03:
     ordner: quantitative-probleme
     spalte: quantitative-probleme
@@ -280,6 +282,7 @@ serien:
     thema: quantitative-probleme
     loesungen:
       de: CDECBDABCDDEBECBEE
+      fr: CDECBDABCDBDBECADE
   2024_schlauchfiguren_S02:
     ordner: objekte-im-raum
     spalte: objekte-im-raum
@@ -497,6 +500,7 @@ serien:
     thema: muster-zuordnen
     loesungen:
       de: BADDABBECAEACBDEDA
+      fr: BADDABBECAEACBDEDA
       it: AAACBBBCEDABCEDCAE
   2025_muster-zuordnen_S05:
     ordner: muster-zuordnen

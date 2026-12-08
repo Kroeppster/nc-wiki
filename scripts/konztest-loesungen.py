@@ -60,20 +60,23 @@ S = 4                       # Bildpunkte je pt
 KLASSEN = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
 
 # id, Art, Jahr, Serie, (Aufgabe, Seite), (Lösung, Seite), genau 10 je Zeile
+# Lösungs-PDFs der Serien seit Dezember 2026 im Format des Formatierungstools:
+# 2025 aus der Musterlösung (Seite 1), 2024 und 2021 aus der alten Lösungsseite,
+# die dahinter angehängt ist (Seite 2) - deren Raster liegt wie das der Aufgabe.
 KONZTESTS = [
-    ('ts2026', 'testsimulation', 2026, '', (TS + '2026_testsimulationen_Testsimulation.pdf', 84), (TS + '2026_testsimulationen_Loesung.pdf', 1), True),
+    ('ts2026', 'testsimulation', 2026, '', (TS + '2026_testsimulationen_Testsimulation.pdf', 84), (TS + '2026_testsimulationen_Loesung.pdf', 2), True),   # S. 1 Lösungsschlüssel (Dez. 2026)
     ('ts2023', 'testsimulation', 2023, '', (TS + '2023_testsimulationen_Testsimulation.pdf', 77), (TS + '2023_testsimulationen_Loesung-Konzentrationstest.pdf', 0), False),
     ('ts2022', 'testsimulation', 2022, '', (TS + '2022_testsimulationen_Testsimulation.pdf', 72), (TS + '2022_testsimulationen_Loesung-Konzentrationstest.pdf', 0), False),
 ] + [
-    ('s2025-%02d' % n, 'serie', 2025, 'S%02d' % n, (UE + '2025_konzentriertes-arbeiten_S%02d.pdf' % n, 1), (UE + '2025_konzentriertes-arbeiten_S%02d.pdf' % n, 2), True)
+    ('s2025-%02d' % n, 'serie', 2025, 'S%02d' % n, (UE + '2025_konzentriertes-arbeiten_S%02d.pdf' % n, 1), (UE + '2025_konzentriertes-arbeiten_S%02d_Loesung.pdf' % n, 0), True)
     for n in range(2, 18)
 ] + [
-    ('s2024-%02d' % n, 'serie', 2024, 'S%02d' % n, (UE + '2024_konzentriertes-arbeiten_S%02d.pdf' % n, 0), (UE + '2024_konzentriertes-arbeiten_S%02d.pdf' % n, 1), False)
+    ('s2024-%02d' % n, 'serie', 2024, 'S%02d' % n, (UE + '2024_konzentriertes-arbeiten_S%02d.pdf' % n, 0), (UE + '2024_konzentriertes-arbeiten_S%02d_Loesung.pdf' % n, 1), False)
     for n in (2, 3)
 ] + [
     # 2022 S02 nicht: Zeichen schwarz gedruckt (ein Konztest hat sie immer in
     # Farbe, markiert wird schwarz oder blau)
-    ('s2021-02', 'serie', 2021, 'S02', (UE + '2021_konzentriertes-arbeiten_S02.pdf', 0), (UE + '2021_konzentriertes-arbeiten_S02_Loesung.pdf', 0), False),
+    ('s2021-02', 'serie', 2021, 'S02', (UE + '2021_konzentriertes-arbeiten_S02.pdf', 0), (UE + '2021_konzentriertes-arbeiten_S02_Loesung.pdf', 1), False),
     # 2021 S03 nicht: die Kästchen im Lösungsblatt sitzen teils zwischen zwei
     # Ziffern (von Hand gesetzt), 25 Widersprüche in der Regelprobe
 ]

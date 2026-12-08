@@ -230,7 +230,16 @@ window.NCWikiKonztestLesen = (function(){
       var k2 = Promise.resolve();
       seiten.forEach(function(sx, i){
         k2 = k2.then(function(){ if (fortschritt) fortschritt(i + 1, gesamt); return B.pdfSeite(sx.pdf, sx.nr, 1); })
-          .then(function(c){ sx.grob = grob(c); });
+          .then(function(c){ sx.grob = grob(c); return sx.pdf.getPage(sx.nr); })
+          .then(function(pg){ return pg.getTextContent(); })
+          .then(function(t){
+            // Der Loesungsschluessel einer Testsimulation (Antwortbogen mit
+            // schwarzen Kaestchen, seit Dezember 2026 vorne im Loesungs-PDF)
+            // ist keine Konztest-Loesung - sonst gewaenne er wegen der vielen
+            // gefuellten Kaestchen.
+            var anfang = t.items.map(function(x){ return x.str; }).join(' ').trim();
+            sx.schluessel = /^(Lösungsschlüssel|Grille de correction|Chiave di correzione)/.test(anfang);
+          }, function(){ sx.schluessel = false; });
       });
       return k2;
     }).then(function(){
@@ -249,7 +258,7 @@ window.NCWikiKonztestLesen = (function(){
       });
       return k3.then(function(){
         if (!aufg) throw 'keineAufgabe';
-        var lk = seiten.filter(function(sx){ return sx.grob.voll >= 1500 && sx !== aufg.seite; }).sort(function(a, b){ return b.grob.voll - a.grob.voll; }), ziele = null, k4 = Promise.resolve();
+        var lk = seiten.filter(function(sx){ return sx.grob.voll >= 1500 && sx !== aufg.seite && !sx.schluessel; }).sort(function(a, b){ return b.grob.voll - a.grob.voll; }), ziele = null, k4 = Promise.resolve();
         lk.forEach(function(sx){
           k4 = k4.then(function(){
             if (ziele) return;

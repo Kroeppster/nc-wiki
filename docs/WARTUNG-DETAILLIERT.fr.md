@@ -788,6 +788,18 @@ dans le même PDF, le nom du fichier va sous `mit_loesung:` – le bouton s'appe
 de cours) reçoivent sous `overrides:` un nom avec traductions, sans l'année pour les
 simulations de test. Le format est expliqué en tête du fichier.
 
+**Corrigés uniformes (depuis décembre 2026) :** chaque série a un PDF d'exercices sans
+corrigé et, à côté, `_Loesung.pdf` au format de l'outil de mise en page – tableau des
+solutions et grille de correction sur la vraie feuille de réponses (seule la colonne du
+sous-test en noir), suivis d'éventuelles anciennes pages d'explication. Les tests de
+concentration ont le corrigé type (□/■) dans la mise en page de la feuille, les simulations de
+test la grille de correction en première page de leur PDF de corrigé. Les nouvelles séries
+se téléversent donc toujours avec le PDF de corrigé de l'outil. La conversion s'est faite avec
+`scripts/loesungen-vereinheitlichen.py <dossier> --schreiben` (lit les anciennes listes,
+construit via `werkzeug/loesungen_nachbauen.py` de l'outil, cas particuliers dans
+`VON_HAND`) ; `mit_loesung:` ne vaut plus que pour les anciennes séries qui gardent leur
+corrigé dans le même PDF (surtout 2021).
+
 **Des fichiers par langue :** les séries d'exercices, les simulations de test, les scripts de
 cours et les archives des scripts existent par langue. Les fichiers allemands sont
 directement dans le dossier, les français dans le sous-dossier `fr/`, les italiens dans

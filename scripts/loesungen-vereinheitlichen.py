@@ -53,6 +53,19 @@ PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORDNER = os.path.join(PROJEKT, 'assets', 'downloads', 'uebungsaufgaben')
 TOOL = os.environ.get('FORMATIERUNGSTOOL', os.path.join(os.path.dirname(PROJEKT), 'ncwiki-formatierungstool'))
 DATEN = os.path.join(PROJEKT, 'data', 'uebungsserien-loesungen.yaml')
+# SONDERFÄLLE, die die Regeln oben nicht erkennen - von Hand geprüft (Dezember 2026):
+#   seiten     Lösungsseiten im Aufgaben-PDF (1-basiert): werden entfernt; was mehr
+#              als die Liste zeigt (Lösung im Bild, Lösungswege), kommt hinten ins
+#              neue Lösungs-PDF
+#   schneiden  {Seite: Überschrift}: Seite mit Aufgabe UND Anfang der Lösungsliste -
+#              die Liste (ab der Überschrift) wird auf der Seite weiss abgedeckt,
+#              die Aufgabe bleibt
+VON_HAND = {
+    'fr/2025_muster-zuordnen_S04': dict(seiten=[6, 7, 8, 9, 10, 11]),          # Liste S. 6, S. 7-11 Lösung im Bild
+    'fr/2022_quantitative-probleme_S02': dict(seiten=[11, 12, 13, 14, 15]),    # Liste, dann Lösungswege (deutsch)
+    'fr/2024_quantitative-probleme_S02': dict(seiten=[7], schneiden={6: 'Réponses'}),
+    'fr/2024_quantitative-probleme_S03': dict(seiten=[7], schneiden={6: 'Réponses'}),
+}
 # Überschrift der Schlüsselseite im Tool (sprache/*.yaml: loesungsschluessel)
 FERTIG = ('Lösungsschlüssel', 'Grille de correction', 'Chiave di correzione')
 DOWNLOADS = os.path.join(PROJEKT, 'data', 'downloads.yaml')
@@ -175,9 +188,9 @@ def seiten_am_ende(doc):
     return hinten if mit_kopf else []
 
 
-def liste_aus(doc, seiten):
-    """(buchstaben) oder Fehlertext - aus genau diesen Seiten."""
-    text = '\n'.join(text_von(doc[i]) for i in seiten)
+def liste_aus(doc, seiten, text=''):
+    """(buchstaben) oder Fehlertext - aus genau diesen Seiten (und text davor)."""
+    text = text + '\n'.join(text_von(doc[i]) for i in seiten)
     if UNLOESBAR.search(text):
         return 'Vermerk «nicht lösbar» auf der Lösungsseite - von Hand klären'
     p = paare(text)
@@ -201,6 +214,22 @@ def loesung_lesen(pfad):
     Aufgaben-PDF, und das alte Lösungs-PDF kommt ganz als Erklärung mit."""
     eigen = pfad[:-4] + '_Loesung.pdf'
     a = pymupdf.open(pfad)
+    schluessel = os.path.relpath(pfad, ORDNER).split(os.sep, 1)[1][:-4]
+    if schluessel in VON_HAND and len(a) >= max(VON_HAND[schluessel]['seiten']):   # sonst schon ausgetauscht
+        vh = VON_HAND[schluessel]
+        ende = [x - 1 for x in vh['seiten']]
+        schnitt, vorweg = {}, ''
+        for nr, wort in vh.get('schneiden', {}).items():
+            seite = a[nr - 1]
+            y = max(r.y0 for r in seite.search_for(wort))     # die Überschrift: letzter Treffer
+            schnitt[nr] = y
+            vorweg += seite.get_text('text', clip=pymupdf.Rect(0, y - 2, seite.rect.width, seite.rect.height)) + '\n'
+        l = liste_aus(a, [i for i in ende if not antwortseite(a[i])], vorweg)
+        if not isinstance(l, list):
+            return f'Sonderfall: {l}'
+        return dict(loesungen=l, quelle=os.path.basename(pfad), seiten=vh['seiten'], eigen=False,
+                    nur=all(nur_buchstaben(a[i]) for i in ende), bild_loesung=False,
+                    entfernen=vh['seiten'], schneiden=schnitt, hinweis='Sonderfall (VON_HAND)')
     ende = seiten_am_ende(a)
     aus_aufgaben = liste_aus(a, ende) if ende else 'keine Lösungsseite am Ende'
     aus_eigen, e_seiten, e = None, [], None
@@ -255,6 +284,9 @@ def main():
     ap.add_argument('--nur-daten', action='store_true',
                     help='nur die Lösungen in data/uebungsserien-loesungen.yaml eintragen, PDFs unberührt')
     ap.add_argument('--bericht', metavar='JSON', help='Ergebnis je Serie als JSON (für die Kontrolle)')
+    ap.add_argument('--alle-lesbaren', action='store_true',
+                    help='mit --schreiben: alle gelesenen Serien schreiben, auch mit Abweichung zu Deutsch '
+                         '(die nicht lesbaren bleiben ohnehin unverändert)')
     ap.add_argument('--ohne-gemeldete', action='store_true',
                     help='mit --schreiben: Serien mit Meldung auslassen (bleiben unverändert), die anderen schreiben')
     a = ap.parse_args()
@@ -307,7 +339,7 @@ def main():
         return 0
     if not (a.probe or a.schreiben):
         return 0
-    if a.schreiben and fehler and not a.ohne_gemeldete:
+    if a.schreiben and fehler and not (a.ohne_gemeldete or a.alle_lesbaren):
         sys.exit('Es gibt Meldungen - erst klären oder mit --ohne-gemeldete auslassen. Nichts geschrieben.')
     if a.ohne_gemeldete:
         ergebnis = [s for s in ergebnis if not s.get('abweichung')]
@@ -351,7 +383,7 @@ def main():
                 kopie = tempfile.mktemp(suffix='.pdf')
                 shutil.copy(s['pfad'], kopie)
                 anhang.append({'pdf': kopie, 'seiten': mehr})
-            entfernen.append((s['pfad'], aufgaben_ziel, s['entfernen']))
+            entfernen.append((s['pfad'], aufgaben_ziel, s['entfernen'], s.get('schneiden', {})))
         elif a.probe:
             shutil.copy(s['pfad'], aufgaben_ziel)
         if s['einpraegen_entfernen']:
@@ -371,8 +403,17 @@ def main():
     if r.returncode:
         sys.exit('Formatierungstool: ' + r.stdout[-500:] + r.stderr[-1500:])
     # Lösungsseiten aus den Aufgaben-PDFs nehmen
-    for quelle, ziel, seiten in entfernen:
+    for quelle, ziel, seiten, *rest in entfernen:
         doc = pymupdf.open(quelle)
+        # Gemischte Seite: die Zeilen der Liste ab der Überschrift weiss abdecken
+        # (nur Text - Bilder, Linien und die Aufgabe darüber bleiben)
+        for nr, y in (rest[0] if rest else {}).items():
+            seite = doc[nr - 1]
+            for b in seite.get_text('dict')['blocks']:
+                for z in b.get('lines', []):
+                    if z['bbox'][1] >= y - 2 and ''.join(x['text'] for x in z['spans']).strip():
+                        seite.add_redact_annot(pymupdf.Rect(z['bbox']))
+            seite.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE)
         doc.delete_pages([x - 1 for x in seiten])
         tmp = ziel + '.neu'
         doc.save(tmp, garbage=3, deflate=True)

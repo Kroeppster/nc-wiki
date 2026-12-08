@@ -174,10 +174,10 @@ console.log('\n=== Eigener Konztest aus PDF (wie das Skript?) ===');
 {
   const UE = 'assets/downloads/uebungsaufgaben/konzentriertes-arbeiten/', TS = 'assets/downloads/testsimulationen/';
   const faelle = [
-    ['s2025-07', [UE + '2025_konzentriertes-arbeiten_S07.pdf']],
-    ['s2024-02', [UE + '2024_konzentriertes-arbeiten_S02.pdf']],
-    ['s2025-04', [UE + '2025_konzentriertes-arbeiten_S04.pdf']],
-    ['s2025-12', [UE + '2025_konzentriertes-arbeiten_S12.pdf']],
+    ['s2025-07', [UE + '2025_konzentriertes-arbeiten_S07.pdf', UE + '2025_konzentriertes-arbeiten_S07_Loesung.pdf']],
+    ['s2024-02', [UE + '2024_konzentriertes-arbeiten_S02.pdf', UE + '2024_konzentriertes-arbeiten_S02_Loesung.pdf']],
+    ['s2025-04', [UE + '2025_konzentriertes-arbeiten_S04.pdf', UE + '2025_konzentriertes-arbeiten_S04_Loesung.pdf']],
+    ['s2025-12', [UE + '2025_konzentriertes-arbeiten_S12.pdf', UE + '2025_konzentriertes-arbeiten_S12_Loesung.pdf']],
     ['ts2026', [TS + '2026_testsimulationen_Testsimulation.pdf', TS + '2026_testsimulationen_Loesung.pdf']],
   ];
   const eb = await chromium.launch();
