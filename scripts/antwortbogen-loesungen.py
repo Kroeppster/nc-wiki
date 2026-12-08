@@ -14,8 +14,8 @@ ein Foto des ausgefüllten Antwortbogens damit.
 
 Dabei werden die französische und die italienische Fassung jedes Lösungs-PDFs
 (Unterordner fr/, it/) mit der deutschen verglichen; eine Abweichung steht als
-«ACHTUNG» in der Ausgabe. November 2026: 2026, Aufgabe 26 - deutsch und
-italienisch D, französisch C.
+«ACHTUNG» in der Ausgabe. (Dezember 2026: die letzte Abweichung - 2026,
+Aufgabe 26, französisch C statt D - ist im französischen PDF behoben.)
 
 Für eine neue Testsimulation: das Lösungs-PDF wie gewohnt hochladen, unten in
 DATEIEN eintragen und das Skript mit --schreiben laufen lassen. Es bricht ab,

@@ -650,8 +650,8 @@ serien:
     serie: 3
     thema: textverstaendnis
     loesungen:
-      de: DDBAADCBDBDEADCBCA
-      it: DDBCEDCBDBDEBACBCA
+      de: DDBCADCBDBDEADCBCA
+      it: DDBCADCBDBDEBACBCA
   2025_textverstaendnis_S04:
     ordner: textverstaendnis
     spalte: textverstaendnis
