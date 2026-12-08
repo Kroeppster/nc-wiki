@@ -322,7 +322,7 @@ serien:
     thema: diagramme-tabellen
     loesungen:
       de: CCCEEDAEBEBDCCECBB
-      fr: CCCEEDAEBEBDDCDDBB
+      fr: CCCEEDAEBEBDCCECBB
       it: CEAACEBDAAEDDECBAB
   2025_diagramme-tabellen_S03:
     ordner: diagramme-tabellen
@@ -451,7 +451,7 @@ serien:
     thema: med-nat-grundverstaendnis
     loesungen:
       de: BBEBBCECEDDCCBDCDC
-      fr: BBDBBCECEDDCCBDCDC
+      fr: BBEBBCECEDDCCBDCDC
   2025_med-nat-grundverstaendnis_S05:
     ordner: med-nat-grundverstaendnis
     spalte: med-nat
