@@ -53,6 +53,8 @@ PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORDNER = os.path.join(PROJEKT, 'assets', 'downloads', 'uebungsaufgaben')
 TOOL = os.environ.get('FORMATIERUNGSTOOL', os.path.join(os.path.dirname(PROJEKT), 'ncwiki-formatierungstool'))
 DATEN = os.path.join(PROJEKT, 'data', 'uebungsserien-loesungen.yaml')
+# Überschrift der Schlüsselseite im Tool (sprache/*.yaml: loesungsschluessel)
+FERTIG = ('Lösungsschlüssel', 'Grille de correction', 'Chiave di correzione')
 DOWNLOADS = os.path.join(PROJEKT, 'data', 'downloads.yaml')
 SPRACHEN = ('de', 'fr', 'it')
 
@@ -218,9 +220,12 @@ def loesung_lesen(pfad):
         hinweis = f'Lösungsliste im Aufgaben-PDF bleibt stehen (S. {gemischt} hat auch eine Aufgabe) - von Hand trennen'
         ok_a, ende = False, []
     if ok_e:
+        # Schon im Format des Tools (Seite mit dem Lösungsschlüssel auf dem
+        # Antwortbogen)? Dann bleibt das Lösungs-PDF, wie es ist.
+        fertig = any(e[i].get_text().lstrip().startswith(FERTIG) for i in range(len(e)))
         return dict(loesungen=aus_eigen, quelle=os.path.basename(eigen), seiten=[i + 1 for i in range(len(e))],
-                    eigen=True, nur=all(nur_buchstaben(e[i]) for i in range(len(e))), bild_loesung=False,
-                    entfernen=[i + 1 for i in ende] if ok_a else [], hinweis=hinweis)
+                    eigen=True, nur=fertig or all(nur_buchstaben(e[i]) for i in range(len(e))), bild_loesung=False,
+                    entfernen=[i + 1 for i in ende] if ok_a else [], hinweis=hinweis, fertig=fertig)
     if ok_a:
         return dict(loesungen=aus_aufgaben, quelle=os.path.basename(pfad), seiten=[i + 1 for i in ende],
                     eigen=e is not None, nur=all(nur_buchstaben(a[i]) for i in ende), bild_loesung=e is not None,
@@ -314,6 +319,17 @@ def main():
         aufgaben_ziel = os.path.join(ziel_wurzel, rel)
         loesung_ziel = aufgaben_ziel[:-4] + '_Loesung.pdf'
         os.makedirs(os.path.dirname(aufgaben_ziel), exist_ok=True)
+        if s.get('fertig'):
+            # Lösungs-PDF ist schon im Tool-Format: nicht neu bauen, nur
+            # allfällige Lösungsseiten aus dem Aufgaben-PDF nehmen.
+            if a.probe:
+                shutil.copy(s['pfad'][:-4] + '_Loesung.pdf', loesung_ziel)
+            if s['entfernen']:
+                entfernen.append((s['pfad'], aufgaben_ziel, s['entfernen']))
+            elif a.probe:
+                shutil.copy(s['pfad'], aufgaben_ziel)
+            s['anhang_seiten'] = 0
+            continue
         # Was hinten ins neue Lösungs-PDF kommt (zuerst in Kopien - die
         # Quellen werden gleich ersetzt):
         #  - das alte Lösungs-PDF ganz, wenn es mehr als Buchstaben enthält
