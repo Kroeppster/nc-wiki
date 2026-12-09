@@ -22,15 +22,6 @@ serien:
     thema: diagramme-tabellen
     loesungen:
       it: EEDCCCEBACBEDADEAD
-  2022_diagramme-tabellen_S02:
-    ordner: diagramme-tabellen
-    spalte: diagramme-tabellen
-    jahr: 2022
-    serie: 2
-    thema: diagramme-tabellen
-    loesungen:
-      fr: CECDEAEEBCDBDDABCD
-      it: CECDEAEEBCDBDDABCD
   2022_fakten-einpraegen_S01:
     ordner: figuren-fakten-lernen
     spalte: fakten-lernen
@@ -114,6 +105,7 @@ serien:
     serie: 1
     thema: muster-zuordnen
     loesungen:
+      fr: BAECCAEBDBBBCCDAED
       it: BAECCAEBDBBBCCDAED
   2022_muster-zuordnen_S02:
     ordner: muster-zuordnen
@@ -122,7 +114,6 @@ serien:
     serie: 2
     thema: muster-zuordnen
     loesungen:
-      fr: BAECCAEBDBBBCCDAED
       it: BAEEBBEABCBECBDECA
   2022_quantitative-probleme_S01:
     ordner: quantitative-probleme
@@ -175,6 +166,8 @@ serien:
     thema: diagramme-tabellen
     loesungen:
       de: CECDEAEEBCDBDDABCD
+      fr: CECDEAEEBCDBDDABCD
+      it: CECDEAEEBCDBDDABCD
   2024_diagramme-tabellen_S02:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
@@ -326,7 +319,6 @@ serien:
     loesungen:
       de: CCCEEDAEBEBDCCECBB
       fr: CCCEEDAEBEBDCCECBB
-      it: CEAACEBDAAEDDECBAB
   2025_diagramme-tabellen_S03:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
@@ -345,6 +337,7 @@ serien:
     loesungen:
       de: CEAACEBDAAEDDECBAB
       fr: CEAACEBDAAEDDECBAB
+      it: CEAACEBDAAEDDECBAB
   2025_diagramme-tabellen_S05:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
@@ -372,7 +365,6 @@ serien:
     loesungen:
       de: EECBCEADDADAACBEAC
       fr: EECBCEADDADAACBEAC
-      it: AEBDABCBEBEDCCCBEA
   2025_fakten-einpraegen_S04:
     ordner: figuren-fakten-lernen
     spalte: fakten-lernen
@@ -391,6 +383,7 @@ serien:
     loesungen:
       de: AEBDABCBEBEDCCCBEA
       fr: AEBDABCBEBEDCCCBEA
+      it: AEBDABCBEBEDCCCBEA
   2025_figuren-einpraegen_S02:
     ordner: figuren-fakten-lernen
     spalte: figuren-lernen
@@ -436,7 +429,6 @@ serien:
     loesungen:
       de: ACDBADCBCCCCACCEDD
       fr: ACDBADCBCCCCACCEDD
-      it: AEBECAEDCCBADDAEDC
   2025_med-nat-grundverstaendnis_S03:
     ordner: med-nat-grundverstaendnis
     spalte: med-nat
@@ -464,6 +456,7 @@ serien:
     loesungen:
       de: AEBECAEDCCBADDAEDC
       fr: AEBECAEDCCBADDAEDC
+      it: AEBECAEDCCBADDAEDC
   2025_muster-zuordnen_S01:
     ordner: muster-zuordnen
     spalte: muster-zuordnen
@@ -481,7 +474,7 @@ serien:
     loesungen:
       de: AAACBBBCEDABCEDCAE
       fr: AAACBBBCEDABCEDCAE
-      it: BADDABBECAEACBDEDA
+      it: AAACBBBCEDABCEDCAE
   2025_muster-zuordnen_S03:
     ordner: muster-zuordnen
     spalte: muster-zuordnen
@@ -491,7 +484,7 @@ serien:
     loesungen:
       de: ACBAEDEDCBCADEADEB
       fr: ACBAEDEDCBCADEADEB
-      it: BACEDDBDCCACABAECC
+      it: ACBAEDEDCBCADEADEB
   2025_muster-zuordnen_S04:
     ordner: muster-zuordnen
     spalte: muster-zuordnen
@@ -501,7 +494,7 @@ serien:
     loesungen:
       de: BADDABBECAEACBDEDA
       fr: BADDABBECAEACBDEDA
-      it: AAACBBBCEDABCEDCAE
+      it: BADDABBECAEACBDEDA
   2025_muster-zuordnen_S05:
     ordner: muster-zuordnen
     spalte: muster-zuordnen
@@ -511,7 +504,7 @@ serien:
     loesungen:
       de: BACEDDBDCCACABAEEC
       fr: BACEDDBDCCACABAEEC
-      it: ACBAEDEDCBCADEADEB
+      it: BACEDDBDCCACABAECC
   2025_objekte-im-raum_S02:
     ordner: objekte-im-raum
     spalte: objekte-im-raum
@@ -610,7 +603,6 @@ serien:
     loesungen:
       de: ECDEACEDABCDCEBCAD
       fr: ECDEACEDABCDCEBCAD
-      it: BAECEBCDBCBDADAACD
   2025_quantitative-probleme_S03:
     ordner: quantitative-probleme
     spalte: quantitative-probleme
@@ -629,6 +621,7 @@ serien:
     loesungen:
       de: BAECEBAABCBDADAACD
       fr: BAECEBAABCBDADAACD
+      it: BAECEBCDBCBDADAACD
   2025_quantitative-probleme_S05:
     ordner: quantitative-probleme
     spalte: quantitative-probleme
@@ -656,23 +649,8 @@ serien:
     thema: textverstaendnis
     loesungen:
       de: DDBCADCBDBDEADCBCA
-      it: DDBCADCBDBDEBACBCA
-  2025_textverstaendnis_S04:
-    ordner: textverstaendnis
-    spalte: textverstaendnis
-    jahr: 2025
-    serie: 4
-    thema: textverstaendnis
-    loesungen:
-      fr: CBBBBBCDDCBEEBADBC
-  2025_textverstaendnis_S05:
-    ordner: textverstaendnis
-    spalte: textverstaendnis
-    jahr: 2025
-    serie: 5
-    thema: textverstaendnis
-    loesungen:
       fr: DDBCADCBDBDEADCBCA
+      it: DDBCADCBDBDEBACBCA
   2026_diagramme-tabellen_S02:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
