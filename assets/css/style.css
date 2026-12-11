@@ -1710,9 +1710,18 @@ body.pm-aktiv{overflow:hidden;}
   nav.main-nav>ul>li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--color-line);}
   nav.main-nav>ul>li>a,nav.main-nav>ul>li>span{padding:var(--space-3) 0;flex:1 1 auto;}
   .submenu-toggle{padding:var(--space-3);}
-  .submenu{position:static !important;border:none;box-shadow:none;padding-left:var(--space-3);flex:0 0 100%;}
-  .has-children>.submenu{display:none;}
-  .has-children:hover>.submenu,.has-children:focus-within>.submenu{display:block;}
+  /* Untermenü im Handy-Menü: kein schwebender Kasten wie am Desktop (weisse
+     Kachel mit Rahmen und Schatten wirkte hier «aggressiv»), sondern schlicht
+     eingerückt mit einer feinen Linie links. Gleich spezifisch wie die
+     Desktop-Regel .has-children>.submenu - sonst setzte sich diese durch. */
+  .has-children>.submenu{position:static !important;display:none;flex:0 0 100%;min-width:0;margin:0 0 var(--space-3) var(--space-2);
+    padding:0 0 0 var(--space-3);background:none;border:none;border-left:2px solid var(--color-line);border-radius:0;box-shadow:none;}
+  /* Auf- und zuklappen NUR über den Pfeil (Klasse is-open, footer.html): Mit
+     :hover/:focus-within blieb das Untermenü nach dem Antippen offen, weil der
+     Pfeil danach Fokus und «Hover» behält - ein zweiter Tipp klappte es nicht
+     mehr zu. */
+  .has-children:hover>.submenu,.has-children:focus-within>.submenu{display:none;}
+  .has-children.is-open>.submenu{display:block;}
   /* 3. Ebene (z.B. "Gedruckte Versionen" unter "Testsimulationen") bekommt
      im eingeklappten Hamburger-Menü etwas mehr Einzug als die 2. Ebene,
      damit die Verschachtelung optisch erkennbar bleibt. */
