@@ -77,6 +77,12 @@ KONZTESTS = [
     # 2022 S02 nicht: Zeichen schwarz gedruckt (ein Konztest hat sie immer in
     # Farbe, markiert wird schwarz oder blau)
     ('s2021-02', 'serie', 2021, 'S02', (UE + '2021_konzentriertes-arbeiten_S02.pdf', 0), (UE + '2021_konzentriertes-arbeiten_S02_Loesung.pdf', 1), False),
+    # 2025 S19: Ziffern, «Zahl ergibt mit der nächsten zusammen 5». Das
+    # Lösungsblatt (Tool-Format) hat ein anderes Raster als das Arbeitsblatt -
+    # die Ziele werden darum aus den Ziffern im PDF gerechnet (summe5).
+    ('s2025-19', 'serie', 2025, 'S19', (UE + '2025_konzentriertes-arbeiten_S19.pdf', 0), ('summe5', 0), False),
+    # 2025 S18 nicht: die Zeichen berühren sich - das Raster lässt sich über
+    # die Magenta-Flecken nicht finden (auch nicht im Browser beim Foto).
     # 2021 S03 nicht: die Kästchen im Lösungsblatt sitzen teils zwischen zwei
     # Ziffern (von Hand gesetzt), 25 Widersprüche in der Regelprobe
 ]
@@ -257,6 +263,27 @@ def loesung(datei, seite, xs, ys):
     return [''.join('1' if ziele[R, C] else '0' for C in range(N)) for R in range(N)], (0, 0)
 
 
+def summe5(datei, seite):
+    """Ziele eines Ziffern-Konztests (2025 S19): markiert wird eine Zahl, die
+    mit der nächsten in derselben Zeile zusammen 5 ergibt. Die Ziffern stehen
+    als Text im PDF (40 Zeilen zu 40, rechts der Zeilennummern)."""
+    zeichen = []
+    for b in pymupdf.open(datei)[seite].get_text('rawdict')['blocks']:
+        for z in b.get('lines', []):
+            for sp in z['spans']:
+                for c in sp['chars']:
+                    if c['c'].isdigit() and c['bbox'][1] > 170 and c['bbox'][0] > 55:
+                        zeichen.append(((c['bbox'][1] + c['bbox'][3]) / 2, c['bbox'][0], int(c['c'])))
+    zeichen.sort()
+    zeilen = [[zeichen[0]]]
+    for c in zeichen[1:]:
+        (zeilen[-1].append(c) if c[0] - zeilen[-1][-1][0] < 4 else zeilen.append([c]))
+    if len(zeilen) != N or any(len(z) != N for z in zeilen):
+        raise Fehler('summe5: kein Raster 40 x 40 im Text')
+    raster = [[d for _, _, d in sorted(z, key=lambda c: c[1])] for z in zeilen]
+    return [''.join('1' if C < N - 1 and r[C] + r[C + 1] == 5 else '0' for C in range(N)) for r in raster]
+
+
 def regelprobe(klassen, ziele):
     """Alle Regeln der Konztests hängen nur vom Zeichen und seinem Nachbarn
     ab. Widersprüche (gleiches Paar, mal Ziel, mal nicht) zeigen Lesefehler
@@ -315,7 +342,7 @@ konztests:
     for kid, art, jahr, serie, (af, ase), (lf, lse), zehn in KONZTESTS:
         try:
             t = aufgabe(af, ase)
-            ziele, (dx, dy) = loesung(lf, lse, t['x'], t['y'])
+            ziele = summe5(af, ase) if lf == 'summe5' else loesung(lf, lse, t['x'], t['y'])[0]
             je = [z.count('1') for z in ziele]
             if zehn and any(n != 10 for n in je):
                 raise Fehler('nicht 10 Ziele je Zeile: %s' % je)
@@ -330,7 +357,8 @@ konztests:
             kid, 'Magenta' if t['farbe'] else 'schwarz', len(set(''.join(t['klassen']))), sum(je), min(je), max(je),
             regelprobe(t['klassen'], ziele)))
         aus += '  - id: %s\n    art: %s\n    jahr: %d\n    serie: "%s"\n    farbe: %s\n' % (kid, art, jahr, serie, 'true' if t['farbe'] else 'false')
-        aus += '    quelle: "%s, S. %d / %s, S. %d"\n' % (af.split('/')[-1], ase + 1, lf.split('/')[-1], lse + 1)
+        quelle_l = 'Lösung aus der Regel (Zahl + nächste = 5)' if lf == 'summe5' else '%s, S. %d' % (lf.split('/')[-1], lse + 1)
+        aus += '    quelle: "%s, S. %d / %s"\n' % (af.split('/')[-1], ase + 1, quelle_l)
         aus += '    x: [%s]\n    y: [%s]\n' % (', '.join('%.2f' % v for v in t['x']), ', '.join('%.2f' % v for v in t['y']))
         aus += '    zeichen:\n' + ''.join('      - "%s"\n' % z for z in t['klassen'])
         aus += '    ziele:\n' + ''.join('      - "%s"\n' % z for z in ziele)

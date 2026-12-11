@@ -188,9 +188,11 @@ for (const sprache of SPRACHEN) {
   const pdf = join(ABLAGE, `fakten-${sprache}.pdf`);
   await p.pdf({ path: pdf, preferCSSPageSize: true, printBackground: true });
   await p.emulateMedia({ media: 'screen' });
-  const info = JSON.parse(execSync(`python3 -c "import pymupdf,json,sys;d=pymupdf.open(sys.argv[1]);print(json.dumps({'seiten':d.page_count,'text':' '.join(s.get_text() for s in d)}))" ${pdf}`).toString());
-  pruef('Druck: sechs Seiten', info.seiten === 6, String(info.seiten));
-  pruef('Druck ohne deutsche Woerter', !DEUTSCH.test(info.text), (info.text.match(DEUTSCH) || [])[0]);
+  const info = JSON.parse(execSync(`python3 -c "import pymupdf,json,sys;d=pymupdf.open(sys.argv[1]);print(json.dumps({'seiten':d.page_count,'gross':sum('Muster zuordnen /' in s.get_text() for s in d),'text':' '.join(s.get_text() for s in d if 'Muster zuordnen /' not in s.get_text())}))" ${pdf}`).toString());
+  pruef('Druck: sieben Seiten (mit grossem Antwortbogen und Schluessel)', info.seiten === 7 && info.gross === 2, JSON.stringify([info.seiten, info.gross]));
+  // Der grosse Antwortbogen ist wie das Original dreisprachig beschriftet
+  // («Figuren lernen / Mémorisation … / Memorizzazione …») - er zaehlt hier nicht.
+  pruef('Druck ohne deutsche Woerter (ausser dem dreisprachigen Bogen)', !DEUTSCH.test(info.text), (info.text.match(DEUTSCH) || [])[0]);
   await p.evaluate(() => window.dispatchEvent(new Event('afterprint')));
 
   console.log('=== Figuren (nur Sprache) ===');

@@ -2060,6 +2060,10 @@ body.pm-aktiv{overflow:hidden;}
 .ems-druck .ems-seite{position:relative;width:595.28pt;height:841pt;overflow:hidden;font-size:10pt;line-height:12pt;
   break-after:page;page-break-after:always;}
 .ems-druck .ems-seite:last-child{break-after:auto;page-break-after:auto;}
+/* Der grosse Antwortbogen (ems-heft.html: grosserBogen) - ein SVG über das
+   ganze Blatt, Masse in pt wie im Formatierungstool. */
+.ems-gb{position:absolute;left:0;top:0;width:595.28pt;height:841.89pt;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;}
+.ems-gb-titel{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:7pt;line-height:8.04pt;letter-spacing:-.52pt;color:#000;}
 .ems-kopfzeile{position:absolute;left:42.52pt;right:42.52pt;top:41.115pt;display:grid;grid-template-columns:1fr 1fr 1fr;}
 .ems-kopfzeile span:nth-child(2){text-align:center;}
 .ems-kopfzeile span:nth-child(3){text-align:right;}

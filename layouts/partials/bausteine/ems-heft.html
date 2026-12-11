@@ -129,7 +129,8 @@ window.EMSHeft = (function(){
   // Spalten zu 36 pt - je zehn Aufgaben ein Zeilenpaar, die Nummernzeile grau
   // hinterlegt. Danach der Loesungsschluessel (Antwortbogen, richtige
   // Kaestchen schwarz). gruppen: [{ titel, loesungen: ['A', ...] }]
-  function loesungsblatt(titel, gruppen){
+  // ohneSchluessel: der Schluessel folgt als grosser Bogen (grosserBogen).
+  function loesungsblatt(titel, gruppen, ohneSchluessel){
     var h = kopf(T.loesungen, titel);
     gruppen.forEach(function(g, gi){
       h += '<p class="ems-loesung-titel' + (gi ? ' ems-loesung-weitere' : '') + '">' + g.titel + '</p><table class="ems-loesung">';
@@ -140,8 +141,77 @@ window.EMSHeft = (function(){
       }
       h += '</table>';
     });
+    if (ohneSchluessel) return h;
     return h + '<p class="ems-loesung-titel ems-loesung-schluessel">' + T.loesungsschluessel + '</p>'
       + '<div class="ems-boegen">' + gruppen.map(function(g){ return bogen(g.titel, g.loesungen.length, g.loesungen); }).join('') + '</div>';
+  }
+  // --- Der grosse Antwortbogen (offizielles Format, 8 Spalten) ---------------
+  // Wie im Formatierungstool (ems.typ: antwortbogen, bogen-zeile,
+  // passermarke) - dieselben Masse in pt ab der Blattecke, als SVG
+  // nachgezeichnet. Darum liest ihn «Antwortbogen auswerten» (Kameratool)
+  // wie den Bogen einer Testsimulation: Wer ein Set aus einem Generator
+  // uebt, kreuzt in der Spalte des Untertests an und wertet das Foto mit
+  // «Eigener Loesungsschluessel» aus (Schluesselblatt dieses Sets). Raster-
+  // und Logo-Bild des Originals fehlen bewusst - das Lesen braucht sie nicht.
+  // spalten: [{ spalte: 0-7, anzahl, loesungen }]; schluessel: true macht
+  // daraus den Loesungsschluessel (Kopf «Loesungsschluessel», richtige
+  // Kaestchen schwarz, nur in diesen Spalten). Mehr als 18 Aufgaben oder
+  // keine Spalte: null - dann bleibt der kleine Bogen.
+  var BLOECKE = {{ (index hugo.Data "antwortbogen").bloecke | jsonify | safeJS }};
+  var GB = { x: [50.88, 174.48, 298.32, 421.92], breite: 121.92, zeileY: [241.44, 537.36], kopfY: [204.24, 500.16],
+    zeile: 13.48, feldB: 9.12, feldH: 6.24, feldX: 26.4, spalte: 20.82, magenta: '#ff00ff', hell: '#ffccff',
+    strichcode: [[10.08,.72],[12.24,.48],[14.16,.48],[16.08,.48],[18,.72],[21.6,1.92],[26.64,1.92],[30,2.16],[35.04,.48],[38.64,.48],
+      [40.56,1.92],[43.92,.72],[46.08,.48],[49.44,.48],[51.6,1.92],[54.96,2.16],[58.56,.48],[61.92,2.16],[65.52,.48],[67.44,1.92],
+      [71.04,.48],[74.4,.48],[78,1.92],[81.36,.48],[84.96,.48],[86.88,1.92],[91.92,.48],[93.84,1.92],[97.44,.48]] };
+  function esc(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function grosserBogen(spalten, schluessel){
+    if (!spalten.length || spalten.some(function(s){ return !(s.spalte >= 0 && s.spalte < 8) || s.anzahl > 18; })) return null;
+    var je = {}; spalten.forEach(function(s){ je[s.spalte] = s; });
+    var r = function(x, y, w, h, a){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" ' + a + '/>'; };
+    var t = function(x, y, gr, txt, a){ return '<text x="' + x + '" y="' + y + '" font-size="' + gr + '"' + (a || '') + '>' + esc(txt) + '</text>'; };
+    var g = '';
+    [[25.2, 23.5], [548.4, 21.6], [21.4, 795.1], [548.4, 795.1]].forEach(function(p){
+      g += r(p[0], p[1], 19.7, 19.7, 'fill="#fff"') + r(p[0] + 3.6, p[1] + 3.6, 12.5, 12.5, 'fill="#000"'); });
+    g += r(50.4, 36, 492.7, 160.8, 'fill="none" stroke="#000" stroke-width="1"');
+    if (schluessel){
+      g += t(296.75, 126.4, 28, T.loesungsschluessel, ' font-weight="bold" text-anchor="middle"');
+    } else {
+      // Grundlinien: Oberkante + Versalhoehe, dann je 1.37 Schriftgroessen
+      // (Typst: leading 0.65 em) - so liegt «Cognome:» auf der Schreiblinie.
+      ['Name:', 'Nom:', 'Cognome:'].forEach(function(z, i){ g += t(62.2, 45.7 + i * 13.7, 10, z); });
+      ['Vorname:', 'Prénom:', 'Nome:'].forEach(function(z, i){ g += t(295, 45 + i * 13.7, 10, z); });
+      g += '<path d="M108.24 73.44h166.08M334.56 74.4h197.76" stroke="#000" stroke-width=".5"/>';
+      ['EMS Probelauf Test', 'probatoire AMS', 'Prova del test AMS'].forEach(function(z, i){ g += t(62.2, 100.5 + i * 21.9, 16, z); });
+      [170.4, 181.2].forEach(function(y){
+        g += r(65.28, y, GB.feldB, GB.feldH, 'fill="#fff" stroke="' + GB.magenta + '" stroke-width="1.07"')
+          + '<path d="M65.5 ' + (y + .2) + 'l8.4 5.8" stroke="#000" stroke-width=".8"/>'; });
+      ['Bitte nur so markieren', 'Cocher s.v.p. uniquement ainsi', 'Per favore marcare unicamente così'].forEach(function(z, i){
+        g += t(78.2, 169.2 + i * 7.75, 8, z); });
+    }
+    // Drei Durchgaenge wie im Tool (bogen-zeile, teil: grund/nummer/rest):
+    // erst Rahmen und helle Zeilen, dann alle Nummern und Titel, zuletzt
+    // Buchstaben und Kaestchen. So steht im PDF-Text nie «17 A» - das Lesen
+    // von Loesungslisten («Nummer Buchstabe», Kameratool und Skripte) hielte
+    // einen leeren Bogen sonst fuer «alles A».
+    function jeZeile(f){ BLOECKE.forEach(function(b, k){ var h = k < 4 ? 0 : 1;
+      for (var i = 0; i < 18; i++) f(k, i, GB.x[k % 4], GB.zeileY[h] + i * GB.zeile); }); }
+    BLOECKE.forEach(function(b, k){ g += r(GB.x[k % 4], GB.kopfY[k < 4 ? 0 : 1], GB.breite, 32.4, 'fill="none" stroke="#000" stroke-width=".24"'); });
+    jeZeile(function(k, i, x, y){ if (i % 2 === 0) g += r(x + .02, y - 3.36, 122.2, 13.44, 'fill="' + GB.hell + '"'); });
+    jeZeile(function(k, i, x, y){ g += t(x + 15, y + 4.32, 9, k * 18 + i + 1, ' text-anchor="end"'); });
+    BLOECKE.forEach(function(b, k){ var x = GB.x[k % 4], ky = GB.kopfY[k < 4 ? 0 : 1];
+      g += '<foreignObject x="' + (x + 3.12) + '" y="' + (ky + .18) + '" width="' + (GB.breite - 5) + '" height="32">'
+        + '<div xmlns="http://www.w3.org/1999/xhtml" class="ems-gb-titel">' + esc([b.de, b.fr, b.it].join(' / ')) + '</div></foreignObject>'; });
+    jeZeile(function(k, i, x, y){
+      var s = je[k], richtig = schluessel && s && s.loesungen ? s.loesungen[i] : null;
+      for (var j = 0; j < 5; j++){
+        g += t(x + 18.48 + j * GB.spalte, y + 4.28, 8, BST[j])
+          + r(x + GB.feldX + j * GB.spalte, y, GB.feldB, GB.feldH, richtig === BST[j] ? 'fill="#000" stroke="#000" stroke-width="1.07"'
+            : 'fill="#fff" stroke="' + GB.magenta + '" stroke-width="1.07"');
+      }
+    });
+    g += r(436.8, 790.8, 107.5, 28.3, 'fill="none" stroke="#000" stroke-width=".24"');
+    GB.strichcode.forEach(function(c){ g += r(436.8 + c[0], 794.4, c[1], 21.1, 'fill="#000"'); });
+    return '<section class="ems-seite ems-seite-gross"><svg class="ems-gb" viewBox="0 0 595.28 841.89" xmlns="http://www.w3.org/2000/svg">' + g + '</svg></section>';
   }
   // --- Drucken ----------------------------------------------------------------
   // Die Seiten kommen in einen eigenen Behaelter direkt unter <body>; die
@@ -188,7 +258,7 @@ window.EMSHeft = (function(){
       var e = document.getElementById(id); if (e) e.parentNode.removeChild(e); });
   }
   return { T: T, BST: BST, zeit: zeit, kopf: kopf, kasten: kasten, marke: marke, seite: seite,
-           antwortbogen: antwortbogen, loesungsblatt: loesungsblatt, drucken: drucken };
+           antwortbogen: antwortbogen, loesungsblatt: loesungsblatt, grosserBogen: grosserBogen, drucken: drucken };
 })();
 </script>
 {{- end }}

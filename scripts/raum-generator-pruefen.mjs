@@ -171,7 +171,8 @@ for (const [lang, vorsatz] of [['de', ''], ['fr', '/fr'], ['it', '/it']]){
   await p.click('#rg-drucken-dieses');
   await p.waitForFunction(() => window.__gedruckt, null, { timeout: 10000 }).catch(() => {});
   const seiten = await p.$$eval('#ems-druck .ems-seite', e => e.length);
-  pruef(`${lang}: Druck: 6 Heftseiten + Antwortbogen + Loesungen`, seiten === 8, seiten);
+  pruef(`${lang}: Druck: 6 Heftseiten + grosser Antwortbogen + Loesungen + Schluessel`, seiten === 9
+    && await p.$$eval('#ems-druck .ems-seite-gross', e => e.length) === 2, seiten);
   pruef(`${lang}: Druck: 36 Bilder im Heft`, await p.$$eval('#ems-druck .rg-druck-aufgabe img', e => e.length) === 36);
   const deutsch = lang !== 'de' && /Aufgabe|Ausgangslage|Bewegungen|Richtig/.test(await p.textContent('#rg-wurzel'));
   pruef(`${lang}: keine deutschen Reste`, !deutsch);

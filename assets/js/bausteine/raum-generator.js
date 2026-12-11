@@ -468,8 +468,15 @@
       seiten.push({ teil: 'A', nr: ++nr, inhalt: (i === 0 ? kopf : '') + teil, marke: i + 3 >= set.length ? 'stopp' : 'weiter' });
     }
     seiten = seiten.map(H.seite);
-    seiten.push(H.seite({ nr: ++nr, inhalt: H.antwortbogen(T.titel, [{ titel: T.titel, anzahl: set.length }]) }));
-    seiten.push(H.seite({ nr: ++nr, inhalt: H.loesungsblatt(T.titel, [{ titel: T.titel, loesungen: set.map(function(a){ return a.loesung; }) }]) }));
+    // Antwortbogen und Schluessel im grossen, offiziellen Format: Spalte 3
+    // «Objekte im Raum» (37-54). Mehr als 18 Aufgaben passen nicht in eine
+    // Spalte - dann der kleine Bogen wie bisher.
+    var gruppe = [{ titel: T.titel, spalte: 2, anzahl: set.length, loesungen: set.map(function(a){ return a.loesung; }) }];
+    var gross = H.grosserBogen(gruppe, false);
+    if (gross) seiten.push(gross);
+    else seiten.push(H.seite({ nr: ++nr, inhalt: H.antwortbogen(T.titel, gruppe) }));
+    seiten.push(H.seite({ nr: ++nr, inhalt: H.loesungsblatt(T.titel, gruppe, !!gross) }));
+    if (gross) seiten.push(H.grosserBogen(gruppe, true));
     H.drucken(seiten);
   }
   el('rg-drucken').addEventListener('click', function(){ startknopf(this, drucken); });

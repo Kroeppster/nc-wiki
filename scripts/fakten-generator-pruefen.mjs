@@ -18,7 +18,7 @@
  *     die drei Personen einer Altersgruppe aehnlich? Verraet keine Frage die
  *     Antwort einer anderen? Ein Wurf zeigt so etwas nicht zuverlaessig -
  *     deshalb viele.
- *  3. Der Druck als PDF: sechs A4-Seiten in der Reihenfolge des Hefts, ohne
+ *  3. Der Druck als PDF: sieben A4-Seiten (mit grossem Antwortbogen und Schluessel) in der Reihenfolge des Hefts, ohne
  *     Navigation, und das Loesungsblatt stimmt mit der Auswertung ueberein.
  *
  * FALLEN, die hier schon zugeschlagen haben:
@@ -179,11 +179,15 @@ pruef('print() aufgerufen', (await p.evaluate(() => window.__gedruckt)) === 1);
 const dr = await p.evaluate(() => { const d = document.getElementById('ems-druck');
   return { seiten: d.querySelectorAll('.ems-seite').length, amBody: d.parentElement === document.body,
            fragen: d.querySelectorAll('.ems-fl-frage').length, zeilen: d.querySelectorAll('.ems-zeile').length,
-           bogen: d.querySelectorAll('.ems-seite:nth-child(5) .ems-bogen-zeile').length, rand: !!document.getElementById('ems-druck-seite'),
-           schluessel: [...d.querySelectorAll('.ems-seite:nth-child(6) .ems-bogen-zeile')].map(z =>
-             'ABCDE'[[...z.querySelectorAll('i')].findIndex(i => i.classList.contains('ems-bogen-richtig'))] || '?').join('') }; });
-pruef('sechs Heftseiten', dr.seiten === 6, String(dr.seiten));
-pruef('15 Personen, 18 Fragen, 18 Zeilen Antwortbogen', dr.zeilen === 15 && dr.fragen === 18 && dr.bogen === 18, JSON.stringify(dr));
+           gross: d.querySelectorAll('.ems-seite-gross').length, rand: !!document.getElementById('ems-druck-seite'),
+           // der grosse Bogen (offizielles Format): leer schwarz nichts, im
+           // Schluessel die Kaestchen der Spalte «Fakten lernen» (109-126)
+           leerSchwarz: d.querySelectorAll('.ems-seite:nth-child(5) rect[width="9.12"][fill="#000"]').length,
+           schluessel: [...d.querySelectorAll('.ems-seite:nth-child(7) rect[width="9.12"][fill="#000"]')]
+             .map(r => ({ x: +r.getAttribute('x'), y: +r.getAttribute('y') })).sort((a, b) => a.y - b.y)
+             .map(r => (r.x > 298.32 && r.x < 421.92 && r.y > 500) ? 'ABCDE'[Math.round((r.x - 298.32 - 26.4) / 20.82)] : '?').join('') }; });
+pruef('sieben Heftseiten (mit grossem Antwortbogen und Schluessel)', dr.seiten === 7, String(dr.seiten));
+pruef('15 Personen, 18 Fragen, grosser Antwortbogen leer + Schluessel', dr.zeilen === 15 && dr.fragen === 18 && dr.gross === 2 && dr.leerSchwarz === 0, JSON.stringify(dr));
 pruef('Druckbehaelter direkt unter <body>, Seitenrand nur fuer diesen Druck', dr.amBody && dr.rand);
 await p.emulateMedia({ media: 'print' });
 const sichtbar = await p.evaluate(() => {
@@ -198,17 +202,16 @@ const info = JSON.parse(execSync('python3 -c "' +
   'import pymupdf,json,sys;d=pymupdf.open(sys.argv[1]);' +
   'print(json.dumps({\'seiten\':d.page_count,\'masse\':[[round(s.rect.width),round(s.rect.height)] for s in d],\'texte\':[s.get_text() for s in d]}))' +
   '" ' + ABLAGE + '/fakten-set.pdf').toString());
-pruef('PDF: genau sechs A4-Seiten', info.seiten === 6 && info.masse.every(m => m[0] === 595 && m[1] === 842), JSON.stringify(info.masse));
+pruef('PDF: genau sieben A4-Seiten', info.seiten === 7 && info.masse.every(m => m[0] === 595 && m[1] === 842), JSON.stringify(info.masse));
 const t = info.texte;
 pruef('S. 1: Einpraegephase, Testteil A, Anleitung', /Testteil A/.test(t[0]) && /Fakten lernen \(Einprägephase\)/.test(t[0]) && /15 Patienten/.test(t[0]));
 pruef('S. 2: Liste mit 15 Personen und STOPP', (t[1].match(/ca\. \d+ Jahre\n/g) || []).length === 15 && /STOPP/.test(t[1]), (t[1].match(/ca\. \d+ Jahre/g) || []).length);
 pruef('S. 3: Reproduktionsphase, Testteil B, Fragen 1-8, Pfeil', /Testteil B/.test(t[2]) && /Reproduktionsphase/.test(t[2]) && /\n8\)/.test(t[2]) && !/\n9\)/.test(t[2]) && /umblättern und/.test(t[2]));
 pruef('S. 4: Fragen 9-18 und STOPP', /\n9\)/.test(t[3]) && /\n18\)/.test(t[3]) && /STOPP/.test(t[3]));
-pruef('S. 5: Antwortbogen', /Antwortbogen/.test(t[4]));
-// Nur die Tabelle - darunter folgt der Loesungsschluessel mit A bis E in jeder Zeile
-const loes = (t[5].split('Lösungsschlüssel')[0].match(/^[A-E]$/gm) || []).join('');
+pruef('S. 5: grosser Antwortbogen (Namensfelder, 8 Spalten)', /Cognome/.test(t[4]) && /Fakten lernen/.test(t[4]) && /\n144\n/.test(t[4]));
+const loes = (t[5].match(/^[A-E]$/gm) || []).join('');
 pruef('S. 6: Loesungen stimmen mit der Auswertung ueberein', loes === erwartet, loes + ' / ' + erwartet);
-pruef('S. 6: Loesungsschluessel (schwarze Kaestchen) = Loesungen', dr.schluessel === erwartet, dr.schluessel + ' / ' + erwartet);
+pruef('S. 7: Loesungsschluessel (schwarze Kaestchen, Spalte Fakten) = Loesungen', /Lösungsschlüssel/.test(t[6]) && dr.schluessel === erwartet, dr.schluessel + ' / ' + erwartet);
 pruef('PDF ohne Navigation und Artikeltext', !t.join(' ').includes('Bedeutung für das Studium') && !/Unterstützer:innen/.test(t.join(' ')));
 
 await p.evaluate(() => window.dispatchEvent(new Event('afterprint')));

@@ -302,8 +302,15 @@
     function dazu(teil, liste){ liste.forEach(function(o){ o.teil = teil; o.nr = ++nr; seiten.push(H.seite(o)); }); }
     auswahl.forEach(function(u){ dazu('A', u.m.seitenA(minuten(u, 'lernen'))); });
     auswahl.forEach(function(u){ dazu('B', u.m.seitenB(minuten(u, 'abfrage'))); });
-    dazu(null, [{ inhalt: H.antwortbogen(titel, auswahl.map(function(u){ return { titel: u.m.titelAbfrage, anzahl: u.m.anzahl }; })) }]);
-    dazu(null, [{ inhalt: H.loesungsblatt(titel, auswahl.map(function(u){ return { titel: u.m.titelAbfrage, loesungen: u.m.loesungen() }; })) }]);
+    // Antwortbogen und Schluessel im grossen, offiziellen Format (8 Spalten,
+    // ausgefuellt wird die Spalte des Untertests) - so liest ihn das
+    // Kameratool; der kleine Bogen nur, falls das nicht passt.
+    var gruppen = auswahl.map(function(u){ return { titel: u.m.titelAbfrage, spalte: u.m.spalte, anzahl: u.m.anzahl, loesungen: u.m.loesungen() }; });
+    var gross = H.grosserBogen(gruppen, false);
+    if (gross) seiten.push(gross);
+    else dazu(null, [{ inhalt: H.antwortbogen(titel, gruppen) }]);
+    dazu(null, [{ inhalt: H.loesungsblatt(titel, gruppen, !!gross) }]);
+    if (gross) seiten.push(H.grosserBogen(gruppen, true));
     H.drucken(seiten);
   }
   // «Set als PDF» wuerfelt erst ein neues Set - dieselbe Wartezeit wie beim

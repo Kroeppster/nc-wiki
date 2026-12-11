@@ -426,7 +426,7 @@
     // fuer die Pruefstaende: das Set selbst
     set: function(){ return { stufe: stufeDesSets, leute: leute, fragen: fragen }; },
     titelEinpraegen: T.heftEinpraegen, titelAbfrage: T.heftAbfrage,
-    minLern: {{ $lern }}, minAbfrage: {{ $abfrage }}, von: NR, anzahl: 18,
+    minLern: {{ $lern }}, minAbfrage: {{ $abfrage }}, von: NR, anzahl: 18, spalte: 6,   // Spalte «Fakten lernen» des grossen Antwortbogens
     neu: function(){ leute = baueSet(); fragen = baueFragen(leute); },
     lernen: function(min){ return H.kopf(titelEinpraegen(), H.zeit('lern', min)) + H.kasten(anleitungEinpraegen()) + lernliste(leute) + H.marke('stopp'); },
     abfrage: function(min){ return H.kopf(T.heftAbfrage, H.zeit('bearb', min)) + H.kasten([T.a1, T.a2]) + fragenHtml(fragen, 0, 'wahl') + H.marke('stopp'); },
