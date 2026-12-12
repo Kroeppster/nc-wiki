@@ -37,7 +37,7 @@ eintragen.
 
 ## Warum Brevo
 
-| | Brevo | MailerLite | Mailchimp | Formspree (schon im Einsatz) |
+| | Brevo | MailerLite | Mailchimp | Formspree (bis 2026 im Einsatz, ersetzt durch Formhook) |
 | --- | --- | --- | --- | --- |
 | Gratis-Plan | unbegrenzt Kontakte, ca. 300 Mails/Tag | bis ca. 1000 Kontakte | ca. 500 Kontakte | kein Newsletter-Dienst |
 | Server | EU (Frankreich) | EU | USA | USA |
