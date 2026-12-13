@@ -112,14 +112,17 @@ await p.click('#lg-drucken-ende'); await p.waitForTimeout(600);
 const dr = await p.evaluate(() => { const d = document.getElementById('ems-druck');
   return { seiten: d.querySelectorAll('.ems-seite').length, svgs: d.querySelectorAll('.fig-svg').length,
     zellen: d.querySelectorAll('.ems-fl-figur').length, nummern: d.querySelectorAll('.ems-fl-nr').length,
-    bogen: d.querySelectorAll('.ems-seite:nth-child(5) .ems-bogen-zeile').length,
+    gross: d.querySelectorAll('.ems-seite-gross').length,
+    leerSchwarz: d.querySelectorAll('.ems-seite:nth-child(5) rect[width="9.12"][fill="#000"]').length,
     loesungen: [...d.querySelectorAll('.ems-loesung b')].map(e => e.textContent).join(''),
-    // Loesungsschluessel: je Zeile das schwarze Kaestchen (ems.typ: antwortbogen mit loesungen)
-    schluessel: [...d.querySelectorAll('.ems-seite:nth-child(6) .ems-bogen-zeile')].map(z =>
-      'ABCDE'[[...z.querySelectorAll('i')].findIndex(i => i.classList.contains('ems-bogen-richtig'))] || '?').join('') }; });
-pruef('Druck: sechs Heftseiten', dr.seiten === 6, String(dr.seiten));
+    // Loesungsschluessel auf dem grossen Bogen (ems-heft.html: grosserBogen):
+    // die schwarzen Kaestchen der Spalte «Figuren lernen» (91-108, unten links Mitte)
+    schluessel: [...d.querySelectorAll('.ems-seite:nth-child(7) rect[width="9.12"][fill="#000"]')]
+      .map(r => ({ x: +r.getAttribute('x'), y: +r.getAttribute('y') })).sort((a, b) => a.y - b.y)
+      .map(r => (r.x > 174.48 && r.x < 298.32 && r.y > 500) ? 'ABCDE'[Math.round((r.x - 174.48 - 26.4) / 20.82)] : '?').join('') }; });
+pruef('Druck: sieben Heftseiten (mit grossem Antwortbogen und Schluessel)', dr.seiten === 7, String(dr.seiten));
 pruef('Druck: 38 Figuren (2 Beispiele + 18 + 18) auf festen Plaetzen', dr.svgs === 38 && dr.zellen === 36 && dr.nummern === 18, JSON.stringify(dr));
-pruef('Druck: Antwortbogen mit 18 Zeilen', dr.bogen === 18, String(dr.bogen));
+pruef('Druck: grosser Antwortbogen leer + Schluessel', dr.gross === 2 && dr.leerSchwarz === 0, JSON.stringify([dr.gross, dr.leerSchwarz]));
 pruef('Druck: Loesungsblatt = Auswertung am Bildschirm', dr.loesungen === erg.buchstaben, dr.loesungen + ' / ' + erg.buchstaben);
 pruef('Druck: Loesungsschluessel = Loesungsblatt', dr.schluessel === dr.loesungen, dr.schluessel + ' / ' + dr.loesungen);
 await p.emulateMedia({ media: 'print' });
@@ -129,11 +132,12 @@ await p.emulateMedia({ media: 'screen' });
   const { execSync } = await import('node:child_process');
   const info = JSON.parse(execSync('python3 -c "import pymupdf,json,sys;d=pymupdf.open(sys.argv[1]);print(json.dumps({\'masse\':[[round(s.rect.width),round(s.rect.height)] for s in d],\'texte\':[s.get_text() for s in d]}))" '
     + (process.env.ABLAGE || '/tmp') + '/figuren-set.pdf').toString());
-  pruef('PDF: sechs A4-Seiten', info.masse.length === 6 && info.masse.every(m => m[0] === 595 && m[1] === 842), JSON.stringify(info.masse));
+  pruef('PDF: sieben A4-Seiten', info.masse.length === 7 && info.masse.every(m => m[0] === 595 && m[1] === 842), JSON.stringify(info.masse));
   pruef('PDF: Teil A Einpraegephase, Teil B Reproduktionsphase, Antwortbogen, Loesungen',
     /Testteil A/.test(info.texte[0]) && /Einprägephase/.test(info.texte[0]) && /STOPP/.test(info.texte[1])
     && /Testteil B/.test(info.texte[2]) && /Reproduktionsphase/.test(info.texte[2]) && /18\)/.test(info.texte[3])
-    && /Antwortbogen/.test(info.texte[4]) && /Lösungen/.test(info.texte[5]));
+    && /Cognome/.test(info.texte[4]) && /Figuren lernen/.test(info.texte[4]) && /Lösungen/.test(info.texte[5])
+    && /Lösungsschlüssel/.test(info.texte[6]));
 }
 await p.evaluate(() => window.dispatchEvent(new Event('afterprint')));
 
