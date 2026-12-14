@@ -42,11 +42,14 @@ lern-generator
 Génère de nouveaux exercices pour « Objets dans l'espace » : un cube transparent
 contenant un objet, à gauche la position de départ, à droite après deux
 mouvements, avec cinq combinaisons de flèches dont une seule est juste. Les
-images sont créées directement dans le navigateur, chaque jeu est nouveau. Six
-types d'objets (tube, cristal à pointes, anneaux entrelacés, molécule, blocs,
-éclaboussure) et trois niveaux : « facile » avec un bloc bien visible et des
-mauvaises réponses simples, « difficile » avec anneaux, molécules et
-éclaboussures et des mauvaises réponses proches de la bonne. À
+images sont créées directement dans le navigateur, chaque jeu est nouveau. Des
+objets réels (marteau, chaise, tasse, clé, champignon, locomotive, avion,
+cactus, clé plate), des blocs de construction, des cubes à lettres et des
+billes de métal, ainsi que des formes libres (tube, cristal à pointes, anneaux
+entrelacés, molécule, blocs, éclaboussure) – en gris comme dans le cahier ou
+en chrome, laiton, bois, pierre et laque de couleur. Trois niveaux : « facile »
+avec des formes bien reconnaissables et des mauvaises réponses simples,
+« difficile » avec des mauvaises réponses proches de la bonne. À
 l'écran avec chronomètre et évaluation, imprimé comme une série d'exercices
 avec feuille de réponses et solutions.
 

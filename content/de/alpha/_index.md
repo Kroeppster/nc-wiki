@@ -37,11 +37,13 @@ lern-generator
 Würfelt neue Aufgaben für «Objekte im Raum»: ein durchsichtiger Würfel mit einem
 Objekt, links die Ausgangslage, rechts nach zwei Bewegungen, dazu fünf
 Pfeilfolgen, genau eine richtig. Die Bilder entstehen direkt im Browser, jedes
-Set ist neu. Sechs Bauarten (Schlauch, Kristall mit Stacheln, verschlungene
-Ringe, Molekül, Klötze, Spritzer) und drei Stufen: «leicht» mit einem
-auffälligen Klotz und einfachen falschen Antworten, «schwer» mit Ringen,
-Molekülen und Spritzern und falschen Antworten, die nahe bei der richtigen
-liegen. Am Bildschirm mit Uhr und Auswertung, gedruckt wie eine
+Set ist neu. Echte Gegenstände (Hammer, Stuhl, Tasse, Schlüssel, Pilz, Lok,
+Flugzeug, Kaktus, Schraubenschlüssel), Bauklötze, Buchstabenklötze und
+Metallkugeln, dazu frei geformte Objekte (Schlauch, Kristall mit Stacheln,
+verschlungene Ringe, Molekül, Klötze, Spritzer) – grau wie im Heft oder aus
+Chrom, Messing, Holz, Stein und farbigem Lack. Drei Stufen: «leicht» mit
+auffälligen Formen und einfachen falschen Antworten, «schwer» mit falschen
+Antworten, die nahe bei der richtigen liegen. Am Bildschirm mit Uhr und Auswertung, gedruckt wie eine
 Übungsserie mit Antwortbogen und Lösungen.
 
 Zu beurteilen: **Sind die Aufgaben lösbar und realistisch?** Sieht man das

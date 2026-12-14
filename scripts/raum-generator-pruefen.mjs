@@ -16,7 +16,7 @@
  *   3. BEDIENUNG in DE/FR/IT: Set erzeugen, Bilder da, Antworten waehlen,
  *      Auswertung zaehlt richtig, Druck baut Heft + Antwortbogen + Loesungen.
  *   4. STUFEN UND BAUARTEN: leicht/mittel/schwer erzeugen je ein Set; alle
- *      sechs Bauarten kommen vor, «schwer» nie eine Antwort, die sich
+ *      alle zehn Bauarten kommen vor, «schwer» nie eine Antwort, die sich
  *      aufhebt; jede falsche Antwort sieht am Objekt nachgerechnet sichtbar
  *      anders aus als die richtige (keine Symmetrie-Doppeldeutigkeit).
  *   5. Keine JavaScript-Fehler.
@@ -139,7 +139,7 @@ console.log('\n=== Stufen, Bauarten, keine gleich aussehenden Antworten ===');
     }
     pruef(`${stufe}: 72 Aufgaben, je genau eine Loesung, keine gleich aussehende Antwort`, fehler.length === 0, fehler.slice(0, 5).join(' | '));
   }
-  pruef('alle sechs Bauarten kommen vor', ['schlauch', 'kristall', 'ringe', 'molekuel', 'kloetze', 'spritzer'].every(a => arten[a] > 0), JSON.stringify(arten));
+  pruef('alle zehn Bauarten kommen vor', ['gegenstand', 'bauwerk', 'buchstaben', 'kugeln', 'schlauch', 'kristall', 'ringe', 'molekuel', 'kloetze', 'spritzer'].every(a => arten[a] > 0), JSON.stringify(arten));
   pruef('keine JS-Fehler', js.length === 0, js.join(' | '));
   await ctx.close();
 }
