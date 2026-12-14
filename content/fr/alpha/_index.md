@@ -23,7 +23,8 @@ contenant un objet, à gauche la position de départ, à droite après deux
 mouvements, avec cinq combinaisons de flèches dont une seule est juste. Les
 images sont créées directement dans le navigateur, chaque jeu est nouveau. Des
 objets réels (marteau, chaise, tasse, clé, champignon, locomotive, avion,
-cactus, clé plate), des blocs de construction, des cubes à lettres et des
+cactus, clé plate,
+lampe de bureau, arrosoir, pelle), des blocs de construction, des cubes à lettres et des
 billes de métal, ainsi que des formes libres (tube, cristal à pointes, anneaux
 entrelacés, molécule, blocs, éclaboussure) – tout en niveaux de gris comme
 dans le cahier, mais avec des surfaces variées : chrome, métal mat, bois, pierre, laque. Trois niveaux : « facile »

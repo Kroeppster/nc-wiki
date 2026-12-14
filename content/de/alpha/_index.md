@@ -21,7 +21,8 @@ Würfelt neue Aufgaben für «Objekte im Raum»: ein durchsichtiger Würfel mit 
 Objekt, links die Ausgangslage, rechts nach zwei Bewegungen, dazu fünf
 Pfeilfolgen, genau eine richtig. Die Bilder entstehen direkt im Browser, jedes
 Set ist neu. Echte Gegenstände (Hammer, Stuhl, Tasse, Schlüssel, Pilz, Lok,
-Flugzeug, Kaktus, Schraubenschlüssel), Bauklötze, Buchstabenklötze und
+Flugzeug, Kaktus, Schraubenschlüssel,
+Schreibtischlampe, Giesskanne, Schaufel), Bauklötze, Buchstabenklötze und
 Metallkugeln, dazu frei geformte Objekte (Schlauch, Kristall mit Stacheln,
 verschlungene Ringe, Molekül, Klötze, Spritzer) – alles in Graustufen wie im
 Heft, aber mit verschiedenen Oberflächen: Chrom, mattes Metall, Holz, Stein, Lack. Drei Stufen: «leicht» mit

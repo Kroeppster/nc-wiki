@@ -22,7 +22,8 @@ contiene un oggetto, a sinistra la posizione di partenza, a destra dopo due
 movimenti, con cinque combinazioni di frecce di cui una sola è giusta. Le
 immagini vengono create direttamente nel browser, ogni gruppo è nuovo. Oggetti
 reali (martello, sedia, tazza, chiave, fungo, locomotiva, aereo, cactus,
-chiave inglese), blocchi da costruzione, cubi con lettere e sfere di metallo,
+chiave inglese,
+lampada da scrivania, annaffiatoio, pala), blocchi da costruzione, cubi con lettere e sfere di metallo,
 oltre a forme libere (tubo, cristallo con punte, anelli intrecciati, molecola,
 blocchi, schizzo) – tutto in scala di grigi come nel
 quaderno, ma con superfici diverse: cromo, metallo opaco, legno, pietra, lacca. Tre livelli: «facile» con forme ben riconoscibili e

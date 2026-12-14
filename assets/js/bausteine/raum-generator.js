@@ -207,10 +207,10 @@
     },
     schluessel: function(t){
       var m = t.z() < 0.6 ? MESSING : CHROM;
-      t.ring([0,0.55,0], Z_ACHSE, t.v(0.22), 0.06, m);
-      t.zyl([0,-0.05,0], Y_ACHSE, 0.05, 0.45, m);
-      t.box([0.1,-0.34,0], [0.08,0.045,0.03], m);
-      t.box([0.08,-0.47,0], [0.06,0.03,0.03], m);
+      t.ring([0,0.55,0], Z_ACHSE, t.v(0.22), 0.085, m);
+      t.zyl([0,-0.05,0], Y_ACHSE, 0.075, 0.45, m);
+      t.box([0.12,-0.34,0], [0.09,0.05,0.05], m);
+      t.box([0.1,-0.47,0], [0.07,0.035,0.05], m);
     },
     pilz: function(t){
       var hut = t.z() < 0.7 ? 3 : 5;
@@ -243,12 +243,33 @@
       t.kap([0,-0.2,0], [-0.3,-0.17,0], 0.1, 0.1, 6); t.kap([-0.3,-0.17,0], [-0.3,0.08,0], 0.1, 0.09, 6);
       t.zyl([0,-0.72,0], Y_ACHSE, 0.3, 0.17, STEIN);
     },
+    lampe: function(t){   // Schreibtischlampe: Fuss, zwei Arme, Schirm
+      var m = t.z() < 0.5 ? CHROM : t.lack(), schirm = t.lack();
+      t.zyl([0,-0.72,0], Y_ACHSE, 0.36, 0.05, m);
+      t.kap([0,-0.68,0], [0.22,0.05,0], 0.045, 0.045, m);
+      t.kug([0.22,0.05,0], 0.07, m);
+      t.kap([0.22,0.05,0], [-0.28,t.v(0.5),0], 0.045, 0.045, m);
+      t.kap([-0.28,0.5,0], [-0.5,0.22,0], 0.1, 0.26, schirm);
+    },
+    giesskanne: function(t){   // Koerper, Ausguss, Griff
+      var m = t.lack();
+      t.zyl([0,-0.15,0], Y_ACHSE, t.v(0.4), 0.42, m);
+      t.kap([0.3,-0.3,0], [0.85,0.35,0], 0.09, 0.05, m);
+      t.zyl([0.88,0.38,0], drehung([0,0,1], -0.7), 0.1, 0.04, m);
+      t.ring([-0.42,0.02,0], Z_ACHSE, 0.24, 0.05, m);
+    },
+    schaufel: function(t){   // Stiel mit Griff, Blatt
+      t.zyl([0,0.1,0], Y_ACHSE, 0.055, t.v(0.55), HOLZ);
+      t.zyl([0,0.72,0], X_ACHSE, 0.05, 0.16, HOLZ);
+      t.kap([0,-0.42,0], [0,-0.5,0], 0.08, 0.08, CHROM);
+      t.box([0,-0.72,0.04], [0.26,0.22,0.025], CHROM, drehung([1,0,0], 0.25));
+    },
     schraubenschluessel: function(t){
       var m = CHROM;
-      t.box([0,0,0], [t.v(0.5),0.05,0.025], m);
-      t.ring([0.62,0,0], Z_ACHSE, 0.14, 0.045, m);
-      t.box([-0.62,0.11,0], [0.1,0.04,0.025], m); t.box([-0.62,-0.11,0], [0.1,0.04,0.025], m);
-      t.box([-0.52,0,0], [0.04,0.15,0.025], m);
+      t.box([0,0,0], [t.v(0.5),0.075,0.05], m);
+      t.ring([0.62,0,0], Z_ACHSE, 0.15, 0.065, m);
+      t.box([-0.62,0.12,0], [0.1,0.05,0.05], m); t.box([-0.62,-0.12,0], [0.1,0.05,0.05], m);
+      t.box([-0.52,0,0], [0.05,0.17,0.05], m);
     }
   };
   BAUARTEN.gegenstand = function(z, r, punkt, o){
