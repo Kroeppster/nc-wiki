@@ -43,7 +43,7 @@ raum-generator
 
 Würfelt einen neuen Konzentrationstest: 40 Zeilen zu 40 Zeichen, dazu eine Regel,
 welche Zeichen zu markieren sind. Die Zeichen sind eigene Familien (Fahnen,
-Säulen, Waagen, Treppen), bewusst nicht die unseres Formatierungstools. Am
+Säulen, Waagen, Treppen, Häuser), bewusst nicht die unseres Formatierungstools. Am
 Bildschirm mit Uhr und Auswertung wie im Test (richtig minus falsch minus
 ausgelassen), gedruckt mit Anleitung, Testseite in Magenta und Lösungsblatt.
 

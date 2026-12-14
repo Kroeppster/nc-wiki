@@ -113,7 +113,7 @@ console.log('\n=== Gedrucktes PDF in «Konztest auswerten» (eigener Konztest) =
 {
   const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
   const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'kg-'));
-  for (const fam of ['fahne', 'saeule', 'waage', 'treppe']){
+  for (const fam of ['fahne', 'saeule', 'waage', 'treppe', 'haus']){
     const a = await neu();
     await a.p.goto(B + '/alpha/', { waitUntil: 'networkidle' });
     await a.p.selectOption('#kg-familie', fam);

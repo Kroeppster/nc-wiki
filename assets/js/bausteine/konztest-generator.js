@@ -26,7 +26,10 @@
       waage2: {{ i18n "kg_regel_waage_2" | jsonify | safeJS }},
       treppe1: {{ i18n "kg_regel_treppe_1" | jsonify | safeJS }},
       treppe2: {{ i18n "kg_regel_treppe_2" | jsonify | safeJS }},
-      treppe3: {{ i18n "kg_regel_treppe_3" | jsonify | safeJS }}
+      treppe3: {{ i18n "kg_regel_treppe_3" | jsonify | safeJS }},
+      haus1: {{ i18n "kg_regel_haus_1" | jsonify | safeJS }},
+      haus2: {{ i18n "kg_regel_haus_2" | jsonify | safeJS }},
+      haus3: {{ i18n "kg_regel_haus_3" | jsonify | safeJS }}
     }
   };
   function el(id){ return document.getElementById(id); }
@@ -40,7 +43,7 @@
   // Wuerfel, b/d/p/q, Ziffern, Buchstaben, Dreiecke, Kreise, Halbkreise,
   // Viertel, Linien, Teile, Rahmen, Seiten, Diagonalen, Punkte, innen/aussen,
   // Spitzen/Kerben, Ecken, Uhren, Strichgruppen, Grundformen, Schraffur, halb
-  // gefuellt). Hier: Fahnen, Saeulen, Waagen, Treppen. Jedes Zeichen ist eine
+  // gefuellt). Hier: Fahnen, Saeulen, Waagen, Treppen, Haeuser. Jedes Zeichen ist eine
   // SVG-Zeichnung im Feld 100 x 100 (Farbe: currentColor) und hat
   // Eigenschaften, auf die allein die Regeln schauen. Jedes Zeichen ist EIN
   // zusammenhaengender Fleck (wichtig fuer das Kameratool).
@@ -132,6 +135,30 @@
         { id: 'treppe1', ziel: function(e){ return e.n === 3 && e.seite === 'rechts'; } },
         { id: 'treppe2', ziel: function(e){ return e.seite === 'links' && e.kugel; } },
         { id: 'treppe3', ziel: function(e){ return e.n > 2 && !e.kugel; } }
+      ]
+    }
+    ,
+    // Haus: Tuer links oder rechts, ein oder zwei Fenster, mit oder ohne
+    // Kamin. Tuer und Fenster sind Loecher (evenodd); der Kamin sitzt auf dem
+    // Dach und ragt nicht ueber den First, damit alle Haeuser gleich hoch sind.
+    haus: {
+      zeichen: function(){
+        var z = [];
+        ['links', 'rechts'].forEach(function(tuer){ [1, 2].forEach(function(fenster){ [false, true].forEach(function(kamin){
+          function q(x, y, w, h){ return 'M' + x + ' ' + y + 'h' + w + 'v' + h + 'h' + (-w) + 'z'; }
+          var d = 'M8 46L50 8L92 46H84V92H16V46Z';
+          if (kamin) d += 'M64 12H76V31.5L64 20.7Z';
+          var tx = tuer === 'links' ? 24 : 60, fx = tuer === 'links' ? (fenster === 1 ? 59 : [46, 66]) : (fenster === 1 ? 27 : [20, 40]);
+          d += q(tx, 64, 16, 22);
+          [].concat(fx).forEach(function(x){ d += q(x, 52, 14, 15); });
+          z.push({ e: { tuer: tuer, fenster: fenster, kamin: kamin }, svg: '<path d="' + d + '" fill="currentColor" fill-rule="evenodd"/>' });
+        }); }); });
+        return z;
+      },
+      regeln: [
+        { id: 'haus1', ziel: function(e){ return e.kamin && e.tuer === 'rechts'; } },
+        { id: 'haus2', ziel: function(e){ return e.fenster === 2 && !e.kamin; } },
+        { id: 'haus3', ziel: function(e){ return e.fenster === 1 && e.tuer === 'links'; } }
       ]
     }
   };

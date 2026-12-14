@@ -964,7 +964,7 @@ Verifica: `scripts/raum-generator-pruefen.mjs`.
 
 **Generatore di test di concentrazione** (blocco `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
 script `assets/js/bausteine/konztest-generator.js`): genera un test di concentrazione da una famiglia di simboli e
-una regola (`FAMILIEN` nello script: bandiere, colonne, bilance, scale, due o tre regole ciascuna; testi delle
+una regola (`FAMILIEN` nello script: bandiere, colonne, bilance, scale, case, due o tre regole ciascuna; testi delle
 regole `kg_regel_…` in `i18n`). **Volutamente nessun simbolo dello strumento di impaginazione privato** – nuove
 famiglie solo se lì non esistono. Circa un simbolo su quattro è un obiettivo; un codice sul foglio ricrea lo stesso
 test. Stampato: istruzioni con riga d'esempio, pagina del test nella griglia dei veri test di concentrazione in

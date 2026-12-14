@@ -624,7 +624,7 @@ sponsoring_form_fehler_text: "La preghiamo di riprovare o di scriverci direttame
 # Konztest-Generator (Alpha), layouts/partials/bausteine/konztest-generator.html
 kg_titel: "Lavorare accuratamente e concentrati"
 kg_beta: "Alpha: il generatore di test di concentrazione è una prima bozza. I simboli sono nostri e non compaiono così nel test vero."
-kg_intro: "Genera un nuovo test di concentrazione con simboli nostri: bandiere, colonne, bilance o scale, con una regola che indica quali simboli segnare. Sullo schermo tocchi i simboli cercati; stampato ottieni istruzioni, pagina del test e foglio delle soluzioni come nel quaderno."
+kg_intro: "Genera un nuovo test di concentrazione con simboli nostri: bandiere, colonne, bilance, scale o case, con una regola che indica quali simboli segnare. Sullo schermo tocchi i simboli cercati; stampato ottieni istruzioni, pagina del test e foglio delle soluzioni come nel quaderno."
 kg_familie: "Simboli"
 kg_familie_zufall: "a caso"
 kg_familie_fahne: "bandiere"
@@ -654,3 +654,7 @@ kg_regel_waage_2: "Segni ogni bilancia che è sbagliata. Giusto sarebbe: il lato
 kg_regel_treppe_1: "Segni ogni scala con tre gradini che sale verso destra."
 kg_regel_treppe_2: "Segni ogni scala che sale verso sinistra e porta una sfera."
 kg_regel_treppe_3: "Segni ogni scala con più di due gradini che non porta una sfera."
+kg_familie_haus: "case"
+kg_regel_haus_1: "Segni ogni casa con camino che ha la porta a destra."
+kg_regel_haus_2: "Segni ogni casa con due finestre e senza camino."
+kg_regel_haus_3: "Segni ogni casa con una sola finestra che ha la porta a sinistra."

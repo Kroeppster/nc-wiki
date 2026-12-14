@@ -45,7 +45,7 @@ raum-generator
 
 Genera un nuovo test di concentrazione: 40 righe di 40 simboli, con una regola
 che indica quali simboli segnare. I simboli sono famiglie nostre (bandiere,
-colonne, bilance, scale), volutamente diverse da quelle del nostro strumento di
+colonne, bilance, scale, case), volutamente diverse da quelle del nostro strumento di
 impaginazione. Sullo schermo con cronometro e valutazione come nel test (giuste
 meno sbagliate meno tralasciate), stampato con istruzioni, pagina del test in
 magenta e foglio delle soluzioni.

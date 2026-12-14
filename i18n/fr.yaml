@@ -625,7 +625,7 @@ sponsoring_form_fehler_text: "Veuillez réessayer ou nous écrire directement à
 # Konztest-Generator (Alpha), layouts/partials/bausteine/konztest-generator.html
 kg_titel: "Travail avec soin et concentration"
 kg_beta: "Alpha : le générateur de tests de concentration est une première ébauche. Les signes sont les nôtres et n'apparaissent pas tels quels dans le vrai test."
-kg_intro: "Génère un nouveau test de concentration avec nos propres signes : drapeaux, colonnes, balances ou escaliers, avec une règle indiquant les signes à marquer. À l'écran, tu touches les signes recherchés ; imprimé, tu obtiens les instructions, la page de test et la feuille de solutions comme dans le cahier."
+kg_intro: "Génère un nouveau test de concentration avec nos propres signes : drapeaux, colonnes, balances, escaliers ou maisons, avec une règle indiquant les signes à marquer. À l'écran, tu touches les signes recherchés ; imprimé, tu obtiens les instructions, la page de test et la feuille de solutions comme dans le cahier."
 kg_familie: "Signes"
 kg_familie_zufall: "au hasard"
 kg_familie_fahne: "drapeaux"
@@ -655,3 +655,7 @@ kg_regel_waage_2: "Marquez chaque balance qui est fausse. Juste serait : le côt
 kg_regel_treppe_1: "Marquez chaque escalier de trois marches qui monte vers la droite."
 kg_regel_treppe_2: "Marquez chaque escalier qui monte vers la gauche et porte une boule."
 kg_regel_treppe_3: "Marquez chaque escalier de plus de deux marches qui ne porte pas de boule."
+kg_familie_haus: "maisons"
+kg_regel_haus_1: "Marquez chaque maison avec cheminée dont la porte est à droite."
+kg_regel_haus_2: "Marquez chaque maison avec deux fenêtres et sans cheminée."
+kg_regel_haus_3: "Marquez chaque maison avec une seule fenêtre dont la porte est à gauche."

@@ -982,7 +982,7 @@ Vérification : `scripts/raum-generator-pruefen.mjs`.
 
 **Générateur de tests de concentration** (bloc `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
 script `assets/js/bausteine/konztest-generator.js`) : génère un test de concentration à partir d'une famille de
-signes et d'une règle (`FAMILIEN` dans le script : drapeaux, colonnes, balances, escaliers, deux ou trois règles
+signes et d'une règle (`FAMILIEN` dans le script : drapeaux, colonnes, balances, escaliers, maisons, deux ou trois règles
 chacune ; textes des règles `kg_regel_…` dans `i18n`). **Volontairement aucun signe de l'outil de mise en forme
 privé** – de nouvelles familles seulement si elles n'y existent pas. Environ un signe sur quatre est une cible ;
 un code sur la feuille recrée le même test. Imprimé : instructions avec ligne d'exemple, page de test dans la

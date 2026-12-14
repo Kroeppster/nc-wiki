@@ -960,7 +960,7 @@ Ist sie freigegeben, wandert der Baustein auf die echte Seite.
 
 **Konztest-Generator** (Baustein `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
 Skript `assets/js/bausteine/konztest-generator.js`): würfelt einen Konzentrationstest aus einer
-Zeichenfamilie und einer Regel (`FAMILIEN` im Skript: Fahnen, Säulen, Waagen, Treppen, je zwei bis drei
+Zeichenfamilie und einer Regel (`FAMILIEN` im Skript: Fahnen, Säulen, Waagen, Treppen, Häuser, je zwei bis drei
 Regeln; Regeltexte `kg_regel_…` in `i18n`). **Bewusst keine Zeichen des privaten Formatierungstools** –
 neue Familien nur, wenn es sie dort nicht gibt. Etwa jedes vierte Zeichen ist ein Ziel; ein Code auf dem
 Blatt erzeugt denselben Test wieder. Gedruckt: Anleitung mit Beispielzeile, Testseite im Raster der echten

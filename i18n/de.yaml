@@ -634,7 +634,7 @@ sponsoring_form_fehler_text: "Bitte versuchen Sie es nochmals oder schreiben Sie
 # Konztest-Generator (Alpha), layouts/partials/bausteine/konztest-generator.html
 kg_titel: "Konzentriertes und sorgfältiges Arbeiten"
 kg_beta: "Alpha: Der Konztest-Generator ist ein erster Entwurf. Die Zeichen sind eigene und kommen so im echten Test nicht vor."
-kg_intro: "Würfelt einen neuen Konzentrationstest mit eigenen Zeichen: Fahnen, Säulen, Waagen oder Treppen, dazu eine Regel, welche Zeichen du markieren sollst. Am Bildschirm tippst du die gesuchten Zeichen an, gedruckt bekommst du Anleitung, Testseite und Lösungsblatt wie im Testheft."
+kg_intro: "Würfelt einen neuen Konzentrationstest mit eigenen Zeichen: Fahnen, Säulen, Waagen, Treppen oder Häuser, dazu eine Regel, welche Zeichen du markieren sollst. Am Bildschirm tippst du die gesuchten Zeichen an, gedruckt bekommst du Anleitung, Testseite und Lösungsblatt wie im Testheft."
 kg_familie: "Zeichen"
 kg_familie_zufall: "zufällig"
 kg_familie_fahne: "Fahnen"
@@ -664,3 +664,7 @@ kg_regel_waage_2: "Markieren Sie jede Waage, die falsch steht. Richtig wäre: di
 kg_regel_treppe_1: "Markieren Sie jede Treppe mit drei Stufen, die nach rechts ansteigt."
 kg_regel_treppe_2: "Markieren Sie jede Treppe, die nach links ansteigt und eine Kugel trägt."
 kg_regel_treppe_3: "Markieren Sie jede Treppe mit mehr als zwei Stufen, die keine Kugel trägt."
+kg_familie_haus: "Häuser"
+kg_regel_haus_1: "Markieren Sie jedes Haus mit Kamin, dessen Tür rechts ist."
+kg_regel_haus_2: "Markieren Sie jedes Haus mit zwei Fenstern und ohne Kamin."
+kg_regel_haus_3: "Markieren Sie jedes Haus mit nur einem Fenster, dessen Tür links ist."
