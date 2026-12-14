@@ -155,11 +155,14 @@ for (const [stufe, wort] of [['leicht', 'leicht'], ['schwer', 'schwer']]) {
   pruef(`Stufe ${stufe}: steht im Kopf`, s.kopf.includes('(Einprägephase) (' + wort + ')'), s.kopf);
   pruef(`Stufe ${stufe}: Familie passt`, s.serie.stufe === stufe && (stufe === 'schwer') === (s.serie.familie === 'kiesel'), JSON.stringify(s.serie));
 }
+// 40 Serien je Stufe, mindestens 34 (85 %) ohne Notbehelf. Frueher 9 von 10:
+// «leicht» schafft rund 97 % - mit nur 10 Serien schlug die Pruefung dann in
+// etwa jeder 30. Nacht rein zufaellig fehl (Dezember 2026).
 const voll = await p.evaluate(() => { const r = {};
   for (const st of ['leicht', 'mittel', 'schwer']) { window.NCWikiFiguren.stufeSetzen(st); let n = 0;
-    for (let i = 0; i < 10; i++) { window.NCWikiFiguren.neu(); if (window.NCWikiFigurenSerie.voll === 18) n++; } r[st] = n; }
+    for (let i = 0; i < 40; i++) { window.NCWikiFiguren.neu(); if (window.NCWikiFigurenSerie.voll === 18) n++; } r[st] = n; }
   window.NCWikiFiguren.stufeSetzen('mittel'); return r; });
-pruef('jede Stufe: mindestens 9 von 10 Serien ohne Notbehelf', Object.values(voll).every(n => n >= 9), JSON.stringify(voll));
+pruef('jede Stufe: mindestens 34 von 40 Serien ohne Notbehelf', Object.values(voll).every(n => n >= 34), JSON.stringify(voll));
 
 console.log(`\n=== Buchstaben-Abstaende ueber ${RUNDEN} Runden ===`);
 let schlimmste = 0, faelle = 0, figuren = 0, abgeschnitten = 0, knappste = 99;
