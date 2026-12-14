@@ -966,7 +966,7 @@ lettres au centre de gravité, logo mesuré comme figure).
 `content/de/alpha/` est l'établi des nouvelles fonctions : protégée par mot de passe, liée
 nulle part, dans les trois langues (`content/de|fr|it/alpha/`). Une section par fonction, qui dit ce qu'il faut
 évaluer. Une fois validée, le bloc passe sur la vraie page.
-Actuellement : seulement le générateur « Objets dans l'espace ». Les fonctions validées disparaissent d'ici ; leurs vérifications tournent sur la vraie page (outils d'évaluation et laboratoire caméra sur « Simulations de test », générateur d'exercices sur « Figures & faits »).
+Actuellement : les générateurs « Objets dans l'espace » et test de concentration. Les fonctions validées disparaissent d'ici ; leurs vérifications tournent sur la vraie page (outils d'évaluation et laboratoire caméra sur « Simulations de test », générateur d'exercices sur « Figures & faits »).
 
 **Générateur Objets dans l'espace** (bloc `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
 script `assets/js/bausteine/raum-generator.js`, lire l'en-tête) : génère des exercices avec un cube de
@@ -979,6 +979,17 @@ navigateur par un shader WebGL maison, sans bibliothèque 3D. Les flèches sont 
 instructions du cahier (→ la face gauche vient devant, ← la droite, ↓ celle du haut, ↑ celle du bas) ;
 par exercice, une seule réponse mène à la vue de droite, au plus une réponse s'annule (→ ← etc.).
 Vérification : `scripts/raum-generator-pruefen.mjs`.
+
+**Générateur de tests de concentration** (bloc `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
+script `assets/js/bausteine/konztest-generator.js`) : génère un test de concentration à partir d'une famille de
+signes et d'une règle (`FAMILIEN` dans le script : drapeaux, colonnes, balances, escaliers, deux ou trois règles
+chacune ; textes des règles `kg_regel_…` dans `i18n`). **Volontairement aucun signe de l'outil de mise en forme
+privé** – de nouvelles familles seulement si elles n'y existent pas. Environ un signe sur quatre est une cible ;
+un code sur la feuille recrée le même test. Imprimé : instructions avec ligne d'exemple, page de test dans la
+grille des vrais tests de concentration en magenta, feuille de solutions avec cases – « Évaluer le test de
+concentration » lit ce PDF comme test personnel. Chaque signe doit être une seule tache, centrée dans le champ
+(l'outil caméra trouve les colonnes par le centre des signes). Vérification : `scripts/konztest-generator-pruefen.mjs`
+(aussi la nuit dans le banc d'essai).
 
 ### Évaluer la feuille de réponses
 

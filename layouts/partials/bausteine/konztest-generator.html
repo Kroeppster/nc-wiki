@@ -1,0 +1,64 @@
+{{- /*
+  ============================================================================
+  KONZTEST-GENERATOR (Alpha)  -  ```baustein konztest-generator```
+  ============================================================================
+  Wuerfelt einen Konzentrationstest (Untertest «Konzentriertes und
+  sorgfaeltiges Arbeiten»): eine Zeichenfamilie, eine Regel («Markieren Sie
+  jede ...»), bis zu 40 Zeilen zu 40 Zeichen. Am Bildschirm Zeichen antippen
+  (durchstreichen), mit Uhr; gezaehlt wird wie im Test: richtig markiert
+  minus falsch markiert minus ausgelassene Ziele vor dem letzten markierten
+  Zeichen. Gedruckt: Anleitung mit Beispielzeile, Testseite, Loesungsblatt.
+
+  DIE ZEICHEN sind eigene Familien (Fahnen, Saeulen, Waagen, Treppen) und
+  bewusst KEINE des privaten Formatierungstools - Liste im Skript
+  assets/js/bausteine/konztest-generator.js. Die Testseite steht im Raster
+  der echten Konztests, in Blindfarbe (Magenta); ein Code auf dem Blatt
+  erzeugt denselben Test wieder.
+
+  Pruefung: scripts/konztest-generator-pruefen.mjs.
+  KEINE LEERZEILEN IN DER AUSGABE (Goldmark beendet den HTML-Block sonst).
+  ============================================================================
+*/ -}}
+{{- partial "bausteine/ems-heft.html" . }}
+<div class="fg kg" id="kg-wurzel" data-pagefind-ignore>
+<div class="fg-start" id="kg-start">
+<p class="note">{{ i18n "kg_beta" }}</p>
+<p class="fg-intro">{{ i18n "kg_intro" }}</p>
+<div class="fg-regler">
+<label>{{ i18n "kg_familie" }} <select id="kg-familie">
+<option value="">{{ i18n "kg_familie_zufall" }}</option>
+<option value="fahne">{{ i18n "kg_familie_fahne" }}</option>
+<option value="saeule">{{ i18n "kg_familie_saeule" }}</option>
+<option value="waage">{{ i18n "kg_familie_waage" }}</option>
+<option value="treppe">{{ i18n "kg_familie_treppe" }}</option>
+</select></label>
+<label>{{ i18n "kg_zeilen" }} <input type="number" id="kg-zeilen" min="1" max="40" value="40"></label>
+<label>{{ i18n "rg_zeit" }} <input type="number" id="kg-zeit" min="0" max="60" value="8"> {{ i18n "fg_minuten" }}</label>
+</div>
+<div class="fg-knoepfe">
+<button type="button" class="btn btn-primary" id="kg-los">{{ i18n "kg_starten" }}</button>
+<button type="button" class="btn btn-ghost" id="kg-drucken">{{ i18n "fg_drucken" }}</button>
+</div>
+<p class="fg-hinweis">{{ i18n "kg_drucken_hinweis" }}</p>
+</div>
+<div class="fg-phase" id="kg-phase" hidden>
+<div class="fg-kopf"><h3 id="kg-phase-titel" tabindex="-1">{{ i18n "kg_titel" }}</h3><p class="fg-uhr" id="kg-uhr">--:--</p></div>
+<p class="kg-regel" id="kg-regel"></p>
+<div class="kg-beispiel-zeile"><span>{{ i18n "kg_beispiel" }}</span> <span id="kg-beispiel-bild"></span></div>
+<p class="fg-hinweis">{{ i18n "kg_bedienung" }} <span id="kg-code-anzeige"></span></p>
+<div class="kg-feld" id="kg-feld"></div>
+<button type="button" class="btn btn-primary" id="kg-fertig">{{ i18n "fg_auswerten" }}</button>
+</div>
+<div class="fg-phase" id="kg-ergebnis" hidden>
+<div class="fg-kopf"><h3 id="kg-ergebnis-titel" tabindex="-1">{{ i18n "fg_phase_ergebnis" }}</h3><p class="fg-punkte" id="kg-punkte"></p></div>
+<p id="kg-zaehlung"></p>
+<p class="fg-hinweis">{{ i18n "kg_legende" }}</p>
+<div class="kg-feld" id="kg-loesung"></div>
+<div class="fg-knoepfe">
+<button type="button" class="btn btn-primary" id="kg-nochmal">{{ i18n "fg_nochmal" }}</button>
+<button type="button" class="btn btn-ghost" id="kg-drucken-dieses">{{ i18n "fg_drucken_dieses" }}</button>
+</div>
+</div>
+</div>
+{{- $js := resources.Get "js/bausteine/konztest-generator.js" | resources.ExecuteAsTemplate (printf "js/bausteine/konztest-generator.%s.js" .Site.Language.Lang) . | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

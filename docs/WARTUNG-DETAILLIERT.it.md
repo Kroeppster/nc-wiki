@@ -948,7 +948,7 @@ lettere nel baricentro, logo misurato come figura).
 `content/de/alpha/` è il banco di lavoro per le nuove funzioni: protetta da password, non
 collegata da nessuna parte, nelle tre lingue (`content/de|fr|it/alpha/`). Una sezione per funzione, che dice cosa
 valutare. Una volta approvata, il blocco passa sulla pagina vera.
-Attualmente: solo il generatore «Oggetti nello spazio». Le funzioni approvate spariscono da qui; le loro verifiche girano sulla pagina vera (strumenti di valutazione e laboratorio fotocamera su «Simulazioni del test», generatore di esercizi su «Figure e fatti»).
+Attualmente: i generatori «Oggetti nello spazio» e test di concentrazione. Le funzioni approvate spariscono da qui; le loro verifiche girano sulla pagina vera (strumenti di valutazione e laboratorio fotocamera su «Simulazioni del test», generatore di esercizi su «Figure e fatti»).
 
 **Generatore Oggetti nello spazio** (blocco `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
 script `assets/js/bausteine/raum-generator.js`, leggere l'intestazione): genera esercizi con un cubo di
@@ -961,6 +961,16 @@ uno shader WebGL proprio, senza libreria 3D. Le frecce sono definite come nelle 
 quaderno (→ la faccia sinistra viene davanti, ← la destra, ↓ quella in alto, ↑ quella in basso); per
 esercizio una sola risposta porta alla vista di destra, al massimo una risposta si annulla (→ ← ecc.).
 Verifica: `scripts/raum-generator-pruefen.mjs`.
+
+**Generatore di test di concentrazione** (blocco `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
+script `assets/js/bausteine/konztest-generator.js`): genera un test di concentrazione da una famiglia di simboli e
+una regola (`FAMILIEN` nello script: bandiere, colonne, bilance, scale, due o tre regole ciascuna; testi delle
+regole `kg_regel_…` in `i18n`). **Volutamente nessun simbolo dello strumento di impaginazione privato** – nuove
+famiglie solo se lì non esistono. Circa un simbolo su quattro è un obiettivo; un codice sul foglio ricrea lo stesso
+test. Stampato: istruzioni con riga d'esempio, pagina del test nella griglia dei veri test di concentrazione in
+magenta, foglio delle soluzioni con caselle – «Valutare il test di concentrazione» legge questo PDF come test
+personale. Ogni simbolo deve essere una sola macchia, centrata nel campo (lo strumento fotocamera trova le colonne
+dal centro dei simboli). Verifica: `scripts/konztest-generator-pruefen.mjs` (anche di notte nel banco di prova).
 
 ### Valutare il foglio delle risposte
 

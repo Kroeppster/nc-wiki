@@ -2220,3 +2220,21 @@ body.pm-aktiv{overflow:hidden;}
 .rg-druck-aufgabe .rg-nr{align-self:start;}
 .rg-druck-aufgabe img{width:170pt;height:170pt;}
 .rg-druck-optionen{font-size:11pt;line-height:1.45;}
+/* Konztest-Generator (layouts/partials/bausteine/konztest-generator.html) */
+.kg-regel{font-weight:700;margin:var(--space-3) 0;}
+.kg-beispiel-zeile{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-3);}
+.kg-beispiel{width:300px;max-width:100%;height:auto;color:var(--color-ink);}
+.kg-feld{overflow-x:auto;margin:var(--space-4) 0;border:1px solid var(--color-line);border-radius:var(--radius-md,8px);padding:var(--space-2);background:var(--color-paper);}
+.kg-raster{display:block;color:var(--color-ink);}
+.kg-raster .kg-z{cursor:pointer;}
+.kg-raster .kg-z:hover rect{fill:var(--color-line);}
+.kg-raster .kg-zn{font-size:10px;fill:var(--color-ink-faint);}
+.kg-raster .kg-strich{stroke:var(--color-ink);stroke-width:2.2;stroke-linecap:round;}
+.kg-raster .kg-ok{color:var(--ab-richtig,#0f6b2e);} .kg-raster .kg-ok .kg-strich{stroke:var(--ab-richtig,#0f6b2e);}
+.kg-raster .kg-falsch{color:var(--ab-falsch,#a31919);} .kg-raster .kg-falsch .kg-strich{stroke:var(--ab-falsch,#a31919);}
+.kg-raster .kg-aus{color:#1f5fbf;} .kg-raster .kg-aus rect{fill:rgba(31,95,191,.15);}
+.kg-raster .kg-ziel rect{fill:rgba(128,128,128,.2);}
+.ems-seite .kg-blatt{position:absolute;left:0;top:0;width:595.28pt;height:841pt;}
+.ems-seite .kg-beispiel{width:300pt;height:25pt;margin-top:4pt;color:#ec008c;}
+.ems-seite .kg-druck-beispiel{margin-top:10pt;}
+.ems-seite .kg-druck-code{margin-top:6pt;font-size:8pt;}

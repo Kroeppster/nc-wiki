@@ -17,6 +17,8 @@
 #                                        über den Rand, fehlt ein Bild?
 #   - scripts/fakten-generator-pruefen.mjs, fakten-generator-sprachen-pruefen.mjs,
 #     scripts/figuren-generator-pruefen.mjs   die Lern-Generatoren, viele Sets
+#   - scripts/konztest-generator-pruefen.mjs   Konztest-Generator (Alpha), auch
+#     gelesen von «Konztest auswerten»
 #   - scripts/antwortbogen-pruefen.mjs   «Antwortbogen auswerten» mit Testbildern
 #   - scripts/konztest-pruefen.mjs       «Konztest auswerten» mit Testbildern
 #
@@ -126,6 +128,11 @@ jobs:
           node scripts/fakten-generator-pruefen.mjs "$RUNNER_TEMP/fakten.pdf"
           node scripts/fakten-generator-sprachen-pruefen.mjs
           node scripts/figuren-generator-pruefen.mjs
+
+      # Konztest-Generator (Alpha): Zeichen, Regeln, Zaehlung, Druck in drei
+      # Sprachen, und das gedruckte PDF muss «Konztest auswerten» lesen koennen.
+      - name: Concentration test generator
+        run: node scripts/konztest-generator-pruefen.mjs
 
       - name: Answer sheet evaluation (test images)
         run: |

@@ -941,7 +941,7 @@ Buchstaben im Schwerpunkt, Logo als Figur mitgemessen).
 
 `content/de/alpha/` ist die Werkbank für neue Funktionen: passwortgeschützt, nirgends
 verlinkt, in allen drei Sprachen (`content/de|fr|it/alpha/`). Pro Funktion ein Abschnitt, der sagt, was zu beurteilen ist.
-Aktuell dort: nur der Generator für «Objekte im Raum». Freigegebene Funktionen verschwinden von hier; ihre Prüfungen laufen auf der echten Seite (Auswertungs-Tools und Kamera-Labor auf «Testsimulationen», Lern-Generator auf «Figuren & Fakten lernen»).
+Aktuell dort: die Generatoren für «Objekte im Raum» und den Konzentrationstest. Freigegebene Funktionen verschwinden von hier; ihre Prüfungen laufen auf der echten Seite (Auswertungs-Tools und Kamera-Labor auf «Testsimulationen», Lern-Generator auf «Figuren & Fakten lernen»).
 
 **Objekte-im-Raum-Generator** (Baustein `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
 Skript `assets/js/bausteine/raum-generator.js`, Kommentarkopf lesen): würfelt Aufgaben mit einem
@@ -957,6 +957,17 @@ je Aufgabe führt genau eine Antwort zur rechten Ansicht, höchstens eine Antwor
 (→ ← usw.). Prüfung: `scripts/raum-generator-pruefen.mjs` (Richtung der Pfeile an einer Testkugel,
 360 Aufgaben auf genau eine Lösung, jede Stufe, alle Bauarten, keine gleich aussehende Antwort, Bedienung und Druck in DE/FR/IT).
 Ist sie freigegeben, wandert der Baustein auf die echte Seite.
+
+**Konztest-Generator** (Baustein `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
+Skript `assets/js/bausteine/konztest-generator.js`): würfelt einen Konzentrationstest aus einer
+Zeichenfamilie und einer Regel (`FAMILIEN` im Skript: Fahnen, Säulen, Waagen, Treppen, je zwei bis drei
+Regeln; Regeltexte `kg_regel_…` in `i18n`). **Bewusst keine Zeichen des privaten Formatierungstools** –
+neue Familien nur, wenn es sie dort nicht gibt. Etwa jedes vierte Zeichen ist ein Ziel; ein Code auf dem
+Blatt erzeugt denselben Test wieder. Gedruckt: Anleitung mit Beispielzeile, Testseite im Raster der echten
+Konztests in Magenta, Lösungsblatt mit Kästchen – dieses PDF liest «Konzentrationstest auswerten» als
+eigenen Konztest. Jedes Zeichen muss ein zusammenhängender Fleck sein, mittig im Feld (das Kameratool
+findet die Spalten über die Mitte der Zeichen). Prüfung: `scripts/konztest-generator-pruefen.mjs`
+(auch nachts im Prüfstand).
 
 ### Antwortbogen auswerten
 
