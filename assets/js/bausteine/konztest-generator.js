@@ -171,7 +171,9 @@
   // Code ergibt immer denselben Test.
   var SPALTEN = 40;
   function erzeugen(code, familie, zeilen){
-    var z = zufall(code), name = familie && FAMILIEN[familie] ? familie : NAMEN[Math.floor(z() * NAMEN.length)];
+    // Die Zufallszahl fuer die Familie wird immer gezogen - so ergibt derselbe
+    // Startwert denselben Test, ob die Familie gewaehlt oder gewuerfelt ist.
+    var z = zufall(code), gewuerfelt = NAMEN[Math.floor(z() * NAMEN.length)], name = familie && FAMILIEN[familie] ? familie : gewuerfelt;
     var f = FAMILIEN[name], alle = f.zeichen(), regel = f.regeln[Math.floor(z() * f.regeln.length)];
     alle.forEach(function(s, i){ s.id = i; s.ziel = regel.ziel(s.e); });
     var ziele = alle.filter(function(s){ return s.ziel; }), andere = alle.filter(function(s){ return !s.ziel; });
@@ -259,9 +261,14 @@
       anzeige.textContent = m + ':' + (s < 10 ? '0' : '') + s; if (r <= 0){ clearInterval(laufend); fertig(); } }
     zeig(); laufend = setInterval(zeig, 250);
   }
+  // Der Code auf dem Blatt = Startwert * 10 + Nummer der Familie (1-5): Wer
+  // ihn wieder eingibt, bekommt genau denselben Test (bei gleicher Zeilenzahl).
   function neuerTest(){
-    var code = (window.NCWikiKonztestStart || (1 + Math.floor(Math.random() * 999999))) >>> 0;
-    test = erzeugen(code, el('kg-familie').value, minutenFeld('kg-zeilen', 40));
+    var roh = String(el('kg-code-ein').value || '').replace(/\D/g, ''), fam = el('kg-familie').value, start;
+    if (roh.length >= 2 && NAMEN[+roh.slice(-1) - 1]){ start = +roh.slice(0, -1); fam = NAMEN[+roh.slice(-1) - 1]; }
+    else start = (window.NCWikiKonztestStart || (1 + Math.floor(Math.random() * 99999))) >>> 0;
+    test = erzeugen(start, fam, minutenFeld('kg-zeilen', 40));
+    test.code = start * 10 + NAMEN.indexOf(test.familie) + 1;
     markiert = [];
     debug.test = test;
   }

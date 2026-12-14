@@ -104,6 +104,17 @@ for (const [lang, vorsatz, wort] of [['de', '', 'Markieren Sie'], ['fr', '/fr', 
   pruef(`${lang}: Testseite 1600 Zeichen in Magenta`, d.zeichen === 1600 && /236, 0, 140|ec008c/i.test(d.farbe), d.zeichen + ' ' + d.farbe);
   pruef(`${lang}: Loesungsblatt 1600 Kaestchen, Ziele schwarz`, d.kaestchen === 1600 && d.schwarz === d.ziele, d.kaestchen + ' / ' + d.schwarz + ' von ' + d.ziele);
   if (lang !== 'de') pruef(`${lang}: keine deutschen Reste im Druck`, !/Markieren|Arbeiten Sie|Zeichen|Lösungen|Bearbeitungszeit/.test(d.text), d.text.slice(0, 200));
+  // Code wieder eingeben: genau derselbe Test (auch die Familie)
+  if (lang === 'de'){
+    const vorher = await p.evaluate(() => { const t = window.NCWikiKonztestGenDebug.test; return { code: t.code, raster: JSON.stringify(t.raster), regel: t.regel }; });
+    await p.click('#kg-nochmal');
+    await p.selectOption('#kg-familie', '');
+    await p.evaluate(() => { window.NCWikiKonztestStart = 0; });
+    await p.fill('#kg-code-ein', String(vorher.code));
+    await p.click('#kg-los'); await p.waitForSelector('#kg-phase:not([hidden])');
+    const nachher = await p.evaluate(() => { const t = window.NCWikiKonztestGenDebug.test; return { code: t.code, raster: JSON.stringify(t.raster), regel: t.regel }; });
+    pruef('Code wieder eingegeben: derselbe Test', nachher.code === vorher.code && nachher.raster === vorher.raster && nachher.regel === vorher.regel, vorher.code + ' / ' + nachher.code);
+  }
   pruef(`${lang}: keine JS-Fehler`, js.length === 0, js.join(' | '));
   await ctx.close();
 }
