@@ -44,7 +44,7 @@
   // SVG-Zeichnung im Feld 100 x 100 (Farbe: currentColor) und hat
   // Eigenschaften, auf die allein die Regeln schauen. Jedes Zeichen ist EIN
   // zusammenhaengender Fleck (wichtig fuer das Kameratool).
-  var S = 8;   // Strichstaerke
+  var S = 12;   // Strichstaerke (duenner zerfallen Mast und Balken im Foto)
   function linie(x1, y1, x2, y2, b){ return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="currentColor" stroke-width="' + (b || S) + '" stroke-linecap="square"/>'; }
   function flaeche(p){ return '<polygon points="' + p.join(' ') + '" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'; }
   function rechteck(x, y, w, h, voll){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + (voll ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="' + (voll ? 2 : S) + '"/>'; }
@@ -76,7 +76,7 @@
       zeichen: function(){
         var z = [];
         for (var a = 1; a <= 3; a++) for (var b = 1; b <= 3; b++) for (var c = 1; c <= 3; c++){
-          var h = [a, b, c], svg = linie(6, 92, 94, 92, 7);
+          var h = [a, b, c], svg = linie(6, 91, 94, 91, 10);
           h.forEach(function(n, i){ var hh = n * 26; svg += rechteck(12 + i * 28, 92 - hh, 20, hh, true); });
           z.push({ e: { h: h }, svg: svg });
         }
@@ -96,7 +96,7 @@
         [-1, 0, 1].forEach(function(neig){ for (var l = 1; l <= 3; l++) for (var r = 1; r <= 3; r++){
           // neig -1: linke Seite unten, 1: rechte; Drehpunkt (50, 62), halbe Laenge 42
           var xl = 8, xr = 92, yl = 62 - neig * 12, yr = 62 + neig * 12;   // y nach unten
-          var svg = flaeche(['50,62', '38,94', '62,94']) + linie(xl, yl, xr, yr, 7);
+          var svg = flaeche(['50,62', '38,94', '62,94']) + linie(xl, yl, xr, yr, 10);
           // Gewichte mit sichtbarer Luecke, damit man sie zaehlen kann
           // (das unterste liegt auf dem Balken: Hoehe des Balkens unter seiner Mitte)
           var bl = yl + (yr - yl) * 8 / 84 - 3.5, br = yl + (yr - yl) * 76 / 84 - 3.5;
