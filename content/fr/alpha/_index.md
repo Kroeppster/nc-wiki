@@ -25,8 +25,8 @@ images sont créées directement dans le navigateur, chaque jeu est nouveau. Des
 objets réels (marteau, chaise, tasse, clé, champignon, locomotive, avion,
 cactus, clé plate), des blocs de construction, des cubes à lettres et des
 billes de métal, ainsi que des formes libres (tube, cristal à pointes, anneaux
-entrelacés, molécule, blocs, éclaboussure) – en gris comme dans le cahier ou
-en chrome, laiton, bois, pierre et laque de couleur. Trois niveaux : « facile »
+entrelacés, molécule, blocs, éclaboussure) – tout en niveaux de gris comme
+dans le cahier, mais avec des surfaces variées : chrome, métal mat, bois, pierre, laque. Trois niveaux : « facile »
 avec des formes bien reconnaissables et des mauvaises réponses simples,
 « difficile » avec des mauvaises réponses proches de la bonne. À
 l'écran avec chronomètre et évaluation, imprimé comme une série d'exercices

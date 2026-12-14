@@ -16,7 +16,7 @@
  *   3. BEDIENUNG in DE/FR/IT: Set erzeugen, Bilder da, Antworten waehlen,
  *      Auswertung zaehlt richtig, Druck baut Heft + Antwortbogen + Loesungen.
  *   4. STUFEN UND BAUARTEN: leicht/mittel/schwer erzeugen je ein Set; alle
- *      alle zehn Bauarten kommen vor, «schwer» nie eine Antwort, die sich
+ *      alle zehn Bauarten kommen vor, Bilder ohne Farbe, «schwer» nie eine Antwort, die sich
  *      aufhebt; jede falsche Antwort sieht am Objekt nachgerechnet sichtbar
  *      anders aus als die richtige (keine Symmetrie-Doppeldeutigkeit).
  *   5. Keine JavaScript-Fehler.
@@ -139,6 +139,20 @@ console.log('\n=== Stufen, Bauarten, keine gleich aussehenden Antworten ===');
     }
     pruef(`${stufe}: 72 Aufgaben, je genau eine Loesung, keine gleich aussehende Antwort`, fehler.length === 0, fehler.slice(0, 5).join(' | '));
   }
+  // Keine Farben: wie im Testheft nur Graustufen (Dezember 2026). Die Bilder des
+  // letzten Sets Pixel fuer Pixel: R, G und B duerfen kaum voneinander abweichen.
+  const bunt = await p.evaluate(async () => {
+    let max = 0;
+    for (const a of window.NCWikiRaumDebug.set) for (const src of [a.vorher, a.nachher]){
+      const img = new Image(); img.src = src; await img.decode();
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data;
+      for (let i = 0; i < d.length; i += 4) max = Math.max(max, Math.abs(d[i]-d[i+1]), Math.abs(d[i+1]-d[i+2]), Math.abs(d[i]-d[i+2]));
+    }
+    return max;
+  });
+  pruef('Bilder ohne Farbe (nur Graustufen wie im Heft)', bunt <= 10, 'groesste Farbabweichung ' + bunt);
   pruef('alle zehn Bauarten kommen vor', ['gegenstand', 'bauwerk', 'buchstaben', 'kugeln', 'schlauch', 'kristall', 'ringe', 'molekuel', 'kloetze', 'spritzer'].every(a => arten[a] > 0), JSON.stringify(arten));
   pruef('keine JS-Fehler', js.length === 0, js.join(' | '));
   await ctx.close();

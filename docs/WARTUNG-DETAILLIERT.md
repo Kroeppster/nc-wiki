@@ -948,7 +948,7 @@ Skript `assets/js/bausteine/raum-generator.js`, Kommentarkopf lesen): würfelt A
 Glaswürfel und einem Objekt aus zehn Bauarten in drei Stufen: echte Gegenstände (`GEGENSTAENDE`: einmal aus
 Grundformen modelliert, je Aufgabe leicht abgewandelt und zufällig gedreht), Bauklötze, Buchstabenklötze,
 Metallkugeln und frei geformte Objekte (Schlauch, Kristall, Ringe, Molekül, Klötze, Spritzer); Materialien
-grau wie im Heft, Chrom, Messing, Holz, Lack, Stein (Nummern im Kommentar bei `GRAU`) (`STUFEN` im Skript: welche Bauarten, wie nahe die falschen Antworten liegen).
+nur in Graustufen wie im Heft (Grau, Chrom, mattes Metall, Holz, Lack, Stein; Prüfung: keine Farbe im Bild) (Nummern im Kommentar bei `GRAU`) (`STUFEN` im Skript: welche Bauarten, wie nahe die falschen Antworten liegen).
 Eine Ähnlichkeitsprüfung rechnet jedes Objekt nach und verwirft falsche Antworten, die wegen
 Symmetrie gleich aussähen wie die richtige. Die Bilder zeichnet ein
 eigener WebGL-Shader im Browser, ohne 3D-Bibliothek. Die Pfeile sind wie in der Anleitung des

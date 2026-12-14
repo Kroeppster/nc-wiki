@@ -23,8 +23,8 @@ Pfeilfolgen, genau eine richtig. Die Bilder entstehen direkt im Browser, jedes
 Set ist neu. Echte Gegenstände (Hammer, Stuhl, Tasse, Schlüssel, Pilz, Lok,
 Flugzeug, Kaktus, Schraubenschlüssel), Bauklötze, Buchstabenklötze und
 Metallkugeln, dazu frei geformte Objekte (Schlauch, Kristall mit Stacheln,
-verschlungene Ringe, Molekül, Klötze, Spritzer) – grau wie im Heft oder aus
-Chrom, Messing, Holz, Stein und farbigem Lack. Drei Stufen: «leicht» mit
+verschlungene Ringe, Molekül, Klötze, Spritzer) – alles in Graustufen wie im
+Heft, aber mit verschiedenen Oberflächen: Chrom, mattes Metall, Holz, Stein, Lack. Drei Stufen: «leicht» mit
 auffälligen Formen und einfachen falschen Antworten, «schwer» mit falschen
 Antworten, die nahe bei der richtigen liegen. Am Bildschirm mit Uhr und Auswertung, gedruckt wie eine
 Übungsserie mit Antwortbogen und Lösungen.

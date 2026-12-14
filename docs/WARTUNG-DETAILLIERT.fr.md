@@ -972,8 +972,8 @@ Actuellement : seulement le générateur « Objets dans l'espace ». Les fonctio
 script `assets/js/bausteine/raum-generator.js`, lire l'en-tête) : génère des exercices avec un cube de
 verre et un objet parmi dix types sur trois niveaux : objets réels (`GEGENSTAENDE` : modélisés une fois
 à partir de formes de base, légèrement variés et tournés au hasard), blocs de construction, cubes à lettres,
-billes de métal et formes libres (tube, cristal, anneaux, molécule, blocs, éclaboussure) ; matériaux gris
-comme dans le cahier, chrome, laiton, bois, laque, pierre (numéros dans le commentaire de `GRAU`) (`STUFEN` dans le script). Un contrôle de ressemblance recalcule chaque
+billes de métal et formes libres (tube, cristal, anneaux, molécule, blocs, éclaboussure) ; matériaux uniquement
+en niveaux de gris comme dans le cahier (gris, chrome, métal mat, bois, laque, pierre ; vérification : aucune couleur dans l'image) (numéros dans le commentaire de `GRAU`) (`STUFEN` dans le script). Un contrôle de ressemblance recalcule chaque
 objet et écarte les mauvaises réponses qui, par symétrie, sembleraient identiques à la bonne. Les images sont dessinées dans le
 navigateur par un shader WebGL maison, sans bibliothèque 3D. Les flèches sont définies comme dans les
 instructions du cahier (→ la face gauche vient devant, ← la droite, ↓ celle du haut, ↑ celle du bas) ;

@@ -24,8 +24,8 @@ immagini vengono create direttamente nel browser, ogni gruppo è nuovo. Oggetti
 reali (martello, sedia, tazza, chiave, fungo, locomotiva, aereo, cactus,
 chiave inglese), blocchi da costruzione, cubi con lettere e sfere di metallo,
 oltre a forme libere (tubo, cristallo con punte, anelli intrecciati, molecola,
-blocchi, schizzo) – in grigio come nel quaderno o in cromo, ottone, legno,
-pietra e lacca colorata. Tre livelli: «facile» con forme ben riconoscibili e
+blocchi, schizzo) – tutto in scala di grigi come nel
+quaderno, ma con superfici diverse: cromo, metallo opaco, legno, pietra, lacca. Tre livelli: «facile» con forme ben riconoscibili e
 risposte sbagliate semplici, «difficile» con risposte sbagliate vicine a
 quella giusta. Sullo
 schermo con cronometro e valutazione, stampato come una serie di esercizi con

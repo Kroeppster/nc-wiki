@@ -954,8 +954,8 @@ Attualmente: solo il generatore «Oggetti nello spazio». Le funzioni approvate 
 script `assets/js/bausteine/raum-generator.js`, leggere l'intestazione): genera esercizi con un cubo di
 vetro e un oggetto fra dieci tipi su tre livelli: oggetti reali (`GEGENSTAENDE`: modellati una volta
 da forme di base, leggermente variati e ruotati a caso), blocchi da costruzione, cubi con lettere,
-sfere di metallo e forme libere (tubo, cristallo, anelli, molecola, blocchi, schizzo); materiali grigio
-come nel quaderno, cromo, ottone, legno, lacca, pietra (numeri nel commento di `GRAU`) (`STUFEN` nello script). Un controllo di somiglianza ricalcola ogni oggetto e
+sfere di metallo e forme libere (tubo, cristallo, anelli, molecola, blocchi, schizzo); materiali solo
+in scala di grigi come nel quaderno (grigio, cromo, metallo opaco, legno, lacca, pietra; verifica: nessun colore nell'immagine) (numeri nel commento di `GRAU`) (`STUFEN` nello script). Un controllo di somiglianza ricalcola ogni oggetto e
 scarta le risposte sbagliate che, per simmetria, sembrerebbero uguali a quella giusta. Le immagini sono disegnate nel browser da
 uno shader WebGL proprio, senza libreria 3D. Le frecce sono definite come nelle istruzioni del
 quaderno (→ la faccia sinistra viene davanti, ← la destra, ↓ quella in alto, ↑ quella in basso); per

@@ -66,8 +66,9 @@
   //   zylinder Zylinder: Mitte c, Drehung m (Achse = lokales y), Radius r, halbe Hoehe h
   // Jedes Teil hat ein Material «mat» (siehe MATERIAL unten).
   var MAX_KAPSELN = 28, MAX_KUGELN = 14, MAX_KLOETZE = 8, MAX_RINGE = 4, MAX_ZYL = 8;
-  // Materialien (Nummern wie im Shader): 0 Grau wie im Heft, 1 Chrom,
-  // 2 Holz, 3-6 Lack rot/blau/gelb/gruen, 7 Stein, 8 Messing,
+  // Materialien (Nummern wie im Shader), alles in Graustufen wie im Heft:
+  // 0 Grau wie im Heft, 1 Chrom, 2 Holz, 3-6 Lack fast schwarz/dunkel/hell/weiss,
+  // 7 Stein, 8 mattes Metall,
   // 9 Buchstabenklotz (Holz mit farbigen Buchstaben auf jeder Seite; nur Kloetze)
   var GRAU = 0, CHROM = 1, HOLZ = 2, STEIN = 7, MESSING = 8, BUCHSTABE = 9;
   // Buchstaben 5x7 (oben nach unten), nur solche, die gespiegelt anders aussehen
@@ -351,7 +352,10 @@
     o.kloetze.forEach(function(k){ max = Math.max(max, weit(k.c, Math.hypot(k.h[0], k.h[1], k.h[2]) + 0.02)); });
     o.ringe.forEach(function(k){ max = Math.max(max, weit(k.c, k.R + k.r)); });
     o.zylinder.forEach(function(k){ max = Math.max(max, weit(k.c, Math.hypot(k.r, k.h) + 0.01)); });
-    var f = Math.min(1.15, 0.92 / max);
+    // Jede Bauart fuellt die Kugel ganz aus (frueher bei 1.15 gedeckelt: kleine
+    // Bauwerke und Buchstabenkloetze blieben winzig). Radius 0.92 passt bei jeder
+    // Drehung in den Wuerfel [-1, 1].
+    var f = Math.min(3, 0.92 / max);
     function sk(p){ return p.map(function(v){ return v * f; }); }
     o.kapseln.forEach(function(k){ k.a = sk(k.a); k.b = sk(k.b); k.r1 *= f; k.r2 *= f; });
     o.kugeln.forEach(function(k){ k.c = sk(k.c); k.r *= f; });
@@ -484,11 +488,11 @@
     '  c = mix(c, vec3(0.95), smoothstep(0.35, 0.8, y));',
     '  c += vec3(0.9) * smoothstep(0.93, 0.99, abs(dot(normalize(r.xz + 0.0001), vec2(0.8, 0.6)))) * smoothstep(-0.1, 0.25, y) * (1.0 - smoothstep(0.5, 0.7, y));',
     '  return clamp(c, 0.0, 1.0); }',
-    'vec3 lackfarbe(float m){ return m < 3.5 ? vec3(0.80,0.13,0.10) : m < 4.5 ? vec3(0.13,0.32,0.78) : m < 5.5 ? vec3(0.96,0.74,0.10) : vec3(0.14,0.56,0.26); }',
+    'vec3 lackfarbe(float m){ return vec3(m < 3.5 ? 0.26 : m < 4.5 ? 0.44 : m < 5.5 ? 0.62 : 0.86); }',
     glyphGlsl(),
     'float bit(vec2 g, float k){ float v = k < 20.0 ? g.x : g.y; float j = k < 20.0 ? k : k - 20.0; return mod(floor(v / exp2(j) + 0.001), 2.0); }',
     'vec3 holz(vec3 po){ float s = po.x*2.5 + 1.6*rauschen(po*vec3(3.0, 3.0, 0.6)); float w = fract(s*6.0 + 0.4*rauschen(po*12.0));',
-    '  return mix(vec3(0.82,0.64,0.42), vec3(0.60,0.41,0.23), smoothstep(0.55, 0.95, w)) * (0.92 + 0.08*rauschen(po*40.0)); }',
+    '  return mix(vec3(0.80), vec3(0.56), smoothstep(0.55, 0.95, w)) * (0.92 + 0.08*rauschen(po*40.0)); }',
     'void main(){',
     '  vec3 ro = vec3(1.7, 1.45, 5.9); vec3 ziel = vec3(0.0, -0.05, 0.0);',
     '  vec3 f = normalize(ziel - ro), r = normalize(cross(f, vec3(0,1,0))), u = cross(r, f);',
@@ -513,12 +517,12 @@
     '      if (m < 0.5){',   // Grau wie im Heft
     '        innen = vec3(clamp(0.05 + 0.35*dif*ao + (0.15 + 0.6*env)*(0.55+0.45*fres)*ao + 0.8*spec, 0.0, 1.0));',
     '      } else if (m < 1.5 || (m > 7.5 && m < 8.5)){',   // Chrom, Messing
-    '        vec3 tint = m < 1.5 ? vec3(0.92, 0.94, 0.97) : vec3(0.95, 0.74, 0.36);',
+    '        vec3 tint = vec3(m < 1.5 ? 0.95 : 0.70);',
     '        vec3 sp = umgebung(rf) * mix(tint, vec3(1.0), fres*0.6);',
     '        innen = (0.06 + 0.88*sp) * mix(0.55, 1.0, ao) + vec3(1.2*pow(max(dot(rf, L), 0.0), 90.0));',
     '      } else if (m > 6.5 && m < 7.5){',   // Stein
     '        float g = 0.55 + 0.25*rauschen(po*9.0) + 0.12*rauschen(po*31.0) - 0.15*smoothstep(0.7, 0.9, rauschen(po*17.0));',
-    '        vec3 b = vec3(0.78, 0.75, 0.70) * g;',
+    '        vec3 b = vec3(0.76) * g;',
     '        innen = b * (0.30 + 0.70*dif) * ao + 0.06*env;',
     '      } else {',   // Holz, Lack, Buchstabenklotz
     '        vec3 b; float glanz;',
@@ -529,17 +533,17 @@
     '          if (a.x > a.y && a.x > a.z){ fl = vec2(-sign(q.x)*q.z, q.y) / hh.x; seite = q.x > 0.0 ? 0.0 : 1.0; }',
     '          else if (a.y > a.z){ fl = vec2(q.x, -sign(q.y)*q.z) / hh.y; seite = q.y > 0.0 ? 2.0 : 3.0; }',
     '          else { fl = vec2(sign(q.z)*q.x, q.y) / hh.z; seite = q.z > 0.0 ? 4.0 : 5.0; }',
-    '          b = mix(holz(q * 0.5 + sz.z), vec3(0.86, 0.72, 0.52), 0.55);',
+    '          b = mix(holz(q * 0.5 + sz.z), vec3(0.88), 0.55);',
     '          float g = mod(buch + seite*7.0, 10.0), farbe = 3.0 + mod(buch + seite, 4.0);',
     '          vec2 zelle = floor((fl + vec2(0.6, 0.78)) / vec2(0.24, 0.2229));',
     '          float an = 0.0; if (zelle.x >= 0.0 && zelle.x < 5.0 && zelle.y >= 0.0 && zelle.y < 7.0) an = bit(glyphe(g), (6.0 - zelle.y)*5.0 + zelle.x);',
     '          float rand = step(0.84, max(abs(fl.x), abs(fl.y))) * step(max(abs(fl.x), abs(fl.y)), 0.93);',
-    '          b = mix(b, lackfarbe(farbe), max(an, rand)); glanz = 0.25;',
+    '          b = mix(b, vec3(farbe < 4.5 ? 0.12 : 0.30), max(an, rand)); glanz = 0.25;',
     '        } else if (m < 2.5){ b = holz(po); glanz = 0.2; }',
     '        else { b = lackfarbe(m); glanz = 1.0; }',
     '        innen = b * (0.28 + 0.72*dif) * ao + glanz*(0.6*spec + 0.25*fres*umgebung(rf)) + 0.05*env;',
     '      }',
-    '      innen = clamp(innen, 0.0, 1.0);',
+    '      innen = vec3(clamp(dot(innen, vec3(0.299, 0.587, 0.114)), 0.0, 1.0));',   // nur Grau wie im Heft
     '    }',
     '    col = mix(innen, vec3(0.78), 0.14);',
     '    col = mix(col, vec3(0.45), smoothstep(0.022, 0.0, kante(vorne)));',
@@ -609,7 +613,7 @@
 
   // Fuer scripts/raum-generator-pruefen.mjs: Rechnung und Zeichner von aussen
   // pruefbar (Richtung der Pfeile an einer Testkugel, genau eine Loesung).
-  var debug = window.NCWikiRaumDebug = { set: [], folge: folge, gleich: gleich, mal: mal, BST: BST, BEWEGUNG: BEWEGUNG, STUFEN: STUFEN, objekt: objekt, unterschied: unterschied, transp: transp,
+  var debug = window.NCWikiRaumDebug = { set: [], folge: folge, gleich: gleich, mal: mal, BST: BST, BEWEGUNG: BEWEGUNG, STUFEN: STUFEN, objekt: objekt, sdfJs: sdfJs, unterschied: unterschied, transp: transp,
     zeichne: function(o, welt){ zeichne = zeichne || zeichner(440); return zeichne(o, welt); } };
 
   // --- Am Bildschirm ------------------------------------------------------------
