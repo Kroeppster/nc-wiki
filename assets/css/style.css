@@ -2233,7 +2233,9 @@ body.pm-aktiv{overflow:hidden;}
 .kg-raster .kg-strich{stroke:var(--color-ink);stroke-width:2.2;stroke-linecap:round;}
 .kg-raster .kg-ok{color:var(--ab-richtig,#0f6b2e);} .kg-raster .kg-ok .kg-strich{stroke:var(--ab-richtig,#0f6b2e);}
 .kg-raster .kg-falsch{color:var(--ab-falsch,#a31919);} .kg-raster .kg-falsch .kg-strich{stroke:var(--ab-falsch,#a31919);}
-.kg-raster .kg-aus{color:#1f5fbf;} .kg-raster .kg-aus rect{fill:rgba(31,95,191,.15);}
+.kg{--ab-richtig:#0f6b2e;--ab-falsch:#a31919;--kg-aus:#1f5fbf;}
+:root[data-theme="dark"] .kg{--ab-richtig:#7fd49a;--ab-falsch:#ff9a8f;--kg-aus:#8db8ff;}
+.kg-raster .kg-aus{color:var(--kg-aus);} .kg-raster .kg-aus rect{fill:rgba(31,95,191,.18);}
 .kg-raster .kg-ziel rect{fill:rgba(128,128,128,.2);}
 .ems-seite .kg-blatt{position:absolute;left:0;top:0;width:595.28pt;height:841pt;}
 .ems-seite .kg-beispiel{width:300pt;height:25pt;margin-top:4pt;color:#ec008c;}
