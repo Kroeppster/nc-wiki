@@ -436,9 +436,9 @@ def bauen(ordner):
     r = subprocess.run([hugo, '--source', projekt, '--destination', os.path.join(ordner, 'public'), '--quiet'],
                        capture_output=True, text=True)
     pruef('hugo baut mit der geaenderten Wortliste fehlerfrei', r.returncode == 0, (r.stderr or r.stdout)[-400:])
-    seite = os.path.join(ordner, 'public', 'alpha', 'index.html')
+    seite = os.path.join(ordner, 'public', 'ems', 'uebungsaufgaben', 'figuren-fakten-lernen', 'index.html')
     html = lies(seite) if os.path.exists(seite) else ''
-    pruef('Alpha-Seite enthaelt die neuen Woerter im Generator', 'Zurbuchen' in html and 'Hebamme' in html and 'Gallensteinen' in html)
+    pruef('Seite «Figuren & Fakten lernen» enthaelt die neuen Woerter im Generator', 'Zurbuchen' in html and 'Hebamme' in html and 'Gallensteinen' in html)
 
 
 def main():

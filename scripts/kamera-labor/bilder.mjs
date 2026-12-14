@@ -45,7 +45,7 @@ async function oeffnen(site, port) {
   const browser = await pw.chromium.launch();
   const p = await (await browser.newContext()).newPage();
   await p.addInitScript(() => { try { localStorage.setItem('alpha-notice-seen', '1'); localStorage.setItem('cookie-consent', 'accepted'); } catch (e) {} });
-  await p.goto(`http://127.0.0.1:${port}/alpha/`, { waitUntil: 'load' });
+  await p.goto(`http://127.0.0.1:${port}/ems/testsimulationen/`, { waitUntil: 'load' });
   return { p, zu: async () => { await browser.close(); server.close(); } };
 }
 

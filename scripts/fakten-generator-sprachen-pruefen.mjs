@@ -62,7 +62,7 @@ for (const sprache of SPRACHEN) {
   const p = await ctx.newPage(); const js = [];
   p.on('pageerror', e => { if (!/PagefindUI/.test(String(e.message))) js.push(String(e.message).slice(0, 110)); });
   await p.addInitScript(() => { window.__gedruckt = 0; window.print = function () { window.__gedruckt++; }; });
-  await p.goto(`http://127.0.0.1:8123/${sprache}/alpha/`, { waitUntil: 'networkidle' });
+  await p.goto(`http://127.0.0.1:8123/${sprache}/ems/uebungsaufgaben/figuren-fakten-lernen/`, { waitUntil: 'networkidle' });
 
   console.log('=== Seite und Lern-Generator ===');
   const start = await p.evaluate(() => ({

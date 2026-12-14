@@ -26,7 +26,7 @@ const jeSerie = process.argv.includes('--je-serie');
 // --stufe leicht|mittel|schwer: die Schwierigkeitsstufe des Generators
 const stufe = (process.argv.find(a => a.startsWith('--stufe=')) || '--stufe=mittel').slice(8);
 const wunsch = Number(process.argv[3] || 54);
-const ADRESSE = (process.env.ADRESSE || 'http://127.0.0.1:8123') + '/alpha/';
+const ADRESSE = (process.env.ADRESSE || 'http://127.0.0.1:8123') + '/ems/uebungsaufgaben/figuren-fakten-lernen/';
 const b = await pw.chromium.launch();
 const c = await b.newContext({ viewport: { width: 1400, height: 1200 }, deviceScaleFactor: 2 });
 await c.addInitScript(() => { try { localStorage.setItem('alpha-notice-seen', '1'); localStorage.setItem('cookie-consent', 'accepted'); } catch (e) {} });

@@ -6,7 +6,7 @@
  *   python3 scripts/antwortbogen-testbilder.py /tmp/ab     # braucht pymupdf pillow numpy
  *   node scripts/antwortbogen-pruefen.mjs /tmp/ab
  *
- * Laedt jedes Testbild in den Baustein auf /alpha/ und vergleicht, was
+ * Laedt jedes Testbild in den Baustein auf der Seite Testsimulationen und vergleicht, was
  * gelesen wurde, mit den Kreuzen, die antwortbogen-testbilder.py gesetzt
  * hat: ein sauberer Scan und mehrere «Handyfotos» (schraeg, gedreht,
  * kopfueber, quer, Bleistift, Schatten, JPG). Dazu zwei Bilder, die einen
@@ -22,7 +22,7 @@ import pw from './playwright.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 const { chromium } = pw;
-const ADRESSE = (process.env.ADRESSE || 'http://127.0.0.1:8123') + '/alpha/';
+const ADRESSE = (process.env.ADRESSE || 'http://127.0.0.1:8123') + '/ems/testsimulationen/';
 const ORDNER = process.argv[2] || '/tmp/ab';
 const erwartet = JSON.parse(readFileSync(join(ORDNER, 'erwartet.json'), 'utf8'));
 const MAX_UNSICHER = 6;

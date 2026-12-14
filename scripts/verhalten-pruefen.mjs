@@ -274,12 +274,12 @@ console.log('\n=== Blaettern, Schlagwoerter, Seite nicht gefunden ===');
   await ctx.close();
 }
 
-// Lern-Generator (Alpha-Seite): Zeitzeile eines abgewaehlten Untertests,
+// Lern-Generator («Figuren & Fakten lernen»): Zeitzeile eines abgewaehlten Untertests,
 // Doppelklick auf «Weiter», unsinnige Minuten.
 console.log('\n=== Lern-Generator: Auswahl, Doppelklick, Minuten ===');
 {
   const {ctx,p,js}=await neu();
-  await p.goto(B+'/alpha/',{waitUntil:'networkidle'});
+  await p.goto(B+'/ems/uebungsaufgaben/figuren-fakten-lernen/',{waitUntil:'networkidle'});
   await p.uncheck('#lg-mit-figuren');
   pruef('abgewaehlt: Zeitzeile Figuren verborgen', !(await p.isVisible('#lg-zeile-figuren')));
   pruef('gewaehlt: Zeitzeile Fakten sichtbar', await p.isVisible('#lg-zeile-fakten'));

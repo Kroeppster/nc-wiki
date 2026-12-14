@@ -447,8 +447,8 @@ Bloc de code avec la langue `baustein` (`layouts/_default/_markup/render-codeblo
 | `lern-generator` | générateur d’apprentissage : figures, faits ou les deux (cases à cocher) | `data/fakten-generator/` |
 | `fakten-generator`, `figuren-generator` | anciens noms, affichent aussi le générateur d’apprentissage | – |
 | `sponsoring-kontakt` | bouton e-mail/téléphone | `data/sponsoring.yaml` |
-| `antwortbogen-auswertung` | évaluer la feuille de réponses par photo (Alpha) | `data/antwortbogen.yaml` |
-| `konztest-auswertung` | évaluer le test de concentration par photo (Alpha) | `data/konztest.yaml` |
+| `antwortbogen-auswertung` | évaluer la feuille de réponses par photo (Simulations de test) | `data/antwortbogen.yaml` |
+| `konztest-auswertung` | évaluer le test de concentration par photo (Simulations de test, Travail concentré) | `data/konztest.yaml` |
 | `mitmachen-aufgaben` | cartes « Ce que tu peux faire chez nous » | `aufgaben:` dans l'en-tête de la page S'engager |
 | `offene-rollen` | rôles ouverts (pas intégré pour l'instant, voir section 7) | rôles avec le nom « Vakant » sur la page équipe |
 
@@ -882,10 +882,10 @@ cahier de six pages (consigne, page de mémorisation, questions, feuille de rép
 corrigé ; en-tête, numéro de page, logo CC-BY-NC). Durées et pause (le vrai intervalle le
 jour du test) viennent de `data/testablauf.yaml`.
 
-**État actuel :** les deux générateurs se trouvent pour l'instant seulement sur la
-[page Alpha](#page-alpha) (`content/de/alpha/_index.md`), pas sur la page publique
-« Figures & faits ». Pour les valider, remettre le bloc dans le texte de la page d'exercices
-(dans les trois langues, avec la mention du générateur dans « Erreurs fréquentes »).
+**État actuel :** les deux générateurs sont publics, comme générateur d'exercices sur la page
+« Figures & faits » (bloc `lern-generator`, dans les trois langues) et sur la page d'accueil.
+Les vérifications (`fakten-generator-pruefen.mjs`, `figuren-generator-pruefen.mjs`, `verhalten-pruefen.mjs`,
+`wortliste-pruefen.py`) tournent sur cette page.
 
 ### Format du cahier
 
@@ -966,19 +966,21 @@ lettres au centre de gravité, logo mesuré comme figure).
 `content/de/alpha/` est l'établi des nouvelles fonctions : protégée par mot de passe, liée
 nulle part, dans les trois langues (`content/de|fr|it/alpha/`). Une section par fonction, qui dit ce qu'il faut
 évaluer. Une fois validée, le bloc passe sur la vraie page.
-Actuellement : générateur de figures, générateur de faits, « Antwortbogen auswerten », « Konzentrationstest auswerten » et le générateur « Objets dans l'espace ».
+Actuellement : seulement le générateur « Objets dans l'espace ». Les fonctions validées disparaissent d'ici ; leurs vérifications tournent sur la vraie page (outils d'évaluation et laboratoire caméra sur « Simulations de test », générateur d'exercices sur « Figures & faits »).
 
 **Générateur Objets dans l'espace** (bloc `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
 script `assets/js/bausteine/raum-generator.js`, lire l'en-tête) : génère des exercices avec un cube de
-verre et un objet construit au hasard parmi six types (tube, cristal, anneaux, molécule, blocs,
-éclaboussure) sur trois niveaux (`STUFEN` dans le script). Un contrôle de ressemblance recalcule chaque
+verre et un objet parmi dix types sur trois niveaux : objets réels (`GEGENSTAENDE` : modélisés une fois
+à partir de formes de base, légèrement variés et tournés au hasard), blocs de construction, cubes à lettres,
+billes de métal et formes libres (tube, cristal, anneaux, molécule, blocs, éclaboussure) ; matériaux gris
+comme dans le cahier, chrome, laiton, bois, laque, pierre (numéros dans le commentaire de `GRAU`) (`STUFEN` dans le script). Un contrôle de ressemblance recalcule chaque
 objet et écarte les mauvaises réponses qui, par symétrie, sembleraient identiques à la bonne. Les images sont dessinées dans le
 navigateur par un shader WebGL maison, sans bibliothèque 3D. Les flèches sont définies comme dans les
 instructions du cahier (→ la face gauche vient devant, ← la droite, ↓ celle du haut, ↑ celle du bas) ;
 par exercice, une seule réponse mène à la vue de droite, au plus une réponse s'annule (→ ← etc.).
 Vérification : `scripts/raum-generator-pruefen.mjs`.
 
-### Évaluer la feuille de réponses (Alpha)
+### Évaluer la feuille de réponses
 
 Une photo de la feuille de réponses remplie d'une simulation est lue dans le navigateur et
 comparée aux solutions – la photo ne quitte pas l'appareil. Le procédé est celui de l'outil
@@ -1011,7 +1013,7 @@ Après une modification
 de la lecture : `python3 scripts/antwortbogen-testbilder.py /tmp/ab` (photos de test aux
 traits de crayon connus) puis `node scripts/antwortbogen-pruefen.mjs /tmp/ab`.
 
-### Évaluer le test de concentration (Alpha)
+### Évaluer le test de concentration
 
 Comme la feuille de réponses, mais selon le procédé de `werkzeug/konztest_auswertung.py` : la
 feuille n'a pas de marques de repérage, la grille des 1600 signes sert elle-même de repère

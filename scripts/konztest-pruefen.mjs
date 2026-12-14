@@ -6,7 +6,7 @@
  *   python3 scripts/konztest-testbilder.py /tmp/kt     # braucht pymupdf pillow numpy pyyaml
  *   node scripts/konztest-pruefen.mjs /tmp/kt
  *
- * Laedt jedes Testbild in den Baustein auf /alpha/ und vergleicht die
+ * Laedt jedes Testbild in den Baustein auf der Seite Testsimulationen und vergleicht die
  * gelesenen Markierungen mit denen, die konztest-testbilder.py gesetzt hat
  * (Scan, schraeg, kopfueber, quer, Bleistift), dazu ein Bild ohne Konztest
  * (muss eine Meldung ergeben), die Live-Kamera (Chromiums Fake-Kamera) und
@@ -24,7 +24,7 @@ import pw from './playwright.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 const { chromium } = pw;
-const ADRESSE = (process.env.ADRESSE || 'http://127.0.0.1:8123') + '/alpha/';
+const ADRESSE = (process.env.ADRESSE || 'http://127.0.0.1:8123') + '/ems/testsimulationen/';
 const ORDNER = process.argv[2] || '/tmp/kt';
 const erwartet = JSON.parse(readFileSync(join(ORDNER, 'erwartet.json'), 'utf8'));
 const MAX_UNSICHER = 8;

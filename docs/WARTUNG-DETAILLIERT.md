@@ -437,8 +437,8 @@ Als Code-Block mit der Sprache `baustein` (`layouts/_default/_markup/render-code
 | `lern-generator` | Lern-Generator: Figuren lernen, Fakten lernen oder beides (Häkchen) | `data/fakten-generator/` |
 | `fakten-generator`, `figuren-generator` | alte Namen, zeigen ebenfalls den Lern-Generator | – |
 | `sponsoring-kontakt` | E-Mail-/Telefon-Knopf | `data/sponsoring.yaml` |
-| `antwortbogen-auswertung` | Antwortbogen per Foto auswerten (Alpha) | `data/antwortbogen.yaml` |
-| `konztest-auswertung` | Konzentrationstest per Foto auswerten (Alpha) | `data/konztest.yaml` |
+| `antwortbogen-auswertung` | Antwortbogen per Foto auswerten (Testsimulationen) | `data/antwortbogen.yaml` |
+| `konztest-auswertung` | Konzentrationstest per Foto auswerten (Testsimulationen, Konzentriertes Arbeiten) | `data/konztest.yaml` |
 | `mitmachen-aufgaben` | Karten „Was du bei uns machen kannst“ | `aufgaben:` im Kopf der Seite Mitmachen |
 | `offene-rollen` | offene Rollen (im Moment nicht eingebunden, siehe [7](#7-team-und-neue-saison)) | Rollen mit Name „Vakant“ auf der Team-Seite |
 
@@ -862,10 +862,10 @@ sechsseitiges Testheft drucken (Anleitung, Einprägeseite, Fragen, Antwortbogen,
 Lösungsblatt; Kopfzeile, Seitenzahl, CC-BY-NC-Signet). Vorgabezeiten und die Pause (die
 echte Lücke am Testtag) kommen aus `data/testablauf.yaml`.
 
-**Stand:** Beide Generatoren stehen vorerst nur auf der [Alpha-Seite](#alpha-seite)
-(`content/de/alpha/_index.md`), nicht auf der öffentlichen Seite „Figuren & Fakten
-lernen“. Zum Freigeben den Baustein wieder in den Text der Übungsaufgaben-Seite setzen
-(in allen drei Sprachen, dazu den Verweis auf den Generator im Abschnitt „Häufige Fehler“).
+**Stand:** Beide Generatoren sind öffentlich, als Lern-Generator auf der Seite „Figuren &
+Fakten lernen“ (Baustein `lern-generator`, in allen drei Sprachen) und auf der Startseite.
+Die Prüfungen (`fakten-generator-pruefen.mjs`, `figuren-generator-pruefen.mjs`, `verhalten-pruefen.mjs`,
+`wortliste-pruefen.py`) laufen auf dieser Seite.
 
 ### Heftformat
 
@@ -941,12 +941,14 @@ Buchstaben im Schwerpunkt, Logo als Figur mitgemessen).
 
 `content/de/alpha/` ist die Werkbank für neue Funktionen: passwortgeschützt, nirgends
 verlinkt, in allen drei Sprachen (`content/de|fr|it/alpha/`). Pro Funktion ein Abschnitt, der sagt, was zu beurteilen ist.
-Aktuell dort: Figuren-Generator, Fakten-Generator, «Antwortbogen auswerten», «Konzentrationstest auswerten» und der Generator für «Objekte im Raum».
+Aktuell dort: nur der Generator für «Objekte im Raum». Freigegebene Funktionen verschwinden von hier; ihre Prüfungen laufen auf der echten Seite (Auswertungs-Tools und Kamera-Labor auf «Testsimulationen», Lern-Generator auf «Figuren & Fakten lernen»).
 
 **Objekte-im-Raum-Generator** (Baustein `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
 Skript `assets/js/bausteine/raum-generator.js`, Kommentarkopf lesen): würfelt Aufgaben mit einem
-Glaswürfel und einem zufällig gebauten Objekt aus sechs Bauarten (Schlauch, Kristall, Ringe, Molekül, Klötze,
-Spritzer) in drei Stufen (`STUFEN` im Skript: welche Bauarten, wie nahe die falschen Antworten liegen).
+Glaswürfel und einem Objekt aus zehn Bauarten in drei Stufen: echte Gegenstände (`GEGENSTAENDE`: einmal aus
+Grundformen modelliert, je Aufgabe leicht abgewandelt und zufällig gedreht), Bauklötze, Buchstabenklötze,
+Metallkugeln und frei geformte Objekte (Schlauch, Kristall, Ringe, Molekül, Klötze, Spritzer); Materialien
+grau wie im Heft, Chrom, Messing, Holz, Lack, Stein (Nummern im Kommentar bei `GRAU`) (`STUFEN` im Skript: welche Bauarten, wie nahe die falschen Antworten liegen).
 Eine Ähnlichkeitsprüfung rechnet jedes Objekt nach und verwirft falsche Antworten, die wegen
 Symmetrie gleich aussähen wie die richtige. Die Bilder zeichnet ein
 eigener WebGL-Shader im Browser, ohne 3D-Bibliothek. Die Pfeile sind wie in der Anleitung des

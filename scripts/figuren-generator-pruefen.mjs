@@ -5,7 +5,7 @@
  *   ~/bin/hugo --minify && (Server auf public/, Port 8123)
  *   node scripts/figuren-generator-pruefen.mjs
  *
- * Prueft einen Durchlauf des Generators auf /alpha/ und danach - in vielen
+ * Prueft einen Durchlauf des Generators auf «Figuren & Fakten lernen» und danach - in vielen
  * Wiederholungen - die einzige Eigenschaft, die man nur MESSEN kann:
  * ob sich zwei Buchstaben derselben Figur beruehren.
  *
@@ -27,7 +27,7 @@
  */
 import pw from './playwright.mjs';
 const { chromium } = pw;
-const ADRESSE = (process.env.ADRESSE || 'http://127.0.0.1:8123') + '/alpha/';
+const ADRESSE = (process.env.ADRESSE || 'http://127.0.0.1:8123') + '/ems/uebungsaufgaben/figuren-fakten-lernen/';
 const RUNDEN = Number(process.env.RUNDEN || 12);
 const b = await chromium.launch();
 let ok = 0, fail = 0;

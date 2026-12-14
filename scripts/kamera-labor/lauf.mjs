@@ -83,7 +83,7 @@ const jsFehler = [];
 p.on('pageerror', e => { if (!/PagefindUI/.test(String(e.message))) jsFehler.push(String(e.message).slice(0, 200)); });
 p.on('console', m => { if (m.type() === 'error' && !/favicon|404|pagefind|ERR_TUNNEL|ERR_PROXY|ERR_NAME/i.test(m.text())) jsFehler.push('console: ' + m.text().slice(0, 200)); });
 const praefix = SPRACHE === 'de' ? '' : '/' + SPRACHE;
-await p.goto(`http://127.0.0.1:${PORT}${praefix}/alpha/`, { waitUntil: 'networkidle' });
+await p.goto(`http://127.0.0.1:${PORT}${praefix}/ems/testsimulationen/`, { waitUntil: 'networkidle' });
 await p.evaluate(() => { for (const s of ['#alphaNoticeBackdrop', '.alpha-notice', '.cookie-banner', '#cookieBanner']) document.querySelectorAll(s).forEach(e => e.remove()); });
 
 const AB = w.art === 'antwortbogen';

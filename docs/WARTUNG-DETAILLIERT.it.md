@@ -441,8 +441,8 @@ Blocco di codice con la lingua `baustein` (`layouts/_default/_markup/render-code
 | `lern-generator` | generatore di apprendimento: figure, fatti o entrambi (caselle) | `data/fakten-generator/` |
 | `fakten-generator`, `figuren-generator` | vecchi nomi, mostrano anch’essi il generatore di apprendimento | – |
 | `sponsoring-kontakt` | pulsante e-mail/telefono | `data/sponsoring.yaml` |
-| `antwortbogen-auswertung` | valutare il foglio delle risposte da foto (Alpha) | `data/antwortbogen.yaml` |
-| `konztest-auswertung` | valutare il test di concentrazione da foto (Alpha) | `data/konztest.yaml` |
+| `antwortbogen-auswertung` | valutare il foglio delle risposte da foto (Simulazioni del test) | `data/antwortbogen.yaml` |
+| `konztest-auswertung` | valutare il test di concentrazione da foto (Simulazioni del test, Lavoro concentrato) | `data/konztest.yaml` |
 | `mitmachen-aufgaben` | schede «Cosa puoi fare con noi» | `aufgaben:` nell'intestazione della pagina Partecipare |
 | `offene-rollen` | ruoli aperti (al momento non inserito, vedi sezione 7) | ruoli con il nome «Vakant» sulla pagina del team |
 
@@ -869,10 +869,10 @@ di sei pagine (istruzioni, pagina da memorizzare, domande, foglio risposte, solu
 intestazione, numero di pagina, logo CC-BY-NC). Durate e pausa (il vero intervallo nel
 giorno del test) vengono da `data/testablauf.yaml`.
 
-**Stato attuale:** per ora i due generatori si trovano solo sulla
-[pagina Alpha](#pagina-alpha) (`content/de/alpha/_index.md`), non sulla pagina pubblica
-«Figure e fatti». Per approvarli, rimettere il blocco nel testo della pagina degli esercizi
-(nelle tre lingue, con il rimando al generatore in «Errori frequenti»).
+**Stato attuale:** i due generatori sono pubblici, come generatore di esercizi sulla pagina
+«Figure e fatti» (blocco `lern-generator`, nelle tre lingue) e sulla pagina iniziale.
+Le verifiche (`fakten-generator-pruefen.mjs`, `figuren-generator-pruefen.mjs`, `verhalten-pruefen.mjs`,
+`wortliste-pruefen.py`) girano su questa pagina.
 
 ### Formato del fascicolo
 
@@ -948,19 +948,21 @@ lettere nel baricentro, logo misurato come figura).
 `content/de/alpha/` è il banco di lavoro per le nuove funzioni: protetta da password, non
 collegata da nessuna parte, nelle tre lingue (`content/de|fr|it/alpha/`). Una sezione per funzione, che dice cosa
 valutare. Una volta approvata, il blocco passa sulla pagina vera.
-Attualmente: generatore di figure, generatore di fatti, «Antwortbogen auswerten», «Konzentrationstest auswerten» e il generatore «Oggetti nello spazio».
+Attualmente: solo il generatore «Oggetti nello spazio». Le funzioni approvate spariscono da qui; le loro verifiche girano sulla pagina vera (strumenti di valutazione e laboratorio fotocamera su «Simulazioni del test», generatore di esercizi su «Figure e fatti»).
 
 **Generatore Oggetti nello spazio** (blocco `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
 script `assets/js/bausteine/raum-generator.js`, leggere l'intestazione): genera esercizi con un cubo di
-vetro e un oggetto costruito a caso fra sei tipi (tubo, cristallo, anelli, molecola, blocchi,
-schizzo) su tre livelli (`STUFEN` nello script). Un controllo di somiglianza ricalcola ogni oggetto e
+vetro e un oggetto fra dieci tipi su tre livelli: oggetti reali (`GEGENSTAENDE`: modellati una volta
+da forme di base, leggermente variati e ruotati a caso), blocchi da costruzione, cubi con lettere,
+sfere di metallo e forme libere (tubo, cristallo, anelli, molecola, blocchi, schizzo); materiali grigio
+come nel quaderno, cromo, ottone, legno, lacca, pietra (numeri nel commento di `GRAU`) (`STUFEN` nello script). Un controllo di somiglianza ricalcola ogni oggetto e
 scarta le risposte sbagliate che, per simmetria, sembrerebbero uguali a quella giusta. Le immagini sono disegnate nel browser da
 uno shader WebGL proprio, senza libreria 3D. Le frecce sono definite come nelle istruzioni del
 quaderno (→ la faccia sinistra viene davanti, ← la destra, ↓ quella in alto, ↑ quella in basso); per
 esercizio una sola risposta porta alla vista di destra, al massimo una risposta si annulla (→ ← ecc.).
 Verifica: `scripts/raum-generator-pruefen.mjs`.
 
-### Valutare il foglio delle risposte (Alpha)
+### Valutare il foglio delle risposte
 
 Una foto del foglio delle risposte compilato di una simulazione viene letta nel browser e
 confrontata con le soluzioni – la foto non lascia il dispositivo. Il procedimento è quello
@@ -993,7 +995,7 @@ spariva. Dopo modifiche alla lettura: `python3
 scripts/antwortbogen-testbilder.py /tmp/ab` (foto di prova con tratti a matita noti) e
 `node scripts/antwortbogen-pruefen.mjs /tmp/ab`.
 
-### Valutare il test di concentrazione (Alpha)
+### Valutare il test di concentrazione
 
 Come il foglio delle risposte, ma con il procedimento di `werkzeug/konztest_auswertung.py`: il
 foglio non ha marche di riferimento, la griglia dei 1600 simboli fa essa stessa da riferimento
