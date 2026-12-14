@@ -651,7 +651,7 @@ kg_regel_saeule_1: "Marquez chaque signe dont la colonne du milieu est plus haut
 kg_regel_saeule_2: "Marquez chaque signe dont la colonne de gauche est plus haute que celle de droite."
 kg_regel_saeule_3: "Marquez chaque signe dont exactement deux colonnes ont la même hauteur."
 kg_regel_waage_1: "Marquez chaque balance qui est juste : le côté le plus lourd est en bas ; si les deux côtés portent autant de poids, le fléau est horizontal."
-kg_regel_waage_2: "Marquez chaque balance qui est fausse : le côté le plus léger est en bas, ou le fléau est incliné alors que les deux côtés portent autant de poids, ou il est horizontal alors qu'ils n'en portent pas autant."
+kg_regel_waage_2: "Marquez chaque balance qui est fausse. Juste serait : le côté le plus lourd en bas, horizontale si les deux côtés portent autant de poids."
 kg_regel_treppe_1: "Marquez chaque escalier de trois marches qui monte vers la droite."
 kg_regel_treppe_2: "Marquez chaque escalier qui monte vers la gauche et porte une boule."
 kg_regel_treppe_3: "Marquez chaque escalier de plus de deux marches qui ne porte pas de boule."

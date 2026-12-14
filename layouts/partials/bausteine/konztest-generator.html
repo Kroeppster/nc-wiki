@@ -42,8 +42,9 @@
 <p class="fg-hinweis">{{ i18n "kg_drucken_hinweis" }}</p>
 </div>
 <div class="fg-phase" id="kg-phase" hidden>
-<div class="fg-kopf"><h3 id="kg-phase-titel" tabindex="-1">{{ i18n "kg_titel" }}</h3><p class="fg-uhr" id="kg-uhr">--:--</p></div>
-<p class="kg-regel" id="kg-regel"></p>
+{{- /* Die Regel steht in der Kopfzeile, die beim Scrollen oben klebt: Wer bei
+       Zeile 30 ist, soll sie noch sehen. */ -}}
+<div class="fg-kopf"><h3 id="kg-phase-titel" tabindex="-1">{{ i18n "kg_titel" }}</h3><p class="fg-uhr" id="kg-uhr">--:--</p><p class="kg-regel" id="kg-regel"></p></div>
 <div class="kg-beispiel-zeile"><span>{{ i18n "kg_beispiel" }}</span> <span id="kg-beispiel-bild"></span></div>
 <p class="fg-hinweis">{{ i18n "kg_bedienung" }} <span id="kg-code-anzeige"></span></p>
 <div class="kg-feld" id="kg-feld"></div>

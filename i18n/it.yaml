@@ -650,7 +650,7 @@ kg_regel_saeule_1: "Segni ogni simbolo in cui la colonna centrale è più alta d
 kg_regel_saeule_2: "Segni ogni simbolo in cui la colonna di sinistra è più alta di quella di destra."
 kg_regel_saeule_3: "Segni ogni simbolo in cui esattamente due colonne hanno la stessa altezza."
 kg_regel_waage_1: "Segni ogni bilancia che è giusta: il lato più pesante è in basso; se i due lati portano lo stesso numero di pesi, il giogo è orizzontale."
-kg_regel_waage_2: "Segni ogni bilancia che è sbagliata: il lato più leggero è in basso, oppure il giogo è inclinato benché i due lati portino lo stesso numero di pesi, oppure è orizzontale benché ne portino un numero diverso."
+kg_regel_waage_2: "Segni ogni bilancia che è sbagliata. Giusto sarebbe: il lato più pesante in basso, orizzontale se i due lati portano lo stesso numero di pesi."
 kg_regel_treppe_1: "Segni ogni scala con tre gradini che sale verso destra."
 kg_regel_treppe_2: "Segni ogni scala che sale verso sinistra e porta una sfera."
 kg_regel_treppe_3: "Segni ogni scala con più di due gradini che non porta una sfera."
