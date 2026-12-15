@@ -115,6 +115,8 @@ serien:
     serie: 2
     thema: muster-zuordnen
     loesungen:
+      de: BAEEBBEABCBECBDECA
+      fr: BAEEBBEABCBECBDECA
       it: BAEEBBEABCBECBDECA
   2022_quantitative-probleme_S01:
     ordner: quantitative-probleme
@@ -250,6 +252,7 @@ serien:
     loesungen:
       de: DCDEBBCEEBECADBDCE
       fr: DCDEBBCEEBECADBDCE
+      it: DCDEBBCEEBECADBDCE
   2024_muster-zuordnen_S03:
     ordner: muster-zuordnen
     spalte: muster-zuordnen
@@ -259,6 +262,7 @@ serien:
     loesungen:
       de: CDAACBCBDBDCACEEBC
       fr: CDAACBCBDBDCACEEBC
+      it: CDAACBCBDBDCACEEBC
   2024_quantitative-probleme_S02:
     ordner: quantitative-probleme
     spalte: quantitative-probleme
@@ -465,6 +469,8 @@ serien:
     serie: 1
     thema: muster-zuordnen
     loesungen:
+      de: DECDBAEEACABAEDCBD
+      fr: DECDBAEEACABAEDCBD
       it: DECDBAEEACABAEDCBD
   2025_muster-zuordnen_S02:
     ordner: muster-zuordnen
@@ -505,7 +511,7 @@ serien:
     loesungen:
       de: BACEDDBDCCACABAEEC
       fr: BACEDDBDCCACABAEEC
-      it: BACEDDBDCCACABAECC
+      it: BACEDDBDCCACABAEEC
   2025_objekte-im-raum_S02:
     ordner: objekte-im-raum
     spalte: objekte-im-raum
@@ -732,6 +738,8 @@ serien:
     thema: muster-zuordnen
     loesungen:
       de: ECDABCAEBBCDCDBBEA
+      fr: ECDABCAEBBCDCDBBEA
+      it: ECDABCAEBBCDCDBBEA
   2026_muster-zuordnen_S03:
     ordner: muster-zuordnen
     spalte: muster-zuordnen
@@ -740,6 +748,8 @@ serien:
     thema: muster-zuordnen
     loesungen:
       de: BCEADCDCAECBEDBACB
+      fr: BCEADCDCAECBEDBACB
+      it: BCEADCDCAECBEDBACB
   2026_muster-zuordnen_S04:
     ordner: muster-zuordnen
     spalte: muster-zuordnen
@@ -748,6 +758,8 @@ serien:
     thema: muster-zuordnen
     loesungen:
       de: CAEAEDCDBBEACDEBCA
+      fr: CAEAEDCDBBEACDEBCA
+      it: CAEAEDCDBBEACDEBCA
   2026_objekte-im-raum_S02:
     ordner: objekte-im-raum
     spalte: objekte-im-raum
