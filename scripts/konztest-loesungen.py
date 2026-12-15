@@ -253,7 +253,10 @@ def loesung(datei, seite, xs, ys):
     ziele = np.zeros((N, N), bool)
     for x, y in zip(X, Y):
         C, R = int(np.abs(xs - x).argmin()), int(np.abs(ys - y).argmin())
-        if abs(xs[C] - x) > 0.3 * px or abs(ys[R] - y) > 0.3 * py:
+        # Toleranz knapp ein halber Abstand: alte Lösungsblätter sind leicht
+        # verzogen (2021 S02, Zeile 38: Balken 4 pt neben der Spalte, bei 0.3
+        # fielen zwei Ziele weg). Doppelt belegte Plätze brechen weiter ab.
+        if abs(xs[C] - x) > 0.45 * px or abs(ys[R] - y) > 0.45 * py:
             continue                  # ausserhalb des Rasters (Kopf, Logo)
         if ziele[R, C]:
             raise Fehler('Lösung: zwei Kästchen auf Zeile %d, Zeichen %d' % (R + 1, C + 1))

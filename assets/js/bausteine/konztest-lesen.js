@@ -166,7 +166,8 @@ window.NCWikiKonztestLesen = (function(){
     var naechst = function(v, raster){ var b = 0; for (var q = 1; q < N; q++) if (Math.abs(raster[q] - v) < Math.abs(raster[b] - v)) b = q; return b; };
     for (i = 0; i < P.length; i++){
       var C = naechst(X[i], xs), R = naechst(Y[i], ys);
-      if (Math.abs(xs[C] - X[i]) > 0.3 * px || Math.abs(ys[R] - Y[i]) > 0.3 * py) continue;
+      // Toleranz knapp ein halber Abstand (wie scripts/konztest-loesungen.py)
+      if (Math.abs(xs[C] - X[i]) > 0.45 * px || Math.abs(ys[R] - Y[i]) > 0.45 * py) continue;
       if (ziele[R * N + C]) throw new Fehler('loesung');
       ziele[R * N + C] = 1; anzahl++;
     }
