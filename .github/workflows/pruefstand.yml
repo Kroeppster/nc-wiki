@@ -19,6 +19,7 @@
 #     scripts/figuren-generator-pruefen.mjs   die Lern-Generatoren, viele Sets
 #   - scripts/konztest-generator-pruefen.mjs   Konztest-Generator (Alpha), auch
 #     gelesen von «Konztest auswerten»
+#   - scripts/raum-generator-pruefen.mjs   Objekte-im-Raum-Generator (Alpha)
 #   - scripts/antwortbogen-pruefen.mjs   «Antwortbogen auswerten» mit Testbildern
 #   - scripts/konztest-pruefen.mjs       «Konztest auswerten» mit Testbildern
 #
@@ -133,6 +134,12 @@ jobs:
       # Sprachen, und das gedruckte PDF muss «Konztest auswerten» lesen koennen.
       - name: Concentration test generator
         run: node scripts/konztest-generator-pruefen.mjs
+
+      # Raum-Generator (Alpha): Richtung der Pfeile, genau eine Loesung je
+      # Aufgabe, Bedienung und Druck in drei Sprachen. Zeichnet mit WebGL -
+      # auf dem Runner ohne Grafikkarte dauert das ein paar Minuten.
+      - name: Objects in space generator
+        run: node scripts/raum-generator-pruefen.mjs
 
       - name: Answer sheet evaluation (test images)
         run: |

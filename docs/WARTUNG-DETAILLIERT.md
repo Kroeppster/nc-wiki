@@ -944,18 +944,25 @@ verlinkt, in allen drei Sprachen (`content/de|fr|it/alpha/`). Pro Funktion ein A
 Aktuell dort: die Generatoren für «Objekte im Raum» und den Konzentrationstest. Freigegebene Funktionen verschwinden von hier; ihre Prüfungen laufen auf der echten Seite (Auswertungs-Tools und Kamera-Labor auf «Testsimulationen», Lern-Generator auf «Figuren & Fakten lernen»).
 
 **Objekte-im-Raum-Generator** (Baustein `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
-Skript `assets/js/bausteine/raum-generator.js`, Kommentarkopf lesen): würfelt Aufgaben mit einem
-Glaswürfel und einem Objekt aus zehn Bauarten in drei Stufen: echte Gegenstände (`GEGENSTAENDE`: einmal aus
-Grundformen modelliert, je Aufgabe leicht abgewandelt und zufällig gedreht), Bauklötze, Buchstabenklötze,
-Metallkugeln und frei geformte Objekte (Schlauch, Kristall, Ringe, Molekül, Klötze, Spritzer); Materialien
-nur in Graustufen wie im Heft (Grau, Chrom, mattes Metall, Holz, Lack, Stein; Prüfung: keine Farbe im Bild) (Nummern im Kommentar bei `GRAU`) (`STUFEN` im Skript: welche Bauarten, wie nahe die falschen Antworten liegen).
-Eine Ähnlichkeitsprüfung rechnet jedes Objekt nach und verwirft falsche Antworten, die wegen
-Symmetrie gleich aussähen wie die richtige. Die Bilder zeichnet ein
-eigener WebGL-Shader im Browser, ohne 3D-Bibliothek. Die Pfeile sind wie in der Anleitung des
-Testhefts definiert (→ die linke Seite kommt nach vorne, ← die rechte, ↓ die obere, ↑ die untere);
-je Aufgabe führt genau eine Antwort zur rechten Ansicht, höchstens eine Antwort hebt sich auf
-(→ ← usw.). Prüfung: `scripts/raum-generator-pruefen.mjs` (Richtung der Pfeile an einer Testkugel,
-360 Aufgaben auf genau eine Lösung, jede Stufe, alle Bauarten, keine gleich aussehende Antwort, Bedienung und Druck in DE/FR/IT).
+Skript `assets/js/bausteine/raum-generator.js`): würfelt Aufgaben mit einem Glaswürfel in drei Stufen
+(`STUFEN` im Skript). Dreizehn Bauarten (`BAUARTEN`): verstreute Kleinteile (`KLEIN`: Schraube, Spritze, Knochen …,
+berühren sich nachgerechnet nie), ganze Gegenstände (`GEGENSTAENDE`), Gefässbaum, Drähte, Bauklötze,
+Buchstabenklötze, Metallkugeln und frei geformte Objekte. Blickwinkel, Glas, Grauwerte und Füllung des
+Würfels sind an unseren Serien ausgemessen (Dezember 2026, 219 Bilder); nur Graustufen.
+- **Antworten:** Zuerst werden fünf Bewegungsfolgen mit fünf verschiedenen Endlagen gezogen, dann wird
+  ausgelost, welche stimmt. Nie umgekehrt: Baut man die falschen der richtigen nach, verrät sie sich durch
+  Gemeinsamkeiten (früher 60 % Treffer ohne Bilder, blind geraten sind es 20 %).
+- **Objekt:** aus mehreren Zufallslagen die übersichtlichste, dann genau in den Würfel eingepasst. Sieht eine
+  falsche Antwort wegen Symmetrie gleich aus wie die richtige, kommt ein neues Objekt.
+- **Code** auf dem Blatt = Startwert und Stufe, ergibt dasselbe Set wieder. Änderungen an Würfelreihenfolge,
+  Bauarten oder Stufen machen alte Codes ungültig.
+- **Bilder:** eigener WebGL-Shader ohne 3D-Bibliothek, doppelt so gross gezeichnet und verkleinert; auf
+  langsamen Geräten automatisch gröber.
+- **Pfeile** wie in der Anleitung des Testhefts: → die linke Seite kommt nach vorne, ← die rechte, ↓ die obere,
+  ↑ die untere.
+
+Prüfung: `scripts/raum-generator-pruefen.mjs` (auch nachts im Prüfstand): Pfeilrichtung, 900 nachgerechnete
+Aufgaben, Raten ohne Bilder, Bedienung und Druck in DE/FR/IT, Fehlerfälle.
 Ist sie freigegeben, wandert der Baustein auf die echte Seite.
 
 **Konztest-Generator** (Baustein `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,

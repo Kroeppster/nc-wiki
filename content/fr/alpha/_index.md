@@ -19,17 +19,16 @@ la recherche. Les moteurs de recherche reçoivent en plus un `noindex`.
 ## Objets dans l'espace (générateur)
 
 Génère de nouveaux exercices pour « Objets dans l'espace » : un cube transparent
-contenant un objet, à gauche la position de départ, à droite après deux
+contenant un ou plusieurs objets, à gauche la position de départ, à droite après deux
 mouvements, avec cinq combinaisons de flèches dont une seule est juste. Les
-images sont créées directement dans le navigateur, chaque jeu est nouveau. Des
-objets réels (marteau, chaise, tasse, clé, champignon, locomotive, avion,
-cactus, clé plate,
-lampe de bureau, arrosoir, pelle), des blocs de construction, des cubes à lettres et des
-billes de métal, ainsi que des formes libres (tube, cristal à pointes, anneaux
-entrelacés, molécule, blocs, éclaboussure) – tout en niveaux de gris comme
-dans le cahier, mais avec des surfaces variées : chrome, métal mat, bois, pierre, laque. Trois niveaux : « facile »
-avec des formes bien reconnaissables et des mauvaises réponses simples,
-« difficile » avec des mauvaises réponses proches de la bonne. À
+images sont créées directement dans le navigateur, chaque jeu est nouveau ; un code sur
+la feuille recrée le même jeu. On y trouve de petites pièces dispersées (vis, seringues,
+os, pilules, ampoules …), des objets entiers (marteau, chaise, tasse, lampe …), des
+arbres vasculaires, des fils, des blocs de construction, des cubes à lettres, des billes
+de métal et des formes libres – tout en niveaux de gris, avec l'angle de vue, le verre et
+la taille de nos séries. Trois niveaux : « facile » avec peu de pièces, toutes
+différentes, « difficile » avec beaucoup de pièces identiques et des réponses où l'ordre
+des mouvements compte aussi. À
 l'écran avec chronomètre et évaluation, imprimé comme une série d'exercices
 avec feuille de réponses et solutions.
 

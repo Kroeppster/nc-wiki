@@ -951,16 +951,24 @@ valutare. Una volta approvata, il blocco passa sulla pagina vera.
 Attualmente: i generatori «Oggetti nello spazio» e test di concentrazione. Le funzioni approvate spariscono da qui; le loro verifiche girano sulla pagina vera (strumenti di valutazione e laboratorio fotocamera su «Simulazioni del test», generatore di esercizi su «Figure e fatti»).
 
 **Generatore Oggetti nello spazio** (blocco `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
-script `assets/js/bausteine/raum-generator.js`, leggere l'intestazione): genera esercizi con un cubo di
-vetro e un oggetto fra dieci tipi su tre livelli: oggetti reali (`GEGENSTAENDE`: modellati una volta
-da forme di base, leggermente variati e ruotati a caso), blocchi da costruzione, cubi con lettere,
-sfere di metallo e forme libere (tubo, cristallo, anelli, molecola, blocchi, schizzo); materiali solo
-in scala di grigi come nel quaderno (grigio, cromo, metallo opaco, legno, lacca, pietra; verifica: nessun colore nell'immagine) (numeri nel commento di `GRAU`) (`STUFEN` nello script). Un controllo di somiglianza ricalcola ogni oggetto e
-scarta le risposte sbagliate che, per simmetria, sembrerebbero uguali a quella giusta. Le immagini sono disegnate nel browser da
-uno shader WebGL proprio, senza libreria 3D. Le frecce sono definite come nelle istruzioni del
-quaderno (→ la faccia sinistra viene davanti, ← la destra, ↓ quella in alto, ↑ quella in basso); per
-esercizio una sola risposta porta alla vista di destra, al massimo una risposta si annulla (→ ← ecc.).
-Verifica: `scripts/raum-generator-pruefen.mjs`.
+script `assets/js/bausteine/raum-generator.js`): genera esercizi con un cubo di vetro su tre livelli (`STUFEN`
+nello script). Tredici tipi (`BAUARTEN`): piccoli pezzi sparsi (`KLEIN`: vite, siringa, osso …, di cui si verifica
+con il calcolo che non si toccano mai), oggetti interi (`GEGENSTAENDE`), albero vascolare, fili, blocchi da
+costruzione, cubi con lettere, sfere di metallo e forme libere. Angolo di vista, vetro, grigi e riempimento del
+cubo sono stati misurati sulle nostre serie (dicembre 2026, 219 immagini); solo scala di grigi.
+- **Risposte:** prima si estraggono cinque sequenze di movimenti che portano a cinque posizioni diverse, poi si
+  sorteggia quella giusta. Mai il contrario: se si costruiscono le sbagliate a partire dalla giusta, questa si
+  tradisce per i tratti in comune (prima 60 % di risposte giuste senza immagini, tirando a caso 20 %).
+- **Oggetto:** la posizione più leggibile fra più posizioni casuali, poi adattato esattamente al cubo. Se una
+  risposta sbagliata sembra uguale alla giusta per simmetria, si estrae un nuovo oggetto.
+- **Codice** sul foglio = valore di partenza e livello, ricrea lo stesso gruppo. Cambiare l'ordine delle
+  estrazioni, i tipi o i livelli rende non validi i vecchi codici.
+- **Immagini:** shader WebGL proprio senza libreria 3D, disegnate in formato doppio e poi ridotte; sui
+  dispositivi lenti automaticamente meno fini.
+- **Frecce** come nelle istruzioni del quaderno: → la faccia sinistra viene davanti, ← la destra, ↓ quella in alto,
+  ↑ quella in basso.
+
+Verifica: `scripts/raum-generator-pruefen.mjs` (anche di notte nel banco di prova).
 
 **Generatore di test di concentrazione** (blocco `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
 script `assets/js/bausteine/konztest-generator.js`): genera un test di concentrazione da una famiglia di simboli e

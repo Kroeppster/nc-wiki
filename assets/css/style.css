@@ -2218,6 +2218,7 @@ body.pm-aktiv{overflow:hidden;}
 /* Gedruckt: drei Aufgaben je Seite wie in den Serien */
 .rg-druck-aufgabe{display:grid;grid-template-columns:20pt 170pt 1fr 170pt;align-items:center;gap:10pt;margin:0 0 22pt;break-inside:avoid;}
 .rg-druck-aufgabe .rg-nr{align-self:start;}
+.ems-kasten + .rg-druck-aufgabe{margin-top:8pt;}
 .rg-druck-aufgabe img{width:170pt;height:170pt;}
 .rg-druck-optionen{font-size:11pt;line-height:1.45;}
 /* Konztest-Generator (layouts/partials/bausteine/konztest-generator.html) */

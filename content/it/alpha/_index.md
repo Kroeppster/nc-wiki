@@ -18,17 +18,15 @@ motori di ricerca ricevono inoltre un `noindex`.
 ## Oggetti nello spazio (generatore)
 
 Genera nuovi esercizi per «Oggetti nello spazio»: un cubo trasparente che
-contiene un oggetto, a sinistra la posizione di partenza, a destra dopo due
+contiene uno o più oggetti, a sinistra la posizione di partenza, a destra dopo due
 movimenti, con cinque combinazioni di frecce di cui una sola è giusta. Le
-immagini vengono create direttamente nel browser, ogni gruppo è nuovo. Oggetti
-reali (martello, sedia, tazza, chiave, fungo, locomotiva, aereo, cactus,
-chiave inglese,
-lampada da scrivania, annaffiatoio, pala), blocchi da costruzione, cubi con lettere e sfere di metallo,
-oltre a forme libere (tubo, cristallo con punte, anelli intrecciati, molecola,
-blocchi, schizzo) – tutto in scala di grigi come nel
-quaderno, ma con superfici diverse: cromo, metallo opaco, legno, pietra, lacca. Tre livelli: «facile» con forme ben riconoscibili e
-risposte sbagliate semplici, «difficile» con risposte sbagliate vicine a
-quella giusta. Sullo
+immagini vengono create direttamente nel browser, ogni gruppo è nuovo; un codice sul
+foglio ricrea lo stesso gruppo. Ci sono piccoli pezzi sparsi (viti, siringhe, ossa,
+pillole, lampadine …), oggetti interi (martello, sedia, tazza, lampada …), alberi
+vascolari, fili, blocchi da costruzione, cubi con lettere, sfere di metallo e forme
+libere – tutto in scala di grigi, con l'angolo di vista, il vetro e la grandezza delle
+nostre serie. Tre livelli: «facile» con pochi pezzi, tutti diversi, «difficile» con molti
+pezzi uguali e risposte in cui conta anche l'ordine dei movimenti. Sullo
 schermo con cronometro e valutazione, stampato come una serie di esercizi con
 foglio delle risposte e soluzioni.
 

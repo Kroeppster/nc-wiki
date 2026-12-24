@@ -18,16 +18,15 @@ gefunden. Suchmaschinen bekommen zusätzlich ein `noindex`.
 ## Objekte im Raum (Generator)
 
 Würfelt neue Aufgaben für «Objekte im Raum»: ein durchsichtiger Würfel mit einem
-Objekt, links die Ausgangslage, rechts nach zwei Bewegungen, dazu fünf
+oder mehreren Objekten, links die Ausgangslage, rechts nach zwei Bewegungen, dazu fünf
 Pfeilfolgen, genau eine richtig. Die Bilder entstehen direkt im Browser, jedes
-Set ist neu. Echte Gegenstände (Hammer, Stuhl, Tasse, Schlüssel, Pilz, Lok,
-Flugzeug, Kaktus, Schraubenschlüssel,
-Schreibtischlampe, Giesskanne, Schaufel), Bauklötze, Buchstabenklötze und
-Metallkugeln, dazu frei geformte Objekte (Schlauch, Kristall mit Stacheln,
-verschlungene Ringe, Molekül, Klötze, Spritzer) – alles in Graustufen wie im
-Heft, aber mit verschiedenen Oberflächen: Chrom, mattes Metall, Holz, Stein, Lack. Drei Stufen: «leicht» mit
-auffälligen Formen und einfachen falschen Antworten, «schwer» mit falschen
-Antworten, die nahe bei der richtigen liegen. Am Bildschirm mit Uhr und Auswertung, gedruckt wie eine
+Set ist neu; ein Code auf dem Blatt erzeugt dasselbe Set wieder. Es gibt verstreute
+Kleinteile (Schrauben, Spritzen, Knochen, Pillen, Glühbirnen …), ganze Gegenstände
+(Hammer, Stuhl, Tasse, Lampe …), Gefässbäume, Drähte, Bauklötze, Buchstabenklötze,
+Metallkugeln und frei geformte Objekte – alles in Graustufen, Blickwinkel, Glas und
+Grösse wie in unseren Serien. Drei Stufen: «leicht» mit wenigen, verschiedenen Teilen,
+«schwer» mit vielen gleichen Teilen und Antworten, bei denen auch die Reihenfolge der
+Bewegungen zählt. Am Bildschirm mit Uhr und Auswertung, gedruckt wie eine
 Übungsserie mit Antwortbogen und Lösungen.
 
 Zu beurteilen: **Sind die Aufgaben lösbar und realistisch?** Sieht man das

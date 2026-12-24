@@ -969,16 +969,24 @@ nulle part, dans les trois langues (`content/de|fr|it/alpha/`). Une section par 
 Actuellement : les générateurs « Objets dans l'espace » et test de concentration. Les fonctions validées disparaissent d'ici ; leurs vérifications tournent sur la vraie page (outils d'évaluation et laboratoire caméra sur « Simulations de test », générateur d'exercices sur « Figures & faits »).
 
 **Générateur Objets dans l'espace** (bloc `raum-generator`, `layouts/partials/bausteine/raum-generator.html`,
-script `assets/js/bausteine/raum-generator.js`, lire l'en-tête) : génère des exercices avec un cube de
-verre et un objet parmi dix types sur trois niveaux : objets réels (`GEGENSTAENDE` : modélisés une fois
-à partir de formes de base, légèrement variés et tournés au hasard), blocs de construction, cubes à lettres,
-billes de métal et formes libres (tube, cristal, anneaux, molécule, blocs, éclaboussure) ; matériaux uniquement
-en niveaux de gris comme dans le cahier (gris, chrome, métal mat, bois, laque, pierre ; vérification : aucune couleur dans l'image) (numéros dans le commentaire de `GRAU`) (`STUFEN` dans le script). Un contrôle de ressemblance recalcule chaque
-objet et écarte les mauvaises réponses qui, par symétrie, sembleraient identiques à la bonne. Les images sont dessinées dans le
-navigateur par un shader WebGL maison, sans bibliothèque 3D. Les flèches sont définies comme dans les
-instructions du cahier (→ la face gauche vient devant, ← la droite, ↓ celle du haut, ↑ celle du bas) ;
-par exercice, une seule réponse mène à la vue de droite, au plus une réponse s'annule (→ ← etc.).
-Vérification : `scripts/raum-generator-pruefen.mjs`.
+script `assets/js/bausteine/raum-generator.js`) : génère des exercices avec un cube de verre sur trois niveaux
+(`STUFEN` dans le script). Treize types (`BAUARTEN`) : petites pièces dispersées (`KLEIN` : vis, seringue, os …, dont
+on vérifie par calcul qu'elles ne se touchent jamais), objets entiers (`GEGENSTAENDE`), arbre vasculaire, fils, blocs
+de construction, cubes à lettres, billes de métal et formes libres. L'angle de vue, le verre, les gris et le
+remplissage du cube ont été mesurés sur nos séries (décembre 2026, 219 images) ; niveaux de gris uniquement.
+- **Réponses :** on tire d'abord cinq suites de mouvements menant à cinq positions différentes, puis on tire au
+  sort celle qui est juste. Jamais l'inverse : si l'on construit les fausses à partir de la bonne, celle-ci se
+  trahit par ses points communs (auparavant 60 % de réussite sans les images, au hasard 20 %).
+- **Objet :** la position la plus lisible parmi plusieurs positions au hasard, puis ajusté exactement au cube. Si
+  une mauvaise réponse semble identique à la bonne par symétrie, un nouvel objet est tiré.
+- **Code** sur la feuille = valeur de départ et niveau, recrée le même jeu. Modifier l'ordre des tirages, les types
+  ou les niveaux rend les anciens codes invalides.
+- **Images :** shader WebGL maison sans bibliothèque 3D, dessinées en double taille puis réduites ; plus
+  grossières automatiquement sur les appareils lents.
+- **Flèches** comme dans les instructions du cahier : → la face gauche vient devant, ← la droite, ↓ celle du haut,
+  ↑ celle du bas.
+
+Vérification : `scripts/raum-generator-pruefen.mjs` (aussi la nuit dans le banc d'essai).
 
 **Générateur de tests de concentration** (bloc `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
 script `assets/js/bausteine/konztest-generator.js`) : génère un test de concentration à partir d'une famille de
