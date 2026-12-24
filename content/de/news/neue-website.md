@@ -44,7 +44,7 @@ Ganz neu ist der **Simulationsmodus**. Er übernimmt zu Hause die Rolle der Aufs
 
 ## Generator für Figuren und Fakten lernen
 
-Neben dem Simulationsmodus kommt bald ein Generator dazu, der dir beliebig viele neue Übungen für Figuren und Fakten lernen erstellt. Bei diesen beiden Untertests ist Übungsmaterial nach einmal Lernen verbraucht: Was du dir eingeprägt hast, kannst du nicht nochmal zum Üben verwenden. Er würfelt dir deshalb jedes Mal ein neues Set.
+Neben dem Simulationsmodus gibt es neu einen Generator, der dir beliebig viele neue Übungen für Figuren und Fakten lernen erstellt. Bei diesen beiden Untertests ist Übungsmaterial nach einmal Lernen verbraucht: Was du dir eingeprägt hast, kannst du nicht nochmal zum Üben verwenden. Er würfelt dir deshalb jedes Mal ein neues Set.
 
 Du übst wie am Testtag:
 
@@ -58,11 +58,11 @@ Die Zeiten sind wie am EMS voreingestellt, du kannst sie aber anpassen. Lieber a
 
 ![Einprägephase im Generator: Anleitung wie im Testheft und eine Liste von Personen mit Alter, Beruf, Eigenschaft und Diagnose](news/neue-website/fakten-generator.png "Fakten lernen: Jedes Set besteht aus neuen Personen, die du dir einprägst.")
 
-Der Generator ist im Moment noch in der Testphase und wird bald für alle freigeschaltet.
+Du findest den Generator auf der Seite [Figuren und Fakten lernen](/ems/uebungsaufgaben/figuren-fakten-lernen).
 
 ## Antwortbogen und Konzentrationstest per Foto auswerten
 
-Hast du eine Testsimulation zu Hause gelöst, musst du deine Antworten bald nicht mehr einzeln mit den Lösungen vergleichen. Fotografiere deinen ausgefüllten Antwortbogen oder lade einen Scan hoch: Die Website liest deine Markierungen und zeigt dir deine Punkte, total und für jeden Untertest. Auf dem Bild siehst du, was richtig und was falsch war und wo die richtige Lösung gewesen wäre. Was nicht eindeutig zu lesen war, ist orange umrandet, damit du es prüfen kannst.
+Hast du eine Testsimulation zu Hause gelöst, musst du deine Antworten nicht mehr einzeln mit den Lösungen vergleichen. Fotografiere deinen ausgefüllten Antwortbogen oder lade einen Scan hoch: Die Website liest deine Markierungen und zeigt dir deine Punkte, total und für jeden Untertest. Auf dem Bild siehst du, was richtig und was falsch war und wo die richtige Lösung gewesen wäre. Was nicht eindeutig zu lesen war, ist orange umrandet, damit du es prüfen kannst.
 
 ![Eingelesener Antwortbogen: angekreuzte Kästchen grün für richtig und rot für falsch, blau umrandet die richtige Lösung](news/neue-website/antwortbogen.jpg "Der eingelesene Antwortbogen: grün richtig, rot falsch, blau die richtige Lösung.")
 
@@ -70,7 +70,7 @@ Genauso funktioniert es beim Konzentrationstest – für die Testsimulationen, d
 
 ![Ausgewerteter Konzentrationstest: Rohwert 239 Punkte mit Aufstellung, darunter das Blatt mit grün, rot und blau eingekreisten Zeichen](news/neue-website/konzentrationstest.jpg "Konzentrationstest: der Rohwert und auf dem Blatt jedes Zeichen, das richtig, falsch oder ausgelassen ist.")
 
-Dein Foto verlässt dabei dein Gerät nicht: Gelesen und ausgewertet wird direkt in deinem Browser. Auch die Auswertung per Foto ist noch in der Testphase und wird bald für alle freigeschaltet.
+Dein Foto verlässt dabei dein Gerät nicht: Gelesen und ausgewertet wird direkt in deinem Browser. Beide Auswertungen findest du auf der Seite [Testsimulationen](/ems/testsimulationen), die für den Konzentrationstest auch direkt beim Untertest [Konzentriertes und sorgfältiges Arbeiten](/ems/uebungsaufgaben/konzentriertes-arbeiten).
 
 ## Vorbereitungskurse
 

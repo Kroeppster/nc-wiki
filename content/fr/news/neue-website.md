@@ -44,7 +44,7 @@ Nouveauté : le **mode simulation**. Chez toi, il joue le rôle de la personne q
 
 ## Générateur pour la mémorisation de figures et faits
 
-À côté du mode simulation arrive bientôt un générateur qui te crée autant de nouveaux exercices que tu veux pour l'apprentissage des figures et des faits. Pour ces deux sous-tests, le matériel d'exercice ne sert qu'une fois : ce que tu as mémorisé ne peut plus servir pour t'entraîner. Le générateur tire donc à chaque fois un nouveau jeu.
+À côté du mode simulation, il y a désormais un générateur qui te crée autant de nouveaux exercices que tu veux pour l'apprentissage des figures et des faits. Pour ces deux sous-tests, le matériel d'exercice ne sert qu'une fois : ce que tu as mémorisé ne peut plus servir pour t'entraîner. Le générateur tire donc à chaque fois un nouveau jeu.
 
 Tu t'entraînes comme le jour de l'examen :
 
@@ -58,11 +58,11 @@ Les temps sont préréglés comme à l'AMS, mais tu peux les adapter. Tu préfè
 
 ![Phase d'apprentissage dans le générateur : consigne comme dans le cahier de test et liste de personnes avec âge, profession, trait de caractère et diagnostic](news/neue-website/fr/fakten-generator.png "Mémorisation de faits : chaque jeu se compose de nouvelles personnes à mémoriser.")
 
-Le générateur est encore en phase de test et sera bientôt ouvert à tout le monde.
+Tu trouves le générateur sur la page [Mémorisation de figures et faits](/ems/uebungsaufgaben/figuren-fakten-lernen).
 
 ## Évaluer la feuille de réponses et le test de concentration par photo
 
-Si tu as fait une simulation de test chez toi, tu n'auras bientôt plus besoin de comparer une à une tes réponses avec les solutions. Photographie ta feuille de réponses remplie ou charge un scan : le site lit tes marques et t'affiche tes points, au total et pour chaque sous-test. Sur l'image, tu vois ce qui était juste, ce qui était faux et où se trouvait la bonne solution. Ce qui n'a pas pu être lu clairement est entouré en orange, pour que tu puisses le vérifier.
+Si tu as fait une simulation de test chez toi, tu n'as plus besoin de comparer une à une tes réponses avec les solutions. Photographie ta feuille de réponses remplie ou charge un scan : le site lit tes marques et t'affiche tes points, au total et pour chaque sous-test. Sur l'image, tu vois ce qui était juste, ce qui était faux et où se trouvait la bonne solution. Ce qui n'a pas pu être lu clairement est entouré en orange, pour que tu puisses le vérifier.
 
 ![Feuille de réponses évaluée : cases marquées en vert si c'est juste et en rouge si c'est faux, la bonne solution encadrée en bleu](news/neue-website/fr/antwortbogen.jpg "La feuille de réponses évaluée : vert juste, rouge faux, bleu la bonne solution.")
 
@@ -70,7 +70,7 @@ Le test de concentration fonctionne de la même manière – pour les simulation
 
 ![Test de concentration évalué : valeur brute de 239 points avec le détail du calcul, en dessous la feuille avec des signes entourés en vert, rouge et bleu](news/neue-website/fr/konzentrationstest.jpg "Test de concentration : la valeur brute et, sur la feuille, chaque signe marqué juste, marqué à tort ou omis.")
 
-Ta photo ne quitte pas ton appareil : la lecture et l'évaluation se font directement dans ton navigateur. L'évaluation par photo est elle aussi encore en phase de test et sera bientôt ouverte à tout le monde.
+Ta photo ne quitte pas ton appareil : la lecture et l'évaluation se font directement dans ton navigateur. Tu trouves les deux évaluations sur la page [Simulations de test](/ems/testsimulationen) ; celle du test de concentration est aussi disponible directement dans le sous-test [Travail avec soin et concentration](/ems/uebungsaufgaben/konzentriertes-arbeiten).
 
 ## Cours de préparation
 

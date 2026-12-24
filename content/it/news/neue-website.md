@@ -44,7 +44,7 @@ Novità: la **modalità simulazione**. A casa assume il ruolo della persona che 
 
 ## Generatore per la memorizzazione di figure e fatti
 
-Accanto alla modalità simulazione arriva presto un generatore che ti crea tutti i nuovi esercizi che vuoi per la memorizzazione di figure e fatti. Per questi due sottotest il materiale si usa una sola volta: ciò che hai memorizzato non serve più per esercitarti. Per questo il generatore estrae ogni volta un nuovo gruppo.
+Accanto alla modalità simulazione c'è ora un generatore che ti crea tutti i nuovi esercizi che vuoi per la memorizzazione di figure e fatti. Per questi due sottotest il materiale si usa una sola volta: ciò che hai memorizzato non serve più per esercitarti. Per questo il generatore estrae ogni volta un nuovo gruppo.
 
 Ti eserciti come il giorno d'esame:
 
@@ -58,11 +58,11 @@ I tempi sono preimpostati come all'AMS, ma puoi adattarli. Preferisci la carta? 
 
 ![Fase di apprendimento nel generatore: istruzioni come nel fascicolo del test e un elenco di persone con età, professione, tratto del carattere e diagnosi](news/neue-website/it/fakten-generator.png "Memorizzazione di fatti: ogni gruppo è composto da persone nuove da memorizzare.")
 
-Il generatore è ancora in fase di test e sarà presto disponibile per tutti.
+Trovi il generatore alla pagina [Memorizzazione di figure e fatti](/ems/uebungsaufgaben/figuren-fakten-lernen).
 
 ## Valutare il foglio delle risposte e il test di concentrazione con una foto
 
-Se hai svolto una simulazione del test a casa, presto non dovrai più confrontare una per una le tue risposte con le soluzioni. Fotografa il tuo foglio delle risposte compilato o carica una scansione: il sito legge i tuoi segni e ti mostra i punti, in totale e per ogni sottotest. Nell'immagine vedi che cosa era giusto, che cosa era sbagliato e dove si trovava la soluzione giusta. Ciò che non si è potuto leggere con certezza è contornato in arancione, così puoi controllarlo.
+Se hai svolto una simulazione del test a casa, non devi più confrontare una per una le tue risposte con le soluzioni. Fotografa il tuo foglio delle risposte compilato o carica una scansione: il sito legge i tuoi segni e ti mostra i punti, in totale e per ogni sottotest. Nell'immagine vedi che cosa era giusto, che cosa era sbagliato e dove si trovava la soluzione giusta. Ciò che non si è potuto leggere con certezza è contornato in arancione, così puoi controllarlo.
 
 ![Foglio delle risposte valutato: caselle segnate in verde se giuste e in rosso se sbagliate, la soluzione giusta contornata in blu](news/neue-website/it/antwortbogen.jpg "Il foglio delle risposte valutato: verde giusto, rosso sbagliato, blu la soluzione giusta.")
 
@@ -70,7 +70,7 @@ Il test di concentrazione funziona allo stesso modo – per le simulazioni del t
 
 ![Test di concentrazione valutato: valore grezzo di 239 punti con il dettaglio del calcolo, sotto il foglio con simboli cerchiati in verde, rosso e blu](news/neue-website/it/konzentrationstest.jpg "Test di concentrazione: il valore grezzo e, sul foglio, ogni simbolo segnato giusto, segnato per errore oppure omesso.")
 
-La tua foto non lascia il tuo dispositivo: lettura e valutazione avvengono direttamente nel tuo browser. Anche la valutazione con una foto è ancora in fase di test e sarà presto disponibile per tutti.
+La tua foto non lascia il tuo dispositivo: lettura e valutazione avvengono direttamente nel tuo browser. Trovi entrambe le valutazioni alla pagina [Simulazioni del test](/ems/testsimulationen); quella del test di concentrazione è disponibile anche direttamente nel sottotest [Lavorare accuratamente e concentrati](/ems/uebungsaufgaben/konzentriertes-arbeiten).
 
 ## Corsi di preparazione
 
