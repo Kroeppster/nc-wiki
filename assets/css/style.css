@@ -2226,7 +2226,7 @@ body.pm-aktiv{overflow:hidden;}
 .kg-beispiel-zeile{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-3);}
 .kg-beispiel{width:300px;max-width:100%;height:auto;color:var(--color-ink);}
 .kg-feld{overflow-x:auto;margin:var(--space-4) 0;border:1px solid var(--color-line);border-radius:var(--radius-md,8px);padding:var(--space-2);background:var(--color-paper);}
-.kg-raster{display:block;color:var(--color-ink);}
+.kg-raster{display:block;width:100%;height:auto;margin:0 auto;color:var(--color-ink);touch-action:manipulation;}
 .kg-raster .kg-z{cursor:pointer;}
 .kg-raster .kg-z:hover rect{fill:var(--color-line);}
 .kg-raster .kg-zn{font-size:10px;fill:var(--color-ink-faint);}

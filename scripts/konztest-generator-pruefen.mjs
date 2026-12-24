@@ -3,7 +3,8 @@
  * assets/js/bausteine/konztest-generator.js) auf der Alpha-Seite:
  *   1. ZEICHEN UND REGELN: in jeder Familie keine zwei gleichen Zeichnungen;
  *      jede Regel hat Ziele und Nicht-Ziele; in einem erzeugten Test ist
- *      etwa jedes vierte Zeichen ein Ziel (15-35 %), jede Zeile 40 Zeichen.
+ *      jede Zeile 40 Zeichen, davon genau 10 Ziele, nie dreimal dasselbe
+ *      Zeichen hintereinander.
  *   2. CODE: derselbe Code ergibt denselben Test, ein anderer einen anderen.
  *   3. ZAEHLUNG wie im Test: richtig - falsch - ausgelassen vor der letzten
  *      Markierung (an einem gebauten Beispiel nachgerechnet).
@@ -13,6 +14,9 @@
  *   5. KAMERATOOL: das gedruckte PDF jeder Familie als eigenen Konztest in
  *      «Konztest auswerten» hochladen - Raster und alle Ziele werden gelesen.
  *
+ *   6. BREITE: Computer 40 Zeichen je Reihe, Tablet 20, Handy 10 - nirgends
+ *      seitlich scrollen; gedreht bleiben die Markierungen und die Zaehlung.
+ *
  * Aufruf (Seite gebaut, Server auf 8123):  node scripts/konztest-generator-pruefen.mjs
  */
 import pw from './playwright.mjs';
@@ -20,8 +24,8 @@ const B = process.env.ADRESSE || 'http://127.0.0.1:8123';
 let ok = 0, nicht = 0;
 function pruef(name, bed, info){ if (bed) { ok++; console.log('  OK    ' + name); } else { nicht++; console.log('  NICHT ' + name + (info ? '  -> ' + info : '')); } }
 const browser = await pw.chromium.launch();
-async function neu(){
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+async function neu(opt = {}){
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...opt });
   await ctx.addInitScript(() => { try { localStorage.setItem('alpha-notice-seen', '1'); localStorage.setItem('cookie-consent', 'accepted'); } catch (e) {} });
   const p = await ctx.newPage(), js = [];
   p.on('pageerror', e => js.push(e.message));
@@ -47,6 +51,8 @@ console.log('\n=== Zeichen, Regeln, Code, Zaehlung ===');
         if (t.raster.length !== 40 || t.raster.some(zl => zl.length !== 40)) f.push(fam + ' ' + code + ': Raster nicht 40 x 40');
         let n = 0, zi = 0; t.raster.forEach(zl => zl.forEach(id => { n++; if (t.zeichen[id].ziel) zi++; }));
         anteile.push(zi / n);
+        if (t.raster.some(zl => zl.filter(id => t.zeichen[id].ziel).length !== 10)) f.push(fam + ' ' + code + ': nicht 10 Ziele je Zeile');
+        if (t.raster.some(zl => zl.some((id, c) => c > 1 && zl[c - 1] === id && zl[c - 2] === id))) f.push(fam + ' ' + code + ': dreimal dasselbe Zeichen');
       }
     }
     const a = D.erzeugen(4711, '', 40), b = D.erzeugen(4711, '', 40), c = D.erzeugen(4712, '', 40);
@@ -60,7 +66,7 @@ console.log('\n=== Zeichen, Regeln, Code, Zaehlung ===');
       anders: JSON.stringify(a.raster) !== JSON.stringify(c.raster), e, erwartet: { richtig: ziele.length - 1, falsch: 1, ausgelassen: 1 } };
   });
   pruef('keine gleichen Zeichnungen, jede Regel mit Zielen und Nicht-Zielen', r.f.length === 0, r.f.join(' | '));
-  pruef('Raster 40 x 40, Ziele je Test 15-35 %', r.f.length === 0 && r.min > 0.15 && r.max < 0.35, r.min.toFixed(3) + ' - ' + r.max.toFixed(3));
+  pruef('200 Tests: Raster 40 x 40, je Zeile genau 10 Ziele, nie dreimal dasselbe Zeichen', r.f.length === 0 && r.min === 0.25 && r.max === 0.25, r.min + ' - ' + r.max);
   pruef('gleicher Code = gleicher Test, anderer Code = anderer Test', r.gleich && r.anders);
   pruef('Zaehlung: richtig - falsch - ausgelassen', r.e.richtig === r.erwartet.richtig && r.e.falsch === 1 && r.e.ausgelassen === 1
     && r.e.punkte === r.erwartet.richtig - 2, JSON.stringify(r.e) + ' erwartet ' + JSON.stringify(r.erwartet));
@@ -117,6 +123,33 @@ for (const [lang, vorsatz, wort] of [['de', '', 'Markieren Sie'], ['fr', '/fr', 
   }
   pruef(`${lang}: keine JS-Fehler`, js.length === 0, js.join(' | '));
   await ctx.close();
+}
+console.log('\n=== Breite: Computer, Tablet, Handy ===');
+{
+  const messen = p => p.evaluate(() => { const f = document.getElementById('kg-feld'), z = [...f.querySelectorAll('.kg-z')], o = z[0].getBoundingClientRect().top;
+    return { reihe: z.filter(g => Math.abs(g.getBoundingClientRect().top - o) < 2).length, px: z[0].querySelector('rect').getBoundingClientRect().width,
+      scrollt: f.scrollWidth > f.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1, striche: f.querySelectorAll('.kg-strich').length }; });
+  const finger = { isMobile: true, hasTouch: true };
+  for (const [name, opt, reihe, min] of [['Computer', {}, 40, 18], ['Tablet', { ...finger, viewport: { width: 820, height: 1180 } }, 20, 27], ['Handy', { ...finger, viewport: { width: 390, height: 844 } }, 10, 25]]){
+    const { ctx, p, js } = await neu(opt);
+    await p.goto(B + '/alpha/', { waitUntil: 'networkidle' });
+    await p.evaluate(() => { window.NCWikiKonztestStart = 2024; });
+    await p.fill('#kg-zeit', '0'); await p.click('#kg-los'); await p.waitForSelector('#kg-phase:not([hidden])');
+    let m = await messen(p);
+    pruef(`${name}: ${reihe} Zeichen je Reihe, gross genug, kein seitliches Scrollen`, m.reihe === reihe && !m.scrollt && m.px >= min, JSON.stringify(m));
+    if (name === 'Handy'){
+      const ziele = await p.evaluate(() => { const t = window.NCWikiKonztestGenDebug.test, z = []; let n = 0;
+        t.raster.forEach(zl => zl.forEach(id => { if (t.zeichen[id].ziel && z.length < 12) z.push(n); n++; })); return z; });
+      for (const n of ziele) await p.locator(`#kg-feld .kg-z[data-n="${n}"]`).tap();
+      await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(300);
+      m = await messen(p);
+      pruef('Handy gedreht: neu umbrochen, 12 Markierungen bleiben', m.reihe === 20 && m.striche === 12 && !m.scrollt, JSON.stringify(m));
+      await p.click('#kg-fertig');
+      pruef('Handy: 12 Ziele in Folge = 12 Punkte', /^12\b/.test((await p.textContent('#kg-punkte')).trim()), await p.textContent('#kg-punkte'));
+    }
+    pruef(`${name}: keine JS-Fehler`, js.length === 0, js.join(' | '));
+    await ctx.close();
+  }
 }
 console.log('\n=== Gedrucktes PDF in «Konztest auswerten» (eigener Konztest) ===');
 // Je Familie: Druck als PDF, auf «Testsimulationen» als eigenen Konztest

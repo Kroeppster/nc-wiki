@@ -962,8 +962,9 @@ Ist sie freigegeben, wandert der Baustein auf die echte Seite.
 Skript `assets/js/bausteine/konztest-generator.js`): würfelt einen Konzentrationstest aus einer
 Zeichenfamilie und einer Regel (`FAMILIEN` im Skript: Fahnen, Säulen, Waagen, Treppen, Häuser, je zwei bis drei
 Regeln; Regeltexte `kg_regel_…` in `i18n`). **Bewusst keine Zeichen des privaten Formatierungstools** –
-neue Familien nur, wenn es sie dort nicht gibt. Etwa jedes vierte Zeichen ist ein Ziel; ein Code auf dem
-Blatt erzeugt denselben Test wieder. Gedruckt: Anleitung mit Beispielzeile, Testseite im Raster der echten
+neue Familien nur, wenn es sie dort nicht gibt. Jede Zeile hat genau 10 Ziele (wie unsere Serien);
+ein Code auf dem Blatt erzeugt denselben Test wieder. Am Computer steht eine Zeile ganz nebeneinander, auf Tablet
+und Handy wird sie umbrochen (20 bzw. 10 Zeichen), gezählt wird gleich. Gedruckt: Anleitung mit Beispielzeile, Testseite im Raster der echten
 Konztests in Magenta, Lösungsblatt mit Kästchen – dieses PDF liest «Konzentrationstest auswerten» als
 eigenen Konztest. Jedes Zeichen muss ein zusammenhängender Fleck sein, mittig im Feld (das Kameratool
 findet die Spalten über die Mitte der Zeichen). Prüfung: `scripts/konztest-generator-pruefen.mjs`

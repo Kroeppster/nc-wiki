@@ -169,7 +169,7 @@
   // uebrigen sind oft «Beinahe-Ziele» (eine Eigenschaft anders), damit genau
   // hingeschaut werden muss. Der Code (Startwert) steht auf dem Blatt: Derselbe
   // Code ergibt immer denselben Test.
-  var SPALTEN = 40;
+  var SPALTEN = 40, ZIELE_JE_ZEILE = 10;
   function erzeugen(code, familie, zeilen){
     // Die Zufallszahl fuer die Familie wird immer gezogen - so ergibt derselbe
     // Startwert denselben Test, ob die Familie gewaehlt oder gewuerfelt ist.
@@ -179,14 +179,21 @@
     var ziele = alle.filter(function(s){ return s.ziel; }), andere = alle.filter(function(s){ return !s.ziel; });
     function aehnlich(a, b){ var n = 0; for (var k in a.e) if (JSON.stringify(a.e[k]) !== JSON.stringify(b.e[k])) n++; return n === 1; }
     var nahe = andere.filter(function(s){ return ziele.some(function(t){ return aehnlich(s, t); }); });
+    // GENAU 10 ZIELE JE ZEILE wie in unseren Serien und der Testsimulation 2026
+    // (data/konztest.yaml: 17 von 23 Konztests; vorher schwankte es zwischen 1
+    // und 21). Zuerst die Plaetze der Ziele, dann die Zeichen.
     var raster = [];
     for (var r = 0; r < zeilen; r++){
-      var zeile = [];
-      for (var c = 0; c < SPALTEN; c++){
-        var w = z(), s = w < 0.25 ? ziele[Math.floor(z() * ziele.length)]
-          : (w < 0.7 && nahe.length ? nahe[Math.floor(z() * nahe.length)] : andere[Math.floor(z() * andere.length)]);
-        // nie dreimal dasselbe Zeichen hintereinander
-        if (c >= 2 && zeile[c - 1] === s.id && zeile[c - 2] === s.id){ c--; continue; }
+      var plaetze = [], zeile = [], c, j, h, s;
+      for (c = 0; c < SPALTEN; c++) plaetze.push(c < ZIELE_JE_ZEILE);
+      for (c = SPALTEN - 1; c > 0; c--){ j = Math.floor(z() * (c + 1)); h = plaetze[c]; plaetze[c] = plaetze[j]; plaetze[j] = h; }
+      for (c = 0; c < SPALTEN; c++){
+        // nie dreimal dasselbe Zeichen hintereinander (jede Regel hat mindestens
+        // zwei verschiedene Ziele und viele andere Zeichen, das endet immer)
+        do {
+          var aus = plaetze[c] ? ziele : (z() < 0.6 && nahe.length ? nahe : andere);
+          s = aus[Math.floor(z() * aus.length)];
+        } while (c >= 2 && zeile[c - 1] === s.id && zeile[c - 2] === s.id);
         zeile.push(s.id);
       }
       raster.push(zeile);
@@ -225,15 +232,27 @@
   }
 
   // --- Am Bildschirm ---------------------------------------------------------
-  var test = null, markiert = [], laufend = null;
-  var ZELLE = 28;
+  var test = null, markiert = [], laufend = null, gezeichnet = 0, ergebnis = null;
+  var ZELLE = 28, RAND = 30;
+  // Wie viele Zeichen nebeneinander? Mit der Maus die ganze Zeile (40), auf die
+  // Breite verkleinert (etwa so gross wie gedruckt). Auf dem Handy oder in einem
+  // schmalen Fenster waere das zu klein zum Tippen: Dort wird jede Zeile
+  // umbrochen (20 oder 10 nebeneinander) statt seitlich gescrollt. Gelesen und
+  // gezaehlt wird gleich - die Reihenfolge der Zeichen aendert sich nicht.
+  function jeReihe(){
+    var breite = wurzel.clientWidth, maus = !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (breite >= SPALTEN * ZELLE + RAND || (maus && breite >= 700)) return SPALTEN;
+    return breite >= 580 ? 20 : 10;
+  }
   function zeige(id){ ['kg-start', 'kg-phase', 'kg-ergebnis'].forEach(function(x){ el(x).hidden = x !== id; }); }
   function rasterSvg(mitLoesung){
-    var t = test, w = SPALTEN * ZELLE + 30, h = t.raster.length * ZELLE + 4, n = 0, inhalt = '';
+    var t = test, je = jeReihe(), reihen = SPALTEN / je, block = reihen * ZELLE + (reihen > 1 ? 12 : 0);
+    var w = je * ZELLE + RAND, h = t.raster.length * block + 4, n = 0, inhalt = '';
+    gezeichnet = je;
     t.raster.forEach(function(zeile, r){
-      inhalt += '<text x="0" y="' + (r * ZELLE + 16) + '" class="kg-zn">' + (r + 1) + '</text>';
+      inhalt += '<text x="0" y="' + (r * block + 20) + '" class="kg-zn">' + (r + 1) + '</text>';
       zeile.forEach(function(id, c){
-        var x = 30 + c * ZELLE, y = r * ZELLE + 2, klasse = '';
+        var x = RAND + (c % je) * ZELLE, y = r * block + Math.floor(c / je) * ZELLE + 2, klasse = '';
         if (mitLoesung){
           var ziel = istZiel(t, id), m = markiert[n], erg = mitLoesung;
           klasse = m && ziel ? 'kg-ok' : m ? 'kg-falsch' : ziel && n < erg.letzte ? 'kg-aus' : ziel ? 'kg-ziel' : '';
@@ -244,7 +263,7 @@
         n++;
       });
     });
-    return '<svg class="kg-raster" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="group" aria-label="' + T.titel + '">' + defs(t, 'kg-s') + inhalt + '</svg>';
+    return '<svg class="kg-raster" viewBox="0 0 ' + w + ' ' + h + '" style="max-width:' + Math.round(w * 1.25) + 'px" role="group" aria-label="' + T.titel + '">' + defs(t, 'kg-s') + inhalt + '</svg>';
   }
   function strich(x, y){ return '<line class="kg-strich" x1="' + (x + 2) + '" y1="' + (y + ZELLE - 2) + '" x2="' + (x + ZELLE - 2) + '" y2="' + (y + 2) + '"/>'; }
   function regelText(){ return T.regeln[test.regel]; }
@@ -290,9 +309,15 @@
     if (alt) alt.parentNode.removeChild(alt);
     else { var r = g.querySelector('rect'); g.insertAdjacentHTML('beforeend', strich(+r.getAttribute('x'), +r.getAttribute('y'))); }
   });
+  // Handy gedreht oder Fenster verkleinert: neu umbrechen, Markierungen bleiben
+  window.addEventListener('resize', function(){
+    if (!test || jeReihe() === gezeichnet) return;
+    if (!el('kg-phase').hidden) el('kg-feld').innerHTML = rasterSvg(false);
+    else if (!el('kg-ergebnis').hidden) el('kg-loesung').innerHTML = rasterSvg(ergebnis);
+  });
   function auswerten(){
     clearInterval(laufend);
-    var erg = zaehlen(test, markiert);
+    var erg = ergebnis = zaehlen(test, markiert);
     el('kg-punkte').textContent = T.punkte.replace('{n}', erg.punkte);
     el('kg-zaehlung').textContent = T.zaehlung.replace('{r}', erg.richtig).replace('{f}', erg.falsch).replace('{a}', erg.ausgelassen);
     el('kg-loesung').innerHTML = rasterSvg(erg);
