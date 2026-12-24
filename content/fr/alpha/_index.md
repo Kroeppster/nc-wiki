@@ -44,7 +44,8 @@ raum-generator
 ## Test de concentration (générateur)
 
 Génère un nouveau test de concentration : 40 lignes de 40 signes, avec une règle
-indiquant les signes à marquer. Les signes sont nos propres familles (drapeaux,
+indiquant les signes à marquer – souvent, le signe suivant compte aussi, comme dans la
+plupart de nos tests de concentration. Les signes sont nos propres familles (drapeaux,
 colonnes, balances, escaliers, maisons), volontairement différentes de celles de notre
 outil de mise en forme. À l'écran avec chronomètre et évaluation comme dans le
 test (justes moins fausses moins oubliés), imprimé avec instructions, page de

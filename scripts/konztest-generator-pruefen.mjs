@@ -6,6 +6,8 @@
  *      jede Zeile 40 Zeichen, davon genau 10 Ziele, nie dreimal dasselbe
  *      Zeichen hintereinander.
  *   2. CODE: derselbe Code ergibt denselben Test, ein anderer einen anderen.
+ *      Jedes Ziel wird aus der Regel nachgerechnet (auch die Regeln mit dem
+ *      naechsten Zeichen); jede Regel kommt vor.
  *   3. ZAEHLUNG wie im Test: richtig - falsch - ausgelassen vor der letzten
  *      Markierung (an einem gebauten Beispiel nachgerechnet).
  *   4. BEDIENUNG in DE/FR/IT: starten, Zeichen antippen (und wieder weg),
@@ -42,16 +44,20 @@ console.log('\n=== Zeichen, Regeln, Code, Zaehlung ===');
     for (const [name, fam] of Object.entries(D.FAMILIEN)){
       const z = fam.zeichen(), svgs = new Set(z.map(s => s.svg));
       if (svgs.size !== z.length) f.push(name + ': gleiche Zeichnungen');
-      fam.regeln.forEach(rg => { const n = z.filter(s => rg.ziel(s.e)).length; if (!n || n === z.length) f.push(name + '/' + rg.id + ': ' + n + ' Ziele von ' + z.length); });
+      fam.regeln.forEach(rg => { if (!rg.ziel) return; const n = z.filter(s => rg.ziel(s.e)).length; if (!n || n === z.length) f.push(name + '/' + rg.id + ': ' + n + ' Ziele von ' + z.length); });
+      if (!fam.regeln.some(rg => rg.paar) || !fam.regeln.some(rg => rg.ziel)) f.push(name + ': eine Art Regel fehlt');
     }
-    const anteile = [];
+    const anteile = [], benutzt = {}; let paare = 0;
     for (let code = 1; code <= 40; code++){
       for (const fam of Object.keys(D.FAMILIEN)){
         const t = D.erzeugen(code * 7919, fam, 40);
         if (t.raster.length !== 40 || t.raster.some(zl => zl.length !== 40)) f.push(fam + ' ' + code + ': Raster nicht 40 x 40');
-        let n = 0, zi = 0; t.raster.forEach(zl => zl.forEach(id => { n++; if (t.zeichen[id].ziel) zi++; }));
+        let n = 0, zi = 0; t.ziele.forEach(zl => zl.forEach(v => { n++; if (v) zi++; }));
+        // Ziele unabhaengig aus der Regel nachgerechnet, Zeichen fuer Zeichen
+        const rg = D.FAMILIEN[t.familie].regeln.find(x => x.id === t.regel); benutzt[t.regel] = 1; paare += t.paar ? 1 : 0;
+        t.raster.forEach((zl, r) => zl.forEach((id, c) => { const e = t.zeichen[id].e, soll = rg.paar ? c < 39 && rg.paar(e, t.zeichen[zl[c + 1]].e) : rg.ziel(e); if (!!soll !== t.ziele[r][c]) f.push(t.regel + ' ' + code + ': Ziel falsch ' + r + '/' + c); }));
         anteile.push(zi / n);
-        if (t.raster.some(zl => zl.filter(id => t.zeichen[id].ziel).length !== 10)) f.push(fam + ' ' + code + ': nicht 10 Ziele je Zeile');
+        if (t.ziele.some(zl => zl.filter(v => v).length !== 10)) f.push(fam + ' ' + code + ': nicht 10 Ziele je Zeile');
         if (t.raster.some(zl => zl.some((id, c) => c > 1 && zl[c - 1] === id && zl[c - 2] === id))) f.push(fam + ' ' + code + ': dreimal dasselbe Zeichen');
       }
     }
@@ -59,14 +65,15 @@ console.log('\n=== Zeichen, Regeln, Code, Zaehlung ===');
     // Zaehlung: Ziele der ersten zwei Zeilen markieren, dazu ein falsches, und
     // ein Ziel davor auslassen
     const t = D.erzeugen(99, 'saeule', 40), m = []; let n = 0, ziele = [], andere = [];
-    t.raster.slice(0, 2).forEach(zl => zl.forEach(id => { (t.zeichen[id].ziel ? ziele : andere).push(n); n++; }));
+    t.ziele.slice(0, 2).forEach(zl => zl.forEach(v => { (v ? ziele : andere).push(n); n++; }));
     ziele.forEach(i => { m[i] = true; }); m[andere[0]] = true; m[ziele[0]] = false;
     const e = D.zaehlen(t, m);
-    return { f, min: Math.min(...anteile), max: Math.max(...anteile), gleich: JSON.stringify(a.raster) === JSON.stringify(b.raster) && a.regel === b.regel,
+    return { f, paare: paare / anteile.length, fehlt: Object.values(D.FAMILIEN).flatMap(x => x.regeln.map(y => y.id)).filter(x => !benutzt[x]), min: Math.min(...anteile), max: Math.max(...anteile), gleich: JSON.stringify(a.raster) === JSON.stringify(b.raster) && a.regel === b.regel,
       anders: JSON.stringify(a.raster) !== JSON.stringify(c.raster), e, erwartet: { richtig: ziele.length - 1, falsch: 1, ausgelassen: 1 } };
   });
   pruef('keine gleichen Zeichnungen, jede Regel mit Zielen und Nicht-Zielen', r.f.length === 0, r.f.join(' | '));
   pruef('200 Tests: Raster 40 x 40, je Zeile genau 10 Ziele, nie dreimal dasselbe Zeichen', r.f.length === 0 && r.min === 0.25 && r.max === 0.25, r.min + ' - ' + r.max);
+  pruef('jede Regel kommt vor, etwa drei von vier Tests mit dem naechsten Zeichen', r.fehlt.length === 0 && r.paare > 0.6 && r.paare < 0.9, r.fehlt.join(' ') + ' ' + r.paare);
   pruef('gleicher Code = gleicher Test, anderer Code = anderer Test', r.gleich && r.anders);
   pruef('Zaehlung: richtig - falsch - ausgelassen', r.e.richtig === r.erwartet.richtig && r.e.falsch === 1 && r.e.ausgelassen === 1
     && r.e.punkte === r.erwartet.richtig - 2, JSON.stringify(r.e) + ' erwartet ' + JSON.stringify(r.erwartet));
@@ -83,11 +90,13 @@ for (const [lang, vorsatz, wort] of [['de', '', 'Markieren Sie'], ['fr', '/fr', 
   await p.click('#kg-los');
   await p.waitForSelector('#kg-phase:not([hidden])');
   const regel = await p.textContent('#kg-regel');
+  // Beide Arten Regeln: Hinweis zum naechsten Zeichen nur, wo er hingehoert
+  pruef(`${lang}: Hinweis zum naechsten Zeichen nur bei solchen Regeln`, (await p.textContent('#kg-hinweis') !== '') === await p.evaluate(() => window.NCWikiKonztestGenDebug.test.paar));
   pruef(`${lang}: Regel in der Sprache`, regel.startsWith(wort), regel);
   pruef(`${lang}: 1600 Zeichen am Bildschirm`, await p.locator('#kg-feld .kg-z').count() === 1600);
   // die ersten drei Ziele antippen, eines wieder weg
   const ziele = await p.evaluate(() => { const t = window.NCWikiKonztestGenDebug.test, z = []; let n = 0;
-    t.raster.forEach(zl => zl.forEach(id => { if (t.zeichen[id].ziel && z.length < 3) z.push(n); n++; })); return z; });
+    t.ziele.forEach(zl => zl.forEach(v => { if (v && z.length < 3) z.push(n); n++; })); return z; });
   for (const n of ziele) await p.click(`#kg-feld .kg-z[data-n="${n}"]`);
   await p.click(`#kg-feld .kg-z[data-n="${ziele[2]}"]`);
   pruef(`${lang}: Antippen markiert, nochmals tippen nimmt zurueck`, await p.locator('#kg-feld .kg-strich').count() === 2);
@@ -103,7 +112,7 @@ for (const [lang, vorsatz, wort] of [['de', '', 'Markieren Sie'], ['fr', '/fr', 
     const blatt = s[1] && s[1].querySelector('.kg-blatt'), loes = s[2] && s[2].querySelector('.kg-blatt');
     return { seiten: s.length, zeichen: blatt ? blatt.querySelectorAll('use').length : 0, farbe: blatt ? blatt.style.color : '',
       kaestchen: loes ? loes.querySelectorAll('rect').length : 0, schwarz: loes ? loes.querySelectorAll('rect[fill="#000"]').length : 0,
-      ziele: (() => { const t = window.NCWikiKonztestGenDebug.test; let n = 0; t.raster.forEach(zl => zl.forEach(id => { if (t.zeichen[id].ziel) n++; })); return n; })(),
+      ziele: (() => { const t = window.NCWikiKonztestGenDebug.test; let n = 0; t.ziele.forEach(zl => zl.forEach(v => { if (v) n++; })); return n; })(),
       text: s.map(x => x.textContent).join(' ') };
   });
   pruef(`${lang}: Druck: Anleitung, Testseite, Loesungsblatt`, d.seiten === 3, d.seiten);
@@ -137,9 +146,15 @@ console.log('\n=== Breite: Computer, Tablet, Handy ===');
     await p.fill('#kg-zeit', '0'); await p.click('#kg-los'); await p.waitForSelector('#kg-phase:not([hidden])');
     let m = await messen(p);
     pruef(`${name}: ${reihe} Zeichen je Reihe, gross genug, kein seitliches Scrollen`, m.reihe === reihe && !m.scrollt && m.px >= min, JSON.stringify(m));
+    if (name === 'Computer'){
+      // Tastatur: drei nach rechts, eine Zeile runter, markieren
+      await p.focus('#kg-feld'); await p.keyboard.press('Tab'); await p.keyboard.press('Shift+Tab');
+      for (const t of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowDown', ' ']) await p.keyboard.press(t);
+      pruef('Tastatur: Pfeile und Leertaste markieren das Zeichen', await p.locator('#kg-feld .kg-z[data-n="43"].kg-hier .kg-strich').count() === 1 && await p.locator('#kg-feld .kg-strich').count() === 1);
+    }
     if (name === 'Handy'){
       const ziele = await p.evaluate(() => { const t = window.NCWikiKonztestGenDebug.test, z = []; let n = 0;
-        t.raster.forEach(zl => zl.forEach(id => { if (t.zeichen[id].ziel && z.length < 12) z.push(n); n++; })); return z; });
+        t.ziele.forEach(zl => zl.forEach(v => { if (v && z.length < 12) z.push(n); n++; })); return z; });
       for (const n of ziele) await p.locator(`#kg-feld .kg-z[data-n="${n}"]`).tap();
       await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(300);
       m = await messen(p);
@@ -157,13 +172,13 @@ console.log('\n=== Gedrucktes PDF in «Konztest auswerten» (eigener Konztest) =
 {
   const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path');
   const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'kg-'));
-  for (const fam of ['fahne', 'saeule', 'waage', 'treppe', 'haus']){
+  await Promise.all(['fahne', 'saeule', 'waage', 'treppe', 'haus'].map(async (fam, i) => {
     const a = await neu();
     await a.p.goto(B + '/alpha/', { waitUntil: 'networkidle' });
-    await a.p.selectOption('#kg-familie', fam);
+    await a.p.selectOption('#kg-familie', fam); await a.p.selectOption('#kg-art', i % 2 ? 'einzeln' : 'paar');
     await a.p.evaluate(() => { window.NCWikiKonztestStart = 777; window.print = () => {}; });
     await a.p.click('#kg-drucken');
-    const ziele = await a.p.evaluate(() => { const t = window.NCWikiKonztestGenDebug.test; return t.raster.map(zl => zl.map(id => t.zeichen[id].ziel ? 1 : 0).join('')).join(''); });
+    const ziele = await a.p.evaluate(() => { const t = window.NCWikiKonztestGenDebug.test; return t.ziele.map(zl => zl.map(v => v ? 1 : 0).join('')).join(''); });
     await a.p.emulateMedia({ media: 'print' });
     const pdf = path.join(ordner, fam + '.pdf');
     await a.p.pdf({ path: pdf, preferCSSPageSize: true, printBackground: true });
@@ -177,7 +192,7 @@ console.log('\n=== Gedrucktes PDF in «Konztest auswerten» (eigener Konztest) =
     const anders = k ? [...ziele].filter((v, i) => k.ziele.join('')[i] !== v).length : -1;
     pruef(`${fam}: gelesen, alle 1600 Ziele gleich`, anders === 0, k ? anders + ' anders' : await e.p.textContent('#kt-eigen-status'));
     await e.ctx.close();
-  }
+  }));
   fs.rmSync(ordner, { recursive: true, force: true });
 }
 await browser.close();

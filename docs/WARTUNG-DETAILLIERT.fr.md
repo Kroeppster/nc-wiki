@@ -990,9 +990,11 @@ Vérification : `scripts/raum-generator-pruefen.mjs` (aussi la nuit dans le banc
 
 **Générateur de tests de concentration** (bloc `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
 script `assets/js/bausteine/konztest-generator.js`) : génère un test de concentration à partir d'une famille de
-signes et d'une règle (`FAMILIEN` dans le script : drapeaux, colonnes, balances, escaliers, maisons, deux ou trois règles
+signes et d'une règle (`FAMILIEN` dans le script : drapeaux, colonnes, balances, escaliers, maisons, trois à cinq règles
 chacune ; textes des règles `kg_regel_…` dans `i18n`). **Volontairement aucun signe de l'outil de mise en forme
-privé** – de nouvelles familles seulement si elles n'y existent pas. Chaque ligne contient exactement 10 cibles
+privé** – de nouvelles familles seulement si elles n'y existent pas. Deux types de règles : le signe
+seul (`ziel`) ou avec le signe suivant à droite (`paar`, dans trois tests sur quatre – comme 17 de nos 23 tests de
+concentration ; le dernier signe d'une ligne n'est alors jamais une cible). Chaque ligne contient exactement 10 cibles
 (comme nos séries) ; un code sur la feuille recrée le même test. Sur ordinateur, une ligne tient en largeur ; sur
 tablette et téléphone, elle est coupée (20 ou 10 signes), le décompte reste le même. Imprimé : instructions avec ligne d'exemple, page de test dans la
 grille des vrais tests de concentration en magenta, feuille de solutions avec cases – « Évaluer le test de

@@ -2230,6 +2230,7 @@ body.pm-aktiv{overflow:hidden;}
 .kg-raster{display:block;width:100%;height:auto;margin:0 auto;color:var(--color-ink);touch-action:manipulation;}
 .kg-raster .kg-z{cursor:pointer;}
 .kg-raster .kg-z:hover rect{fill:var(--color-line);}
+.kg-raster .kg-hier rect{stroke:var(--color-ink);stroke-width:2;fill:var(--color-line);}
 .kg-raster .kg-zn{font-size:10px;fill:var(--color-ink-faint);}
 .kg-raster .kg-strich{stroke:var(--color-ink);stroke-width:2.2;stroke-linecap:round;}
 .kg-raster .kg-ok{color:var(--ab-richtig,#0f6b2e);} .kg-raster .kg-ok .kg-strich{stroke:var(--ab-richtig,#0f6b2e);}

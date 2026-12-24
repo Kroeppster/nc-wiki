@@ -967,9 +967,11 @@ Ist sie freigegeben, wandert der Baustein auf die echte Seite.
 
 **Konztest-Generator** (Baustein `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
 Skript `assets/js/bausteine/konztest-generator.js`): würfelt einen Konzentrationstest aus einer
-Zeichenfamilie und einer Regel (`FAMILIEN` im Skript: Fahnen, Säulen, Waagen, Treppen, Häuser, je zwei bis drei
+Zeichenfamilie und einer Regel (`FAMILIEN` im Skript: Fahnen, Säulen, Waagen, Treppen, Häuser, je drei bis fünf
 Regeln; Regeltexte `kg_regel_…` in `i18n`). **Bewusst keine Zeichen des privaten Formatierungstools** –
-neue Familien nur, wenn es sie dort nicht gibt. Jede Zeile hat genau 10 Ziele (wie unsere Serien);
+neue Familien nur, wenn es sie dort nicht gibt. Zwei Arten von Regeln: nur das Zeichen
+selbst (`ziel`) oder zusammen mit dem nächsten Zeichen rechts (`paar`, in drei von vier Tests – so sind 17 unserer 23
+Konztests aufgebaut; das letzte Zeichen einer Zeile ist dann nie ein Ziel). Jede Zeile hat genau 10 Ziele (wie unsere Serien);
 ein Code auf dem Blatt erzeugt denselben Test wieder. Am Computer steht eine Zeile ganz nebeneinander, auf Tablet
 und Handy wird sie umbrochen (20 bzw. 10 Zeichen), gezählt wird gleich. Gedruckt: Anleitung mit Beispielzeile, Testseite im Raster der echten
 Konztests in Magenta, Lösungsblatt mit Kästchen – dieses PDF liest «Konzentrationstest auswerten» als

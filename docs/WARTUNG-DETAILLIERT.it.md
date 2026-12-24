@@ -972,9 +972,11 @@ Verifica: `scripts/raum-generator-pruefen.mjs` (anche di notte nel banco di prov
 
 **Generatore di test di concentrazione** (blocco `konztest-generator`, `layouts/partials/bausteine/konztest-generator.html`,
 script `assets/js/bausteine/konztest-generator.js`): genera un test di concentrazione da una famiglia di simboli e
-una regola (`FAMILIEN` nello script: bandiere, colonne, bilance, scale, case, due o tre regole ciascuna; testi delle
+una regola (`FAMILIEN` nello script: bandiere, colonne, bilance, scale, case, da tre a cinque regole ciascuna; testi delle
 regole `kg_regel_…` in `i18n`). **Volutamente nessun simbolo dello strumento di impaginazione privato** – nuove
-famiglie solo se lì non esistono. Ogni riga ha esattamente 10 obiettivi (come le nostre serie); un codice sul foglio
+famiglie solo se lì non esistono. Due tipi di regole: solo il simbolo (`ziel`) o insieme al simbolo
+successivo a destra (`paar`, in tre test su quattro – come 17 dei nostri 23 test di concentrazione; l'ultimo simbolo
+di una riga non è allora mai un obiettivo). Ogni riga ha esattamente 10 obiettivi (come le nostre serie); un codice sul foglio
 ricrea lo stesso test. Al computer una riga sta tutta in larghezza; su tablet e telefono va a capo (20 o 10 simboli),
 il conteggio resta uguale. Stampato: istruzioni con riga d'esempio, pagina del test nella griglia dei veri test di concentrazione in
 magenta, foglio delle soluzioni con caselle – «Valutare il test di concentrazione» legge questo PDF come test

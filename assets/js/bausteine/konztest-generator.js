@@ -15,6 +15,8 @@
     loesungen: {{ i18n "ems_loesungen" | jsonify | safeJS }},
     code: {{ i18n "kg_code" | jsonify | safeJS }},
     zeile: {{ i18n "kg_zeile" | jsonify | safeJS }},
+    paar: {{ i18n "kg_paar_hinweis" | jsonify | safeJS }},
+    umbruch: {{ i18n "kg_paar_umbruch" | jsonify | safeJS }},
     regeln: {
       fahne1: {{ i18n "kg_regel_fahne_1" | jsonify | safeJS }},
       fahne2: {{ i18n "kg_regel_fahne_2" | jsonify | safeJS }},
@@ -29,7 +31,16 @@
       treppe3: {{ i18n "kg_regel_treppe_3" | jsonify | safeJS }},
       haus1: {{ i18n "kg_regel_haus_1" | jsonify | safeJS }},
       haus2: {{ i18n "kg_regel_haus_2" | jsonify | safeJS }},
-      haus3: {{ i18n "kg_regel_haus_3" | jsonify | safeJS }}
+      haus3: {{ i18n "kg_regel_haus_3" | jsonify | safeJS }},
+      fahne4: {{ i18n "kg_regel_fahne_4" | jsonify | safeJS }},
+      fahne5: {{ i18n "kg_regel_fahne_5" | jsonify | safeJS }},
+      saeule4: {{ i18n "kg_regel_saeule_4" | jsonify | safeJS }},
+      saeule5: {{ i18n "kg_regel_saeule_5" | jsonify | safeJS }},
+      waage3: {{ i18n "kg_regel_waage_3" | jsonify | safeJS }},
+      treppe4: {{ i18n "kg_regel_treppe_4" | jsonify | safeJS }},
+      treppe5: {{ i18n "kg_regel_treppe_5" | jsonify | safeJS }},
+      haus4: {{ i18n "kg_regel_haus_4" | jsonify | safeJS }},
+      haus5: {{ i18n "kg_regel_haus_5" | jsonify | safeJS }}
     }
   };
   function el(id){ return document.getElementById(id); }
@@ -71,7 +82,9 @@
       regeln: [
         { id: 'fahne1', ziel: function(e){ return e.form === 'dreieck' && e.seite === 'rechts'; } },
         { id: 'fahne2', ziel: function(e){ return e.hoehe === 'oben' && e.seite === 'links'; } },
-        { id: 'fahne3', ziel: function(e){ return e.form === 'rechteck' && e.hoehe === 'unten'; } }
+        { id: 'fahne3', ziel: function(e){ return e.form === 'rechteck' && e.hoehe === 'unten'; } },
+        { id: 'fahne4', paar: function(e, n){ return e.seite === 'rechts' && n.seite === 'links'; } },
+        { id: 'fahne5', paar: function(e, n){ return e.form === 'dreieck' && n.form === 'rechteck'; } }
       ]
     },
     // Drei Saeulen auf einem Sockel, je 1, 2 oder 3 hoch
@@ -88,7 +101,9 @@
       regeln: [
         { id: 'saeule1', ziel: function(e){ return e.h[1] > e.h[0] && e.h[1] > e.h[2]; } },
         { id: 'saeule2', ziel: function(e){ return e.h[0] > e.h[2]; } },
-        { id: 'saeule3', ziel: function(e){ var h = e.h; return (h[0] === h[1]) + (h[1] === h[2]) + (h[0] === h[2]) === 1; } }
+        { id: 'saeule3', ziel: function(e){ var h = e.h; return (h[0] === h[1]) + (h[1] === h[2]) + (h[0] === h[2]) === 1; } },
+        { id: 'saeule4', paar: function(e, n){ return e.h[1] === n.h[1]; } },
+        { id: 'saeule5', paar: function(e, n){ return e.h[2] > n.h[0]; } }
       ]
     },
     // Waage: Balken geneigt (links unten, waagrecht, rechts unten), Gewichte
@@ -112,7 +127,8 @@
       regeln: [
         // richtig: die schwerere Seite ist unten, gleich schwer = waagrecht
         { id: 'waage1', ziel: function(e){ return e.neig === (e.l > e.r ? -1 : e.l < e.r ? 1 : 0); } },
-        { id: 'waage2', ziel: function(e){ return e.neig !== (e.l > e.r ? -1 : e.l < e.r ? 1 : 0); } }
+        { id: 'waage2', ziel: function(e){ return e.neig !== (e.l > e.r ? -1 : e.l < e.r ? 1 : 0); } },
+        { id: 'waage3', paar: function(e, n){ return e.neig === -1 && n.neig === 1; } }
       ]
     },
     // Treppe: 2, 3 oder 4 Stufen, steigt nach links oder rechts an, mit oder
@@ -134,7 +150,9 @@
       regeln: [
         { id: 'treppe1', ziel: function(e){ return e.n === 3 && e.seite === 'rechts'; } },
         { id: 'treppe2', ziel: function(e){ return e.seite === 'links' && e.kugel; } },
-        { id: 'treppe3', ziel: function(e){ return e.n > 2 && !e.kugel; } }
+        { id: 'treppe3', ziel: function(e){ return e.n > 2 && !e.kugel; } },
+        { id: 'treppe4', paar: function(e, n){ return e.kugel && !n.kugel; } },
+        { id: 'treppe5', paar: function(e, n){ return n.n === e.n + 1; } }
       ]
     }
     ,
@@ -158,49 +176,89 @@
       regeln: [
         { id: 'haus1', ziel: function(e){ return e.kamin && e.tuer === 'rechts'; } },
         { id: 'haus2', ziel: function(e){ return e.fenster === 2 && !e.kamin; } },
-        { id: 'haus3', ziel: function(e){ return e.fenster === 1 && e.tuer === 'links'; } }
+        { id: 'haus3', ziel: function(e){ return e.fenster === 1 && e.tuer === 'links'; } },
+        { id: 'haus4', paar: function(e, n){ return e.fenster === 1 && n.fenster === 2; } },
+        { id: 'haus5', paar: function(e, n){ return e.kamin && n.tuer !== e.tuer; } }
       ]
     }
   };
   var NAMEN = Object.keys(FAMILIEN);
 
   // --- Ein Test: Familie, Regel, 40 Zeilen zu 40 Zeichen ------------------------
-  // Etwa jedes vierte Zeichen ist ein Ziel (wie in den echten Tests); die
-  // uebrigen sind oft «Beinahe-Ziele» (eine Eigenschaft anders), damit genau
-  // hingeschaut werden muss. Der Code (Startwert) steht auf dem Blatt: Derselbe
-  // Code ergibt immer denselben Test.
+  // Zwei Arten von Regeln:
+  //   ziel(e)     das Zeichen allein entscheidet («jede Treppe mit drei Stufen»)
+  //   paar(e, n)  das Zeichen UND das naechste rechts daneben («jede Fahne nach
+  //               rechts, wenn die naechste nach links zeigt»)
+  // 17 der 23 echten Konztests (data/konztest.yaml), darunter alle drei
+  // Testsimulationen, haben eine Regel mit dem naechsten Zeichen - gewuerfelt
+  // wird sie darum in drei von vier Tests. Das letzte Zeichen einer Zeile ist
+  // dann nie ein Ziel (auch das wie in den echten).
+  //
+  // GENAU 10 ZIELE JE ZEILE wie in unseren Serien und der Testsimulation 2026
+  // (17 von 23; vorher schwankte es zwischen 1 und 21): zuerst die Plaetze der
+  // Ziele, dann passende Zeichen. Der Code auf dem Blatt ergibt denselben Test.
   var SPALTEN = 40, ZIELE_JE_ZEILE = 10;
-  function erzeugen(code, familie, zeilen){
-    // Die Zufallszahl fuer die Familie wird immer gezogen - so ergibt derselbe
-    // Startwert denselben Test, ob die Familie gewaehlt oder gewuerfelt ist.
-    var z = zufall(code), gewuerfelt = NAMEN[Math.floor(z() * NAMEN.length)], name = familie && FAMILIEN[familie] ? familie : gewuerfelt;
-    var f = FAMILIEN[name], alle = f.zeichen(), regel = f.regeln[Math.floor(z() * f.regeln.length)];
-    alle.forEach(function(s, i){ s.id = i; s.ziel = regel.ziel(s.e); });
-    var ziele = alle.filter(function(s){ return s.ziel; }), andere = alle.filter(function(s){ return !s.ziel; });
-    function aehnlich(a, b){ var n = 0; for (var k in a.e) if (JSON.stringify(a.e[k]) !== JSON.stringify(b.e[k])) n++; return n === 1; }
-    var nahe = andere.filter(function(s){ return ziele.some(function(t){ return aehnlich(s, t); }); });
-    // GENAU 10 ZIELE JE ZEILE wie in unseren Serien und der Testsimulation 2026
-    // (data/konztest.yaml: 17 von 23 Konztests; vorher schwankte es zwischen 1
-    // und 21). Zuerst die Plaetze der Ziele, dann die Zeichen.
-    var raster = [];
-    for (var r = 0; r < zeilen; r++){
-      var plaetze = [], zeile = [], c, j, h, s;
-      for (c = 0; c < SPALTEN; c++) plaetze.push(c < ZIELE_JE_ZEILE);
-      for (c = SPALTEN - 1; c > 0; c--){ j = Math.floor(z() * (c + 1)); h = plaetze[c]; plaetze[c] = plaetze[j]; plaetze[j] = h; }
-      for (c = 0; c < SPALTEN; c++){
-        // nie dreimal dasselbe Zeichen hintereinander (jede Regel hat mindestens
-        // zwei verschiedene Ziele und viele andere Zeichen, das endet immer)
-        do {
-          var aus = plaetze[c] ? ziele : (z() < 0.6 && nahe.length ? nahe : andere);
-          s = aus[Math.floor(z() * aus.length)];
-        } while (c >= 2 && zeile[c - 1] === s.id && zeile[c - 2] === s.id);
-        zeile.push(s.id);
+  function trifft(regel, a, b){ return regel.paar ? !!(b && regel.paar(a.e, b.e)) : regel.ziel(a.e); }
+  // Eine Reihe mit Zielen genau an den Stellen plaetze[c] = true. null, wenn es
+  // das bei dieser Regel nicht gibt (zwei Ziele nebeneinander, z. B.).
+  function reihe(z, alle, regel, plaetze){
+    var n = plaetze.length, zeile = [], c, s;
+    if (regel.paar){
+      // Von rechts her: Welche Zeichen sind an Stelle c noch moeglich?
+      var geht = [];
+      for (c = n - 1; c >= 0; c--){
+        geht[c] = alle.filter(function(a){ return c === n - 1 ? !plaetze[c] : geht[c + 1].some(function(b){ return trifft(regel, a, b) === plaetze[c]; }); });
+        if (!geht[c].length) return null;
       }
-      raster.push(zeile);
+      for (c = 0; c < n; c++){
+        var wahl = geht[c].filter(function(b){ return !c || trifft(regel, zeile[c - 1], b) === plaetze[c - 1]; });
+        // nie dreimal dasselbe Zeichen hintereinander, wenn es anders geht
+        var anders = wahl.filter(function(b){ return !(c >= 2 && zeile[c - 1] === b && zeile[c - 2] === b); });
+        if (!anders.length) return null;
+        zeile.push(anders[Math.floor(z() * anders.length)]);
+      }
+      return zeile;
     }
-    return { code: code, familie: name, regel: regel.id, zeichen: alle, raster: raster };
+    // Die uebrigen sind oft «Beinahe-Ziele» (eine Eigenschaft anders), damit genau
+    // hingeschaut werden muss
+    var ziele = alle.filter(function(a){ return regel.ziel(a.e); }), andere = alle.filter(function(a){ return !regel.ziel(a.e); });
+    function aehnlich(a, b){ var n = 0; for (var k in a.e) if (JSON.stringify(a.e[k]) !== JSON.stringify(b.e[k])) n++; return n === 1; }
+    var nahe = andere.filter(function(a){ return ziele.some(function(t){ return aehnlich(a, t); }); });
+    for (c = 0; c < n; c++){
+      do {
+        var aus = plaetze[c] ? ziele : (z() < 0.6 && nahe.length ? nahe : andere);
+        s = aus[Math.floor(z() * aus.length)];
+      } while (c >= 2 && zeile[c - 1] === s && zeile[c - 2] === s);
+      zeile.push(s);
+    }
+    return zeile;
   }
-  function istZiel(t, id){ return t.zeichen[id].ziel; }
+  // Reihe mit «anzahl» Zielen an gewuerfelten Stellen (so lange wuerfeln, bis es aufgeht)
+  function gewuerfelteReihe(z, alle, regel, laenge, anzahl){
+    for (;;){
+      var stellen = laenge - (regel.paar ? 1 : 0), p = [], c, j, h;
+      for (c = 0; c < stellen; c++) p.push(c < anzahl);
+      for (c = stellen - 1; c > 0; c--){ j = Math.floor(z() * (c + 1)); h = p[c]; p[c] = p[j]; p[j] = h; }
+      while (p.length < laenge) p.push(false);
+      var zeile = reihe(z, alle, regel, p);
+      if (zeile) return { zeile: zeile, ziele: p };
+    }
+  }
+  function erzeugen(code, familie, zeilen, art){
+    // Familie und Art der Regel werden immer gezogen - so ergibt derselbe
+    // Startwert denselben Test, ob sie gewaehlt oder gewuerfelt sind.
+    var z = zufall(code), gewuerfelt = NAMEN[Math.floor(z() * NAMEN.length)], name = familie && FAMILIEN[familie] ? familie : gewuerfelt;
+    var mitNaechstem = z() < 0.75; if (art) mitNaechstem = art === 'paar';
+    var f = FAMILIEN[name], alle = f.zeichen(), regeln = f.regeln.filter(function(x){ return !!x.paar === mitNaechstem; });
+    var regel = regeln[Math.floor(z() * regeln.length)], raster = [], ziele = [];
+    alle.forEach(function(s, i){ s.id = i; });
+    for (var r = 0; r < zeilen; r++){
+      var x = gewuerfelteReihe(z, alle, regel, SPALTEN, ZIELE_JE_ZEILE);
+      raster.push(x.zeile.map(function(s){ return s.id; })); ziele.push(x.ziele);
+    }
+    return { code: code, familie: name, regel: regel.id, paar: mitNaechstem, zeichen: alle, raster: raster, ziele: ziele };
+  }
+  function regelVon(t){ return FAMILIEN[t.familie].regeln.filter(function(x){ return x.id === t.regel; })[0]; }
 
   // Punkte wie im Test (und wie «Konztest auswerten»): richtig markiert minus
   // falsch markiert minus ausgelassene Ziele vor dem letzten markierten Zeichen.
@@ -208,8 +266,7 @@
     var letzte = -1, n = 0, r = 0, f = 0, a = 0;
     t.raster.forEach(function(zeile){ zeile.forEach(function(id){ if (markiert[n]) letzte = n; n++; }); });
     n = 0;
-    t.raster.forEach(function(zeile){ zeile.forEach(function(id){
-      var ziel = istZiel(t, id);
+    t.ziele.forEach(function(zeile){ zeile.forEach(function(ziel){
       if (markiert[n]){ if (ziel) r++; else f++; }
       else if (ziel && n < letzte) a++;
       n++;
@@ -222,13 +279,11 @@
     return '<defs>' + t.zeichen.map(function(s){ return '<symbol id="' + praefix + s.id + '" viewBox="0 0 100 100">' + s.svg + '</symbol>'; }).join('') + '</defs>';
   }
   function beispiel(t, praefix){
-    // Eine Zeile: drei Ziele und neun andere, die Ziele durchgestrichen
-    var z = zufall(t.code ^ 0x5bd1e995), ziele = t.zeichen.filter(function(s){ return s.ziel; }), andere = t.zeichen.filter(function(s){ return !s.ziel; });
-    var reihe = [];
-    for (var i = 0; i < 12; i++) reihe.push(i % 4 === 1 ? ziele[Math.floor(z() * ziele.length)] : andere[Math.floor(z() * andere.length)]);
+    // Eine Reihe mit zwoelf Zeichen, die drei Ziele durchgestrichen
+    var x = gewuerfelteReihe(zufall(t.code ^ 0x5bd1e995), t.zeichen, regelVon(t), 12, 3);
     return '<svg class="kg-beispiel" viewBox="0 0 ' + (12 * 30) + ' 30" aria-hidden="true">' + defs(t, praefix)
-      + reihe.map(function(s, i){ return '<use href="#' + praefix + s.id + '" x="' + (i * 30 + 4) + '" y="4" width="22" height="22"/>'
-        + (s.ziel ? '<line x1="' + (i * 30 + 3) + '" y1="28" x2="' + (i * 30 + 27) + '" y2="2" stroke="#000" stroke-width="2"/>' : ''); }).join('') + '</svg>';
+      + x.zeile.map(function(s, i){ return '<use href="#' + praefix + s.id + '" x="' + (i * 30 + 4) + '" y="4" width="22" height="22"/>'
+        + (x.ziele[i] ? '<line x1="' + (i * 30 + 3) + '" y1="28" x2="' + (i * 30 + 27) + '" y2="2" stroke="#000" stroke-width="2"/>' : ''); }).join('') + '</svg>';
   }
 
   // --- Am Bildschirm ---------------------------------------------------------
@@ -254,7 +309,7 @@
       zeile.forEach(function(id, c){
         var x = RAND + (c % je) * ZELLE, y = r * block + Math.floor(c / je) * ZELLE + 2, klasse = '';
         if (mitLoesung){
-          var ziel = istZiel(t, id), m = markiert[n], erg = mitLoesung;
+          var ziel = t.ziele[r][c], m = markiert[n], erg = mitLoesung;
           klasse = m && ziel ? 'kg-ok' : m ? 'kg-falsch' : ziel && n < erg.letzte ? 'kg-aus' : ziel ? 'kg-ziel' : '';
         }
         inhalt += '<g class="kg-z' + (klasse ? ' ' + klasse : '') + '" data-n="' + n + '"><rect x="' + x + '" y="' + y + '" width="' + ZELLE + '" height="' + ZELLE + '" fill="transparent"/>'
@@ -267,6 +322,7 @@
   }
   function strich(x, y){ return '<line class="kg-strich" x1="' + (x + 2) + '" y1="' + (y + ZELLE - 2) + '" x2="' + (x + ZELLE - 2) + '" y2="' + (y + 2) + '"/>'; }
   function regelText(){ return T.regeln[test.regel]; }
+  function hinweis(){ return test.paar ? T.paar + (gezeichnet && gezeichnet < SPALTEN ? ' ' + T.umbruch : '') : ''; }
   function minutenFeld(id, vorgabe){
     var f = el(id), roh = String(f.value).trim(), n = Math.round(+roh);
     if (roh === '' || !isFinite(n)) n = vorgabe;
@@ -280,14 +336,15 @@
       anzeige.textContent = m + ':' + (s < 10 ? '0' : '') + s; if (r <= 0){ clearInterval(laufend); fertig(); } }
     zeig(); laufend = setInterval(zeig, 250);
   }
-  // Der Code auf dem Blatt = Startwert * 10 + Nummer der Familie (1-5): Wer
-  // ihn wieder eingibt, bekommt genau denselben Test (bei gleicher Zeilenzahl).
+  // Der Code auf dem Blatt = Startwert * 10 + Ziffer fuer Familie (0-4) und Art
+  // der Regel (+5 = mit dem naechsten Zeichen): Wer ihn wieder eingibt, bekommt
+  // genau denselben Test (bei gleicher Zeilenzahl).
   function neuerTest(){
-    var roh = String(el('kg-code-ein').value || '').replace(/\D/g, ''), fam = el('kg-familie').value, start;
-    if (roh.length >= 2 && NAMEN[+roh.slice(-1) - 1]){ start = +roh.slice(0, -1); fam = NAMEN[+roh.slice(-1) - 1]; }
+    var roh = String(el('kg-code-ein').value || '').replace(/\D/g, ''), fam = el('kg-familie').value, art = el('kg-art').value, start;
+    if (roh.length >= 2 && +roh.slice(0, -1) > 0){ var d = +roh.slice(-1); start = +roh.slice(0, -1); fam = NAMEN[d % 5]; art = d >= 5 ? 'paar' : 'einzeln'; }
     else start = (window.NCWikiKonztestStart || (1 + Math.floor(Math.random() * 99999))) >>> 0;
-    test = erzeugen(start, fam, minutenFeld('kg-zeilen', 40));
-    test.code = start * 10 + NAMEN.indexOf(test.familie) + 1;
+    test = erzeugen(start, fam, minutenFeld('kg-zeilen', 40), art);
+    test.code = start * 10 + NAMEN.indexOf(test.familie) + (test.paar ? 5 : 0);
     markiert = [];
     debug.test = test;
   }
@@ -297,22 +354,42 @@
     el('kg-code-anzeige').textContent = T.code.replace('{code}', test.code);
     el('kg-beispiel-bild').innerHTML = beispiel(test, 'kg-b');
     el('kg-feld').innerHTML = rasterSvg(false);
+    el('kg-hinweis').textContent = hinweis();
+    stelle = 0;
     zeige('kg-phase');
     el('kg-phase-titel').focus({ preventScroll: true });
     var min = minutenFeld('kg-zeit', 8);
     if (min > 0) uhr(min * 60, auswerten); else el('kg-uhr').textContent = '';
   }
-  el('kg-feld').addEventListener('click', function(e){
-    var g = e.target.closest && e.target.closest('.kg-z'); if (!g) return;
-    var n = +g.getAttribute('data-n'); markiert[n] = !markiert[n];
-    var alt = g.querySelector('.kg-strich');
+  function umschalten(g){
+    var n = +g.getAttribute('data-n'), alt = g.querySelector('.kg-strich'); markiert[n] = !markiert[n];
     if (alt) alt.parentNode.removeChild(alt);
     else { var r = g.querySelector('rect'); g.insertAdjacentHTML('beforeend', strich(+r.getAttribute('x'), +r.getAttribute('y'))); }
+  }
+  el('kg-feld').addEventListener('click', function(e){
+    var g = e.target.closest && e.target.closest('.kg-z'); if (!g) return;
+    umschalten(g); stelle = +g.getAttribute('data-n');
+  });
+  // Tastatur: Pfeiltasten bewegen den Rahmen, Leertaste oder Enter markiert
+  var stelle = 0;
+  function rahmen(n){
+    var feld = el('kg-feld'), alt = feld.querySelector('.kg-hier'), g = feld.querySelector('.kg-z[data-n="' + n + '"]');
+    if (alt) alt.classList.remove('kg-hier');
+    if (!g) return;
+    stelle = n; g.classList.add('kg-hier');
+    var o = g.getBoundingClientRect(); if (o.top < 180 || o.bottom > window.innerHeight - 20) window.scrollBy(0, o.top - window.innerHeight / 2);
+  }
+  el('kg-feld').addEventListener('focus', function(){ if (el('kg-feld').matches(':focus-visible')) rahmen(stelle); });
+  el('kg-feld').addEventListener('blur', function(){ var g = el('kg-feld').querySelector('.kg-hier'); if (g) g.classList.remove('kg-hier'); });
+  el('kg-feld').addEventListener('keydown', function(e){
+    var schritt = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: gezeichnet, ArrowUp: -gezeichnet }[e.key], ende = test.raster.length * SPALTEN;
+    if (schritt){ e.preventDefault(); if (stelle + schritt >= 0 && stelle + schritt < ende) rahmen(stelle + schritt); }
+    else if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); rahmen(stelle); umschalten(el('kg-feld').querySelector('.kg-z[data-n="' + stelle + '"]')); }
   });
   // Handy gedreht oder Fenster verkleinert: neu umbrechen, Markierungen bleiben
   window.addEventListener('resize', function(){
     if (!test || jeReihe() === gezeichnet) return;
-    if (!el('kg-phase').hidden) el('kg-feld').innerHTML = rasterSvg(false);
+    if (!el('kg-phase').hidden){ el('kg-feld').innerHTML = rasterSvg(false); el('kg-hinweis').textContent = hinweis(); }
     else if (!el('kg-ergebnis').hidden) el('kg-loesung').innerHTML = rasterSvg(ergebnis);
   });
   function auswerten(){
@@ -341,7 +418,7 @@
     t.raster.forEach(function(zeile, r){ zeile.forEach(function(id, c){
       var x = X0 + c * DX, y = Y0 + r * DY;
       inhalt += loesung
-        ? (istZiel(t, id) ? '<rect x="' + (x - 3.6) + '" y="' + (y - 3.6) + '" width="7.2" height="7.2" fill="#000"/>' : '<rect x="' + (x - 3.6) + '" y="' + (y - 3.6) + '" width="7.2" height="7.2" fill="none" stroke="#000" stroke-width="0.5"/>')
+        ? (t.ziele[r][c] ? '<rect x="' + (x - 3.6) + '" y="' + (y - 3.6) + '" width="7.2" height="7.2" fill="#000"/>' : '<rect x="' + (x - 3.6) + '" y="' + (y - 3.6) + '" width="7.2" height="7.2" fill="none" stroke="#000" stroke-width="0.5"/>')
         : '<use href="#kg-d' + id + '" x="' + (x - G / 2) + '" y="' + (y - G / 2) + '" width="' + G + '" height="' + G + '"/>';
     }); });
     return '<svg class="kg-blatt" viewBox="0 0 595.28 841" style="color:' + MAGENTA + '" aria-hidden="true">' + (loesung ? '' : defs(t, 'kg-d')) + inhalt + '</svg>';
@@ -351,7 +428,7 @@
     if (!test) neuerTest();
     var min = minutenFeld('kg-zeit', 8), t = test;
     var code = '<p class="kg-druck-code">' + T.code.replace('{code}', t.code) + '</p>';
-    var regel = '<p><strong>' + regelText() + '</strong></p>';
+    var regel = '<p><strong>' + regelText() + '</strong></p>' + (t.paar ? '<p>' + T.paar + '</p>' : '');
     var seiten = [
       { teil: 'A', nr: 1, marke: 'weiter',
         inhalt: H.kopf(T.titel, H.zeit('bearbeitung', min)) + H.kasten([T.kasten1.replace('{n}', t.raster.length), regel, T.kasten3])
@@ -365,5 +442,5 @@
   el('kg-drucken-dieses').addEventListener('click', drucken);
 
   // Fuer scripts/konztest-generator-pruefen.mjs
-  var debug = window.NCWikiKonztestGenDebug = { FAMILIEN: FAMILIEN, erzeugen: erzeugen, zaehlen: zaehlen, test: null, markiert: function(){ return markiert; } };
+  var debug = window.NCWikiKonztestGenDebug = { FAMILIEN: FAMILIEN, erzeugen: erzeugen, trifft: trifft, zaehlen: zaehlen, test: null, markiert: function(){ return markiert; } };
 })();

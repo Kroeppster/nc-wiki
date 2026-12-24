@@ -4,7 +4,7 @@
   ============================================================================
   Wuerfelt einen Konzentrationstest (Untertest «Konzentriertes und
   sorgfaeltiges Arbeiten»): eine Zeichenfamilie, eine Regel («Markieren Sie
-  jede ...»), bis zu 40 Zeilen zu 40 Zeichen. Am Bildschirm Zeichen antippen
+  jede ...», oft auch vom naechsten Zeichen abhaengig), bis zu 40 Zeilen zu 40 Zeichen. Am Bildschirm Zeichen antippen
   (durchstreichen), mit Uhr; gezaehlt wird wie im Test: richtig markiert
   minus falsch markiert minus ausgelassene Ziele vor dem letzten markierten
   Zeichen. Gedruckt: Anleitung mit Beispielzeile, Testseite, Loesungsblatt.
@@ -33,6 +33,11 @@
 <option value="treppe">{{ i18n "kg_familie_treppe" }}</option>
 <option value="haus">{{ i18n "kg_familie_haus" }}</option>
 </select></label>
+<label>{{ i18n "kg_art" }} <select id="kg-art">
+<option value="">{{ i18n "kg_familie_zufall" }}</option>
+<option value="einzeln">{{ i18n "kg_art_einzeln" }}</option>
+<option value="paar">{{ i18n "kg_art_paar" }}</option>
+</select></label>
 <label>{{ i18n "kg_zeilen" }} <input type="number" id="kg-zeilen" min="1" max="40" value="40"></label>
 <label>{{ i18n "rg_zeit" }} <input type="number" id="kg-zeit" min="0" max="60" value="8"> {{ i18n "fg_minuten" }}</label>
 <label>{{ i18n "kg_code_feld" }} <input type="text" id="kg-code-ein" inputmode="numeric" autocomplete="off" size="8"></label>
@@ -49,7 +54,8 @@
 <div class="fg-kopf"><h3 id="kg-phase-titel" tabindex="-1">{{ i18n "kg_titel" }}</h3><p class="fg-uhr" id="kg-uhr">--:--</p><p class="kg-regel" id="kg-regel"></p></div>
 <div class="kg-beispiel-zeile"><span>{{ i18n "kg_beispiel" }}</span> <span id="kg-beispiel-bild"></span></div>
 <p class="fg-hinweis">{{ i18n "kg_bedienung" }} <span id="kg-code-anzeige"></span></p>
-<div class="kg-feld" id="kg-feld"></div>
+<p class="fg-hinweis" id="kg-hinweis"></p>
+<div class="kg-feld" id="kg-feld" tabindex="0" role="group" aria-label="{{ i18n "kg_tastatur" }}"></div>
 <button type="button" class="btn btn-primary" id="kg-fertig">{{ i18n "fg_auswerten" }}</button>
 </div>
 <div class="fg-phase" id="kg-ergebnis" hidden>
