@@ -7,7 +7,7 @@
  * Teile und prueft nach, ob sie tun, was sie sollen.
  *
  *   ~/bin/hugo --minify && npx pagefind --site public
- *   (Server auf public/ starten, Port 8123)
+ *   (Server auf public/ starten, Port 8123, sonst ADRESSE=http://... davor)
  *   node scripts/verhalten-pruefen.mjs
  *
  * Der Suchindex muss vorhanden sein, sonst prueft der Suchtest gegen nichts -
@@ -44,7 +44,7 @@
  */
 import pw from './playwright.mjs';
 const { chromium } = pw;
-const B = 'http://127.0.0.1:8123';
+const B = process.env.ADRESSE || 'http://127.0.0.1:8123';
 const b = await chromium.launch();
 let ok = 0, fail = 0;
 const pruef = (name, bedingung, info='') => {
