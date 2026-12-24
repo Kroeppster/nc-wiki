@@ -93,7 +93,10 @@ matières.
    cellule vide ne supprime rien – seul `!Supprimer!` supprime.
 3. **L'accueil et l'équipe** ont chacun une feuille « … – Vue » (onglet orange), construite
    comme le site. N'écrire que dans les cases blanches. Équipe : remplir une carte vide =
-   nouvelle personne, `!Supprimer!` dans le nom = personne retirée.
+   nouvelle personne, `!Supprimer!` dans le nom = personne retirée. **La feuille allemande
+   suffit :** le français et l'italien suivent automatiquement. S'il manque une traduction, le
+   rôle y figure d'abord en allemand et le rapport le signale – le traduire alors dans le
+   classeur FR/IT.
    **Uniguide – Vue** contient tout le tableau des universités : une ligne par université,
    une colonne par information. Les textes (en-têtes verts) valent pour la langue du
    classeur, le reste pour toutes les langues. Les noms de colonnes s'écrasent à la ligne 4,
@@ -117,8 +120,7 @@ matières.
    récent et le téléverser à nouveau.
 
 Le classeur français montre le texte allemand comme modèle à côté ; les traductions
-manquantes sont des lignes vides qu'il suffit de remplir. L'équipe en français se gère dans
-le classeur français.
+manquantes sont des lignes vides qu'il suffit de remplir.
 
 > **Le dépôt est public.** Tout ce qui figure dans un classeur téléversé – remarques
 > comprises – reste lisible par tout le monde.

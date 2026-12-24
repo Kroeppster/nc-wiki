@@ -253,7 +253,14 @@ les cases blanches sont modifiables (protection de feuille sans mot de passe).
 - Équipe : carte vide = nouvelle personne, `!Supprimer!` dans le nom = personne retirée,
   dans le titre du ressort = ressort entier retiré ; deux ressorts vides attendent en bas.
 - En FR/IT, le texte allemand figure en commentaire sur la cellule.
-- L'équipe de chaque langue se gère dans le classeur de cette langue.
+- **L'équipe se gère dans le classeur allemand** ; le français et l'italien suivent à la lecture
+  (`scripts/texte_team.py`) : personnes nouvelles, retirées ou déplacées, ordre, photo. Les personnes
+  sont reconnues à leur nom. Un rôle qui existait déjà reprend sa traduction, « Handover X » est formé
+  à partir de X ; ce qui manque figure d'abord en allemand et dans le rapport. On traduit dans le
+  classeur FR/IT. Si l'on modifie plusieurs classeurs, les téléverser **ensemble** : ce qui figure
+  dans le classeur FR/IT passe alors en premier.
+- Si l'équipe est modifiée dans l'éditeur web ou directement dans le fichier, rien ne suit – modifier
+  alors les trois langues à la main.
 
 Code : `scripts/texte_ansicht.py`.
 

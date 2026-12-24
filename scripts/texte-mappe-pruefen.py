@@ -834,8 +834,12 @@ def ansicht_pruefen(projekt, ordner):
           neu_t[:2])
     pruef('Team: Seitentext unveraendert',
           tb.kopf_trennen(vorher[team])[1] == tb.kopf_trennen(lesen(projekt, team))[1])
-    pruef('nur Startseite und Team geaendert', unterschiede(stand, zustand(projekt)) == sorted([start, team]),
+    teams = [f'content/{s}/ueber-uns/team/_index.md' for s in tb.SPRACHEN]
+    pruef('nur Startseite und Team geaendert (Team in allen drei Sprachen)', unterschiede(stand, zustand(projekt)) == sorted([start, *teams]),
           unterschiede(stand, zustand(projekt)))
+    for d in teams[1:]:
+        with open(os.path.join(projekt, d), 'wb') as f:
+            f.write(stand[d])
     for d, t in vorher.items():
         with open(os.path.join(projekt, d), 'w', encoding='utf-8') as f:
             f.write(t)
@@ -857,6 +861,103 @@ def ansicht_pruefen(projekt, ordner):
     pruef('Neue Saison: Team-Seite zeigt 2099/00, Archiv hat die alte Saison samt Leitungsteam zuoberst',
           '## Leitungsteam 2099/00' in t and '## Weitere Verantwortliche 2099/00' in t and 'team-leitung' in t
           and neu_archiv is not None and neu_archiv.start() == re.search(r'^## ', a, re.M).start(), aus[-300:])
+
+
+def team_pruefen(projekt, ordner):
+    """Das deutsche Team-Blatt zieht FR und IT nach (scripts/texte_team.py).
+    Eigene, erfundene Besetzung, damit die Pruefung nicht von den echten
+    Personen abhaengt: neue Person mit bekannter, zusammengesetzter und
+    unbekannter Rolle, Person weg, Stelle besetzt, Person verschoben, Rolle
+    geaendert, Foto; dazu DE und FR zusammen hochgeladen, nur FR, und eine
+    Person, die es nur auf Franzoesisch gibt."""
+    import json
+    import yaml
+    print('\n=== Team nachziehen: Deutsch -> Franzoesisch und Italienisch ===')
+    pfad = {s: f'content/{s}/ueber-uns/team/_index.md' for s in tb.SPRACHEN}
+    echt = {s: lesen(projekt, p) for s, p in pfad.items()}
+    grund = {
+        'de': [('Präsidium', [('Anna Muster', 'Präsidentin'), ('Bruno Beispiel', 'Website')]),
+               ('Angebot', [('Vakant', 'Kurse'), ('Célia Probe', 'Übungsserien'), ('Dario Test', 'Marketing')]),
+               ('Administration', [('Eva Fall', 'Finanzen')])],
+        'fr': [('Présidence', [('Anna Muster', 'Présidente'), ('Bruno Beispiel', 'Site web')]),
+               ('Offre', [('Poste vacant', 'Cours'), ('Célia Probe', "Séries d'exercices"), ('Dario Test', 'Marketing')]),
+               ('Administration', [('Eva Fall', 'Finances'), ('Seule Française', 'Relectrice')])],
+        'it': [('Presidenza', [('Anna Muster', 'Presidente'), ('Bruno Beispiel', 'Sito web')]),
+               ('Offerta', [('Posto vacante', 'Corsi'), ('Célia Probe', 'Esercizi'), ('Dario Test', 'Marketing')]),
+               ('Amministrazione', [('Eva Fall', 'Finanze')])],
+    }
+    def schreiben(s, inhalt):
+        with open(os.path.join(projekt, pfad[s]), 'w', encoding='utf-8') as f:
+            f.write(inhalt)
+    def aufstellen():
+        for s, rs in grund.items():
+            kopf, _, versatz = tb.kopf_trennen(echt[s])
+            block = [{'titel': t, 'mitglieder': [dict(name=n, rolle=r, **({'foto': 'team/eva.jpg'} if n == 'Eva Fall' and s == 'de' else {}))
+                                                 for n, r in leute]} for t, leute in rs]
+            schreiben(s, texte_ansicht.ressorts_ersetzen(kopf, block) + echt[s][versatz:])
+    def team(s):
+        return [(r['titel'], [(m['name'], m.get('rolle', '')) for m in r['mitglieder']])
+                for r in yaml.safe_load(tb.kopf_trennen(lesen(projekt, pfad[s]))[0].strip().strip('-'))['ressorts']]
+    def bearbeiten(mappe, s, werte, name):
+        m = load_workbook(mappe)
+        felder = {(z[3], z[4]): (z[1], z[2]) for z in m['_ansicht'].iter_rows(min_row=2, values_only=True)}
+        for p, w in werte:
+            blatt, zelle = felder[(pfad[s], json.dumps(p, ensure_ascii=False))]
+            m[blatt][zelle].value = w
+        ziel = os.path.join(ordner, name)
+        m.save(ziel)
+        return ziel
+    def karte(k, j, name=None, rolle=None):
+        return ([(['r', k, 'm', j, 'name'], name)] if name else []) + ([(['r', k, 'm', j, 'rolle'], rolle)] if rolle else [])
+
+    aufstellen()
+    mappen = ausgeben(projekt, os.path.join(ordner, 'team'))
+    m = load_workbook(mappen['fr'])
+    kommentare = [c.comment.text for ws in m.worksheets if ws.title.endswith('Vue') for z in ws.iter_rows() for c in z if c.comment]
+    pruef('FR-Mappe: deutsche Rolle als Kommentar an der Rolle', 'Allemand : Website' in kommentare, kommentare[:6])
+    de = bearbeiten(mappen['de'], 'de',
+                    karte(0, 1, '!Löschen!')                                   # Bruno geht ...
+                    + karte(0, 2, 'Bruno Beispiel', 'Handover Website')        # ... und bleibt als Handover
+                    + karte(1, 0, 'Franz Neu')                                 # offene Stelle besetzt
+                    + karte(1, 1, '!Löschen!') + karte(1, 3, 'Gina Neu', 'Übungsserien')
+                    + karte(1, 4, 'Hans Neu', 'Raumschiffe')                   # Rolle ohne Uebersetzung
+                    + karte(1, 2, '!Löschen!') + karte(2, 1, 'Dario Test', 'Marketing')   # verschoben
+                    + karte(2, 2, 'Vakant', 'Kurse'), 'team-de.xlsx')
+    stand = zustand(projekt)
+    rc, aus = einlesen(projekt, de)
+    fr = [('Présidence', [('Anna Muster', 'Présidente'), ('Bruno Beispiel', 'Passation site web')]),
+          ('Offre', [('Franz Neu', 'Cours'), ('Gina Neu', "Séries d'exercices"), ('Hans Neu', 'Raumschiffe')]),
+          ('Administration', [('Eva Fall', 'Finances'), ('Dario Test', 'Marketing'), ('Poste vacant', 'Cours'), ('Seule Française', 'Relectrice')])]
+    it = [('Presidenza', [('Anna Muster', 'Presidente'), ('Bruno Beispiel', 'Passaggio di consegne sito web')]),
+          ('Offerta', [('Franz Neu', 'Corsi'), ('Gina Neu', 'Esercizi'), ('Hans Neu', 'Raumschiffe')]),
+          ('Amministrazione', [('Eva Fall', 'Finanze'), ('Dario Test', 'Marketing'), ('Posto vacante', 'Corsi')])]
+    pruef('nur DE hochgeladen: FR nachgezogen, Rollen uebersetzt, nur franzoesische Person bleibt', rc == 0 and team('fr') == fr, team('fr'))
+    pruef('nur DE hochgeladen: IT nachgezogen, Rollen uebersetzt', team('it') == it, team('it'))
+    pruef('nur die drei Team-Seiten geaendert, Seitentext unveraendert', unterschiede(stand, zustand(projekt)) == sorted(pfad.values())
+          and all(koerper(lesen(projekt, p)) == koerper(echt[s]) for s, p in pfad.items()), unterschiede(stand, zustand(projekt)))
+    pruef('Foto bleibt auf Deutsch und gilt auch auf FR/IT', all(lesen(projekt, p).count('foto: "team/eva.jpg"') == 1 for p in pfad.values()))
+    pruef('Bericht nennt neue und entfernte Personen, fehlende und gebildete Uebersetzungen',
+          all(t in aus for t in ('neu Franz Neu, Gina Neu, Hans Neu', 'entfernt Célia Probe', 'noch deutsch', '«Raumschiffe» (Hans Neu)',
+                                 '«Passation site web» (Bruno Beispiel)', 'Seule Française')), aus[-900:])
+
+    # DE und FR zusammen: Was in der FR-Mappe steht, gilt - egal, welche zuerst kommt
+    for folge in ('de zuerst', 'fr zuerst'):
+        aufstellen()
+        a = bearbeiten(mappen['de'], 'de', karte(1, 3, 'Hans Neu', 'Raumschiffe'), 'zusammen-de.xlsx')
+        b = bearbeiten(mappen['fr'], 'fr', karte(1, 3, 'Hans Neu', 'Vaisseaux spatiaux') + karte(0, 0, rolle='Présidente (test)'), 'zusammen-fr.xlsx')
+        rc, aus = einlesen(projekt, *((a, b) if folge.startswith('de') else (b, a)))
+        f_, i_ = dict(team('fr')), dict(team('it'))
+        pruef(f'DE und FR zusammen ({folge}): Uebersetzung aus der FR-Mappe gilt, niemand doppelt',
+              f_['Offre'][-1] == ('Hans Neu', 'Vaisseaux spatiaux') and len(f_['Offre']) == 4 and f_['Présidence'][0][1] == 'Présidente (test)'
+              and i_['Offerta'][-1] == ('Hans Neu', 'Raumschiffe'), (f_, aus[-400:]))
+
+    aufstellen()
+    stand = zustand(projekt)
+    einlesen(projekt, bearbeiten(mappen['fr'], 'fr', karte(0, 1, rolle='Site internet'), 'nur-fr.xlsx'))
+    pruef('nur FR hochgeladen: DE und IT bleiben, wie sie sind', unterschiede(stand, zustand(projekt)) == [pfad['fr']]
+          and team('fr')[0][1][1] == ('Bruno Beispiel', 'Site internet'))
+    for s in pfad:
+        schreiben(s, echt[s])
 
 
 def uniguide_pruefen(projekt, ordner):
@@ -1366,6 +1467,7 @@ def main():
         editor_kopf_pruefen(projekt, ordner)
         verrutscht_pruefen(projekt, ordner)
         ansicht_pruefen(projekt, ordner)
+        team_pruefen(projekt, ordner)
         uniguide_pruefen(projekt, ordner)
         faq_pruefen(projekt, ordner)
         zeitstrahl_pruefen(projekt, ordner)

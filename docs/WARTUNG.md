@@ -87,7 +87,9 @@ jede Seite auf einem eigenen Blatt, vorne eine Anleitung und ein Inhaltsverzeich
    Zelle löscht nichts – gelöscht wird nur mit `!Löschen!`.
 3. **Startseite und Team** haben je ein Blatt „… – Ansicht“ (orange Lasche), aufgebaut
    wie die Website. Nur in die weissen Felder schreiben. Im Team: leere Karte ausfüllen =
-   neue Person, `!Löschen!` im Namen = Person weg.
+   neue Person, `!Löschen!` im Namen = Person weg. **Das deutsche Blatt genügt:** Französisch
+   und Italienisch ziehen automatisch nach. Fehlt eine Übersetzung, steht die Rolle dort
+   vorerst auf Deutsch, und der Bericht nennt sie – dann in der FR-/IT-Mappe übersetzen.
    **Uniguide – Ansicht** enthält die ganze Uni-Tabelle: je Uni eine Zeile, je Angabe eine
    Spalte. Texte (grüne Spaltenköpfe) gelten für die Sprache der Mappe, der Rest für alle.
    Spaltennamen lassen sich in Zeile 4 überschreiben, rechts gibt es leere Spalten für neue
@@ -108,8 +110,7 @@ jede Seite auf einem eigenen Blatt, vorne eine Anleitung und ein Inhaltsverzeich
    frischen Mappe korrigieren und neu hochladen.
 
 Französisch und Italienisch zeigen den deutschen Text als Vorlage daneben; fehlende
-Übersetzungen stehen als leere Zeilen da und müssen nur ausgefüllt werden. Das Team auf
-Französisch und Italienisch wird in der jeweiligen Mappe gepflegt.
+Übersetzungen stehen als leere Zeilen da und müssen nur ausgefüllt werden.
 
 > **Das Repository ist öffentlich.** Alles, was in einer hochgeladenen Mappe steht – auch
 > Bemerkungen –, bleibt für alle lesbar.

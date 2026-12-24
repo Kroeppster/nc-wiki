@@ -46,6 +46,7 @@ except ImportError:
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import texte_bausteine as tb
 import texte_ansicht
+import texte_team
 
 PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOESCHEN = re.compile(r'!\s*(l(ö|oe)schen|supprimer|eliminare)\s*!', re.IGNORECASE)
@@ -710,10 +711,22 @@ def neue_seite(seite, projekt, pfad, melde, zaehler):
 # ---------------------------------------------------------------------------
 # Alles zusammen
 # ---------------------------------------------------------------------------
+def mitzaehlen(ergebnisse, name, datei, zusatz):
+    """Aenderungen ausserhalb der Seitenblaetter in die Ergebnisliste eintragen."""
+    da = next((e for _, d, e in ergebnisse if d == datei), None)
+    if da is not None and da['art'] in ('geaendert', 'unveraendert', 'bereits'):
+        da['art'] = 'geaendert'
+        da.setdefault('zaehler', {})
+        da['zaehler']['geaendert'] = da['zaehler'].get('geaendert', 0) + zusatz
+    elif da is None:
+        ergebnisse.append((name, datei, dict(art='geaendert', zaehler=dict(geaendert=zusatz))))
+
+
 def einlesen(pfade, projekt=PROJEKT, probe=False):
     """Liest alle Mappen ein. Gibt (ergebnisse, meldungen, fehler) zurueck;
     ergebnisse: Liste von (mappe, datei, ergebnis-dict)."""
     ergebnisse, meldungen, fehler = [], [], []
+    team_vorher = texte_team.stand(projekt)
     for pfad in pfade:
         name = os.path.basename(pfad)
         try:
@@ -759,19 +772,20 @@ def einlesen(pfade, projekt=PROJEKT, probe=False):
             n, saison = texte_ansicht.anwenden(projekt, datei, eintraege,
                                                lambda t, d=datei: meldungen.append(f'{d}: {t}'), probe)
             for d, zusatz in [(datei, n)] + [(x, 1) for x in saison]:
-                if not zusatz:
-                    continue
-                da = next((e for m_, d_, e in ergebnisse if d_ == d), None)
-                if da is not None and da['art'] in ('geaendert', 'unveraendert', 'bereits'):
-                    da['art'] = 'geaendert'
-                    da.setdefault('zaehler', {})
-                    da['zaehler']['geaendert'] = da['zaehler'].get('geaendert', 0) + zusatz
-                elif da is None:
-                    ergebnisse.append((name, d, dict(art='geaendert', zaehler=dict(geaendert=zusatz))))
+                if zusatz:
+                    mitzaehlen(ergebnisse, name, d, zusatz)
         for datei in verzeichnis:
             if datei not in gefunden:
                 meldungen.append(f'{datei}: fehlt in {name} (Zeilen oder Blatt gelöscht?) - die Seite '
                                  'bleibt. Zum Löschen !Löschen! in die graue Seiten-Zeile schreiben.')
+    # Hat sich das deutsche Team geaendert, ziehen FR und IT nach - erst jetzt,
+    # damit eine mit hochgeladene FR-/IT-Mappe zuerst drankommt
+    if probe:
+        if any(d == texte_team.TEAM.format(s='de') and e['art'] == 'geaendert' for _, d, e in ergebnisse):
+            meldungen.append('Team: Französisch und Italienisch werden beim Einlesen nachgezogen (im Probelauf nicht gezeigt).')
+    else:
+        for datei in texte_team.nachziehen(projekt, team_vorher, meldungen.append):
+            mitzaehlen(ergebnisse, 'Team', datei, 1)
     return ergebnisse, meldungen, fehler
 
 

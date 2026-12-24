@@ -29,7 +29,7 @@ Karten und am Ende zwei leere Ressorts. Leere Karte ausfuellen = neue Person,
 Ressort weg. Eine geleerte Zelle loescht nichts (wie ueberall in der Mappe).
 Oben ein Feld "Neue Saison": ausgefuellt (z. B. 2026/27), wird zuerst das
 bisherige Team ins Archiv verschoben (scripts/texte_saison.py), in allen drei
-Sprachen.
+Sprachen. Aenderungen am deutschen Team ziehen FR und IT nach (scripts/texte_team.py).
 
 UNIGUIDE: die ganze Uni-Tabelle aus data/unis.yaml, je Uni eine Zeile - siehe
 scripts/texte_uniguide.py.
@@ -67,7 +67,8 @@ T = {
         blatt='{name} – Ansicht', hinweis='Aufgebaut wie die Website. Nur in die weissen Felder schreiben – '
         'alles andere ist gesperrt. Beim Hochladen wird nur übernommen, was du hier geändert hast.',
         team_hinweis='Leere Karte ausfüllen = neue Person. !Löschen! in den Namen = Person entfernen, '
-        'in den Ressort-Titel = ganzes Ressort entfernen. Unten sind zwei leere Ressorts für neue.',
+        'in den Ressort-Titel = ganzes Ressort entfernen. Unten sind zwei leere Ressorts für neue. '
+        'Französisch und Italienisch ziehen beim Hochladen automatisch nach.',
         saison='Neue Saison starten:', saison_hilfe='z. B. 2026/27 eintragen: Das bisherige Team (samt Leitungsteam) '
         'wandert beim Hochladen ins Archiv, in allen drei Sprachen. Leer lassen = nichts passiert.',
         aktuell='Aktuelle Saison auf der Website: {s}', ressort='Ressort', neues_ressort='Neues Ressort',
@@ -88,7 +89,8 @@ T = {
         blatt='{name} – Vue', hinweis="Construit comme le site. N'écris que dans les cases blanches – le reste est "
         "verrouillé. Lors du téléversement, seul ce que tu as modifié ici est repris.",
         team_hinweis='Remplir une carte vide = nouvelle personne. !Supprimer! dans le nom = retirer la personne, '
-        'dans le titre du ressort = retirer tout le ressort. En bas, deux ressorts vides pour en ajouter.',
+        'dans le titre du ressort = retirer tout le ressort. En bas, deux ressorts vides pour en ajouter. '
+        "Les personnes viennent du classeur allemand : ici, il suffit de traduire les rôles et les titres.",
         saison='Commencer une nouvelle saison :', saison_hilfe="Inscrire par ex. 2026/27 : l'équipe actuelle (avec "
         "l'équipe dirigeante) passe aux archives lors du téléversement, dans les trois langues. Vide = rien ne se passe.",
         aktuell='Saison actuelle sur le site : {s}', ressort='Ressort', neues_ressort='Nouveau ressort',
@@ -109,7 +111,8 @@ T = {
         blatt='{name} – Vista', hinweis='Costruito come il sito. Scrivi solo nelle caselle bianche – il resto è '
         'bloccato. Al caricamento viene ripreso solo ciò che hai modificato qui.',
         team_hinweis='Compilare una carta vuota = nuova persona. !Eliminare! nel nome = togliere la persona, '
-        'nel titolo del reparto = togliere tutto il reparto. In fondo due reparti vuoti per aggiungerne.',
+        'nel titolo del reparto = togliere tutto il reparto. In fondo due reparti vuoti per aggiungerne. '
+        'Le persone vengono dalla cartella tedesca: qui basta tradurre i ruoli e i titoli.',
         saison='Iniziare una nuova stagione:', saison_hilfe='Inserire p. es. 2026/27: il team attuale (compreso il '
         'team dirigente) passa all\'archivio al caricamento, in tutte e tre le lingue. Vuoto = non succede nulla.',
         aktuell='Stagione attuale sul sito: {s}', ressort='Reparto', neues_ressort='Nuovo reparto',
@@ -231,7 +234,7 @@ class Blatt:
         c.font = Font(name=SCHRIFT, size=9, italic=True, color=GRAU)
         c.alignment = Alignment(wrap_text=True, vertical='top')
         self.ws.merge_cells(start_row=self.r, start_column=2, end_row=self.r, end_column=SPALTEN + 1)
-        self.ws.row_dimensions[self.r].height = 30
+        self.ws.row_dimensions[self.r].height = 30 if len(hinweis) < 230 else 44
         self.r += 1
         self.luft()
 
@@ -356,6 +359,8 @@ def team(ws, sprache, datei, roh, merker, roh_de=None):
 
     ressorts = list(daten.get('ressorts') or []) + [{'titel': '', 'mitglieder': []}] * 2
     de_ressorts = de_daten.get('ressorts') or []
+    # Deutsche Rolle als Kommentar (Namen sind in allen Sprachen gleich)
+    rollen_de = {str(m.get('name', '')): str(m.get('rolle') or '') for r in de_ressorts for m in r.get('mitglieder') or []}
     for k, r in enumerate(ressorts):
         neu = k >= len(daten.get('ressorts') or [])
         b.grund(b.r)
@@ -377,6 +382,10 @@ def team(ws, sprache, datei, roh, merker, roh_de=None):
                     w = leute[j].get(schluessel, '') if j < len(leute) else ''
                     c = b.feld(b.r, 2 + i, w, 'team', ['r', k, 'm', j, schluessel],
                                'titel' if schluessel == 'name' else 'text')
+                    if schluessel == 'rolle' and sprache != 'de' and j < len(leute):
+                        de_rolle = rollen_de.get(leute[j].get('name', ''))
+                        if de_rolle and de_rolle != w:
+                            c.comment = Comment(f'{L["deutsch"]} {de_rolle}', 'NCWiki')
                 b.r += 1
             b.luft()
         b.luft()
@@ -462,6 +471,9 @@ def ressorts_block(ressorts):
             zeilen.append('      - name: ' + _yaml_text(m['name']))
             if m.get('rolle'):
                 zeilen.append('        rolle: ' + _yaml_text(m['rolle']))
+            for feld, wert in m.items():         # z. B. foto
+                if feld not in ('name', 'rolle') and wert:
+                    zeilen.append(f'        {feld}: ' + _yaml_text(wert))
     return '\n'.join(zeilen) + '\n'
 
 
@@ -581,6 +593,14 @@ def anwenden(projekt, datei, eintraege, melde, probe=False):
                 melde(f'{datei}: Das Leitungsteam wurde inzwischen anderswo geändert - Team-Blatt übersprungen. '
                       'Bitte in einer frischen Mappe noch einmal eintragen.')
             else:
+                # Was nicht in der Mappe steht (foto), bleibt bei der Person
+                rest = {}
+                for r in _daten(roh).get('ressorts') or []:
+                    for m in r.get('mitglieder') or []:
+                        rest[str(m.get('name', ''))] = {k: str(v) for k, v in m.items() if k not in ('name', 'rolle') and v}
+                for r in neu:
+                    for m in r['mitglieder']:
+                        m.update(rest.get(m['name'], {}))
                 neuer_kopf = ressorts_ersetzen(neuer_kopf, neu)
                 zaehler += 1
     if neuer_kopf != kopf and not probe:

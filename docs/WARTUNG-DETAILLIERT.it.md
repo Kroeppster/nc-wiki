@@ -251,7 +251,13 @@ Solo le caselle bianche sono modificabili (protezione del foglio senza password)
 - Team: scheda vuota = nuova persona, `!Eliminare!` nel nome = persona tolta, nel titolo del
   settore = settore intero tolto; in fondo due settori vuoti sono pronti.
 - In FR/IT il testo tedesco è un commento sulla cella.
-- Il team di ogni lingua si cura nella cartella di quella lingua.
+- **Il team si cura nella cartella tedesca**; francese e italiano seguono alla lettura
+  (`scripts/texte_team.py`): persone nuove, tolte o spostate, ordine, foto. Le persone si riconoscono
+  dal nome. Un ruolo che esisteva già riprende la sua traduzione, «Handover X» si forma da X; ciò che
+  manca compare per ora in tedesco e nel rapporto. Si traduce nella cartella FR/IT. Chi modifica più
+  cartelle le carichi **insieme**: vale allora prima ciò che sta nella cartella FR/IT.
+- Se il team viene modificato nell'editor web o direttamente nel file, non segue nulla – modificare
+  allora a mano le tre lingue.
 
 Codice: `scripts/texte_ansicht.py`.
 

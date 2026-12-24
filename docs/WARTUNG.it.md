@@ -91,7 +91,9 @@ pagina su un proprio foglio, all'inizio le istruzioni e un indice.
    elimina nulla – elimina solo `!Eliminare!`.
 3. **Pagina iniziale e team** hanno ciascuno un foglio «… – Vista» (linguetta arancione),
    costruito come il sito. Scrivere solo nelle caselle bianche. Team: compilare una
-   scheda vuota = nuova persona, `!Eliminare!` nel nome = persona tolta.
+   scheda vuota = nuova persona, `!Eliminare!` nel nome = persona tolta. **Basta il foglio
+   tedesco:** francese e italiano si aggiornano da soli. Se manca una traduzione, il ruolo vi
+   compare per ora in tedesco e il rapporto lo segnala – tradurlo allora nella cartella FR/IT.
    **Uniguide – Vista** contiene l'intera tabella delle università: una riga per
    università, una colonna per informazione. I testi (intestazioni verdi) valgono per la
    lingua della cartella, il resto per tutte le lingue. I nomi delle colonne si
@@ -115,7 +117,7 @@ pagina su un proprio foglio, all'inizio le istruzioni e un indice.
    nuovo.
 
 La cartella italiana mostra accanto il testo tedesco come modello; le traduzioni mancanti
-sono righe vuote da compilare. Il team in italiano si cura nella cartella italiana.
+sono righe vuote da compilare.
 
 > **Il repository è pubblico.** Tutto ciò che si trova in una cartella caricata – note
 > comprese – resta leggibile per tutti.

@@ -249,9 +249,16 @@ eine Reihe Karten. Nur die weissen Felder sind beschreibbar (Blattschutz ohne Pa
 - Team: leere Karte = neue Person, `!Löschen!` im Namen = Person weg, im Ressort-Titel =
   ganzes Ressort weg; unten stehen zwei leere Ressorts für neue bereit.
 - Auf FR/IT steht der deutsche Text als Kommentar an der Zelle.
-- Das Team jeder Sprache wird in der Mappe dieser Sprache gepflegt.
+- **Das Team pflegt man in der deutschen Mappe**, Französisch und Italienisch ziehen beim
+  Einlesen nach (`scripts/texte_team.py`): neue, entfernte und verschobene Personen, Reihenfolge,
+  Foto. Erkannt werden Personen am Namen. Rollen, die es schon gab, werden mit der vorhandenen
+  Übersetzung übernommen, «Handover X» wird aus X gebildet; was sich nicht findet, steht vorerst
+  auf Deutsch da und im Bericht. Übersetzt wird in der FR-/IT-Mappe. Wer mehrere Mappen
+  bearbeitet, lädt sie am besten **zusammen** hoch: Dann gilt zuerst, was in der FR-/IT-Mappe steht.
+- Wird das Team im Web-Editor oder direkt in der Datei geändert, zieht nichts nach – dann alle drei
+  Sprachen von Hand ändern.
 
-Code: `scripts/texte_ansicht.py`.
+Code: `scripts/texte_ansicht.py`, `scripts/texte_team.py`.
 
 ### Uniguide-Blatt
 
@@ -602,7 +609,8 @@ ressorts:
 
 Reihenfolge der Blöcke = Reihenfolge auf der Seite. Ohne Foto erscheint ein farbiger
 Kreis mit Initialen. Namen sind in allen Sprachen gleich, `titel` und `rolle` werden
-übersetzt. Am einfachsten über das Blatt „Team – Ansicht“ der Textmappe.
+übersetzt. Am einfachsten über das Blatt „Team – Ansicht“ der **deutschen** Textmappe – FR und IT
+ziehen dann nach (siehe [3](#ansicht-blätter-für-startseite-und-team)).
 
 ### Neue Saison
 
