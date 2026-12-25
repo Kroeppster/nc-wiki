@@ -19,7 +19,7 @@ WAS PASSIERT, wenn sich das deutsche Team geaendert hat, je Sprache FR und IT:
   - ROLLE: Hat sich die deutsche Rolle nicht geaendert, bleibt die Uebersetzung.
     Sonst wird sie nachgeschlagen: Dieselbe deutsche Rolle gab es schon, also
     gibt es die Uebersetzung auf der Seite. "Handover X" wird aus X gebildet
-    ("Passation finances"). Findet sich nichts, steht die Rolle vorerst auf
+    ("Passation finances") und umgekehrt. Findet sich nichts, steht die Rolle vorerst auf
     Deutsch da und wird im Bericht genannt.
   - Unbesetzte Stellen ("Vakant") heissen in jeder Sprache anders.
   - Personen, die es NUR auf Franzoesisch/Italienisch gibt, bleiben stehen.
@@ -99,7 +99,7 @@ def paare(de, andere):
     return raus
 
 
-def woerterbuch(de, andere):
+def woerterbuch(de, andere, sprache):
     """{deutsche Rolle oder deutscher Titel: Uebersetzung} aus dem, was auf den
     beiden Seiten nebeneinander steht."""
     buch = {}
@@ -117,6 +117,13 @@ def woerterbuch(de, andere):
                 p = nach_name.get(_schluessel(m['name']))
             if p and m['rolle'] and p['rolle']:
                 buch.setdefault(_wort(m['rolle']), p['rolle'])
+    # Umgekehrt: Aus "Handover X" = "Passation x" folgt auch X = "X". Sonst fehlte
+    # die Uebersetzung, sobald eine Rolle nur noch als Handover auf der Seite steht
+    vorsatz = WOERTER[sprache]['handover']
+    for rolle, wert in list(buch.items()):
+        if rolle.startswith('handover ') and wert.startswith(vorsatz):
+            teil = wert[len(vorsatz):]
+            buch.setdefault(rolle[len('handover '):], teil[:1].upper() + teil[1:])
     return buch
 
 
@@ -136,7 +143,7 @@ def uebersetzen(rolle, buch, sprache):
 def nachgezogen(de_alt, de_neu, alt, jetzt, sprache, melde):
     """Die Ressorts der anderen Sprache nach der Aenderung auf Deutsch.
     alt = vor dem Einlesen (fuers Woerterbuch), jetzt = was gerade dasteht."""
-    W, buch = WOERTER[sprache], woerterbuch(de_alt, alt)
+    W, buch = WOERTER[sprache], woerterbuch(de_alt, alt, sprache)
     rolle_alt = {}                                   # (Name, Rolle) auf Deutsch vorher
     for r in de_alt:
         for m in r['mitglieder']:

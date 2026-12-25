@@ -951,6 +951,12 @@ def team_pruefen(projekt, ordner):
               f_['Offre'][-1] == ('Hans Neu', 'Vaisseaux spatiaux') and len(f_['Offre']) == 4 and f_['Présidence'][0][1] == 'Présidente (test)'
               and i_['Offerta'][-1] == ('Hans Neu', 'Raumschiffe'), (f_, aus[-400:]))
 
+    import texte_team
+    buch = texte_team.woerterbuch([dict(titel='A', mitglieder=[dict(name='X Y', rolle='Handover Übungsserien')])],
+                                  [dict(titel='B', mitglieder=[dict(name='X Y', rolle="Passation séries d'exercices")])], 'fr')
+    pruef('Rolle steht nur noch als Handover da: Uebersetzung wird trotzdem gefunden',
+          texte_team.uebersetzen('Übungsserien', buch, 'fr') == ("Séries d'exercices", False), buch)
+
     aufstellen()
     stand = zustand(projekt)
     einlesen(projekt, bearbeiten(mappen['fr'], 'fr', karte(0, 1, rolle='Site internet'), 'nur-fr.xlsx'))
