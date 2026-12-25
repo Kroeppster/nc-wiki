@@ -55,7 +55,7 @@ ressorts:
       - name: "Johanna Denz"
         rolle: "Social et onboarding"
       - name: "Kapilan Wigneswaran"
-        rolle: "Informatique"
+        rolle: "Site web"
       - name: "Valentina Nocito"
         rolle: "Passation marketing"
       - name: "Edgar Brändle"

@@ -55,7 +55,7 @@ ressorts:
       - name: "Johanna Denz"
         rolle: "Social e onboarding"
       - name: "Kapilan Wigneswaran"
-        rolle: "Informatica"
+        rolle: "Sito web"
       - name: "Valentina Nocito"
         rolle: "Passaggio di consegne marketing"
       - name: "Edgar Brändle"
