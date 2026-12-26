@@ -1039,8 +1039,10 @@ disegnare la pagina del test, trovare i 40 × 40 simboli come macchie, raggruppa
 uguali in classi; nel foglio delle soluzioni cercare le caselle riempite e posarle sulla
 griglia. Controlli: 40 × 40 trovati, soluzione univoca, «10 per riga» dove previsto, e la prova
 della regola (ogni regola dipende solo dal simbolo e da un vicino). Un nuovo test va nella lista
-`KONZTESTS` dello script. Esclusi: simulazioni 2024 e 2025 e serie 2025 S18/S19 (nessun
-foglio delle soluzioni sul sito), 2021 S03 (caselle messe a mano, non univoche), 2022 S02
+`KONZTESTS` dello script, il suo numero in francese e italiano in `NUMMERN` (le serie francesi
+2025 sono spostate di uno: FR S02 = DE S03; lo script confronta ogni foglio con quello tedesco).
+Esclusi: simulazioni 2024 e 2025 (nessun
+foglio delle soluzioni sul sito), 2025 S18 (i simboli si toccano), 2021 S03 (caselle messe a mano, non univoche), 2022 S02
 (simboli stampati in nero – un test di concentrazione ha sempre i simboli a colori; la pagina
 rifiuta i test caricati stampati in nero). **Test
 proprio:** nella scelta «Test di concentrazione proprio» caricare compito e foglio delle

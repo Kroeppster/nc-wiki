@@ -1036,9 +1036,11 @@ Konztests der Webseite mit Lösungsblatt stehen in `data/konztest.yaml`, erzeugt
 als Flecken finden, gleiche Zeichen zu Klassen zusammenfassen; im Lösungsblatt die
 ausgefüllten Kästchen suchen und aufs Raster legen. Prüfungen: 40 × 40 gefunden, Lösung
 eindeutig, «10 je Zeile» wo vorgegeben, und die Regelprobe (jede Regel hängt nur vom Zeichen
-und einem Nachbarn ab). Ein neuer Konztest kommt in die Liste `KONZTESTS` im Skript. Nicht
-dabei: Testsimulation 2024 und 2025 und Serien 2025 S18/S19 (kein Lösungsblatt auf der
-Webseite), 2021 S03 (Kästchen von Hand, nicht eindeutig), 2022 S02 (Zeichen schwarz gedruckt – ein
+und einem Nachbarn ab). Ein neuer Konztest kommt in die Liste `KONZTESTS` im Skript, seine
+Nummer auf Französisch und Italienisch in `NUMMERN` (die französischen Serien 2025 sind um eins
+verschoben: FR S02 = DE S03; das Skript prüft jedes Blatt gegen das deutsche). Nicht
+dabei: Testsimulation 2024 und 2025 (kein Lösungsblatt auf der
+Webseite), 2025 S18 (Zeichen berühren sich), 2021 S03 (Kästchen von Hand, nicht eindeutig), 2022 S02 (Zeichen schwarz gedruckt – ein
 Konztest hat die Zeichen immer in Farbe; hochgeladene schwarz gedruckte lehnt die Seite ab). **Eigener Konztest:** In der Auswahl
 «Eigener Konztest» Aufgabe und Lösungsblatt als PDF hochladen (eine Datei oder zwei); der
 Baustein `konztest-lesen.html` liest sie mit demselben Verfahren im Browser und merkt sie sich

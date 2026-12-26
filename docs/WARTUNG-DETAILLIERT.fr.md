@@ -1060,8 +1060,10 @@ tests de concentration du site avec feuille de solutions dans `data/konztest.yam
 solutions, chercher les cases remplies et les poser sur la grille. Contrôles : 40 × 40 trouvés,
 solution univoque, « 10 par ligne » là où c'est prescrit, et l'épreuve de la règle (chaque
 règle ne dépend que du signe et d'un voisin). Un nouveau test va dans la liste `KONZTESTS` du
-script. Absents : simulations 2024 et 2025 et séries 2025 S18/S19 (pas de feuille de solutions
-sur le site), 2021 S03 (cases posées à la main, pas univoques), 2022 S02 (signes imprimés en
+script, son numéro en français et en italien dans `NUMMERN` (les séries françaises 2025 sont
+décalées d'une unité : FR S02 = DE S03 ; le script compare chaque feuille à l'allemande).
+Absents : simulations 2024 et 2025 (pas de feuille de solutions
+sur le site), 2025 S18 (les signes se touchent), 2021 S03 (cases posées à la main, pas univoques), 2022 S02 (signes imprimés en
 noir – un test de concentration a toujours les signes en couleur ; la page refuse les tests
 chargés imprimés en noir). **Propre test :** dans la
 liste, « Propre test de concentration », charger l'énoncé et la feuille de solutions en PDF (un

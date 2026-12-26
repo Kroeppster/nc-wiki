@@ -68,6 +68,7 @@ serien:
     thema: figuren-einpraegen
     loesungen:
       de: DDDADBABDDDAACDCAD
+      fr: DDDADBABDDDAACDCAD
       it: DDDADBABDDDAACDCAD
   2022_figuren-einpraegen_S02:
     ordner: figuren-fakten-lernen
@@ -216,6 +217,7 @@ serien:
     loesungen:
       de: CDAAABDDDEEAEBCBDE
       fr: CDAAABDDDEEAEBCBDE
+      it: CDAAABDDDEEAEBCBDE
   2024_figuren-einpraegen_S03:
     ordner: figuren-fakten-lernen
     spalte: figuren-lernen
@@ -225,6 +227,7 @@ serien:
     loesungen:
       de: BDDABDAECAEBCCECEC
       fr: BDDABDAECAEBCCECEC
+      it: BDDABDAECAEBCCECEC
   2024_med-nat-grundverstaendnis_S02:
     ordner: med-nat-grundverstaendnis
     spalte: med-nat
@@ -398,6 +401,7 @@ serien:
     loesungen:
       de: DDBCEEEEBCDEABECBA
       fr: DDBCEEEEBCDEABECBA
+      it: DDBCEEEEBCDEABECBA
   2025_figuren-einpraegen_S03:
     ordner: figuren-fakten-lernen
     spalte: figuren-lernen
@@ -407,6 +411,7 @@ serien:
     loesungen:
       de: ECBEDCCABBABACACED
       fr: ECBEDCCABBABACACED
+      it: ECBEDCCABBABACACED
   2025_figuren-einpraegen_S04:
     ordner: figuren-fakten-lernen
     spalte: figuren-lernen
@@ -416,6 +421,7 @@ serien:
     loesungen:
       de: AEDBECEABBCDCCDAEA
       fr: AEDBECEABBCDCCDAEA
+      it: AEDBECEABBCDCCDAEA
   2025_figuren-einpraegen_S05:
     ordner: figuren-fakten-lernen
     spalte: figuren-lernen
@@ -425,6 +431,7 @@ serien:
     loesungen:
       de: DEACCBCECBAABBCBBA
       fr: DEACCBCECBAABBCBBA
+      it: DEACCBCECBAABBCBBA
   2025_med-nat-grundverstaendnis_S02:
     ordner: med-nat-grundverstaendnis
     spalte: med-nat
@@ -561,6 +568,7 @@ serien:
     loesungen:
       de: CABAEDECADBEBEBEDA
       fr: CABAEDECADBEBEBEDA
+      it: CABAEDECADBEBEBEDA
   2025_objekte-im-raum_S07:
     ordner: objekte-im-raum
     spalte: objekte-im-raum
@@ -698,6 +706,8 @@ serien:
     thema: figuren-einpraegen
     loesungen:
       de: DBACECEBECCBDBCBBB
+      fr: DBACECEBECCBDBCBBB
+      it: DBACECEBECCBDBCBBB
   2026_figuren-einpraegen_S03:
     ordner: figuren-fakten-lernen
     spalte: figuren-lernen
@@ -706,6 +716,8 @@ serien:
     thema: figuren-einpraegen
     loesungen:
       de: AEECCDBDCBCDAEEBDE
+      fr: AEECCDBDCBCDAEEBDE
+      it: AEECCDBDCBCDAEEBDE
   2026_figuren-einpraegen_S04:
     ordner: figuren-fakten-lernen
     spalte: figuren-lernen
@@ -714,6 +726,8 @@ serien:
     thema: figuren-einpraegen
     loesungen:
       de: ACBCBEDCABACBCEEBE
+      fr: ACBCBEDCABACBCEEBE
+      it: ACBCBEDCABACBCEEBE
   2026_med-nat-grundverstaendnis_S02:
     ordner: med-nat-grundverstaendnis
     spalte: med-nat
@@ -768,6 +782,8 @@ serien:
     thema: objekte-im-raum
     loesungen:
       de: EECABEDBDBCADAEABA
+      fr: EECABEDBDBCADAEABA
+      it: EECABEDBDBCADAEABA
   2026_objekte-im-raum_S03:
     ordner: objekte-im-raum
     spalte: objekte-im-raum
@@ -776,6 +792,8 @@ serien:
     thema: objekte-im-raum
     loesungen:
       de: AECACDEDDBABEBCEBD
+      fr: AECACDEDDBABEBCEBD
+      it: AECACDEDDBABEBCEBD
   2026_objekte-im-raum_S04:
     ordner: objekte-im-raum
     spalte: objekte-im-raum
@@ -784,6 +802,8 @@ serien:
     thema: objekte-im-raum
     loesungen:
       de: EDABEEABDCDCCADADB
+      fr: EDABEEABDCDCCADADB
+      it: EDABEEABDCDCCADADB
   2026_objekte-im-raum_S05:
     ordner: objekte-im-raum
     spalte: objekte-im-raum
@@ -792,6 +812,8 @@ serien:
     thema: objekte-im-raum
     loesungen:
       de: DBEACBBEDAEDCADEBA
+      fr: DBEACBBEDAEDCADEBA
+      it: DBEACBBEDAEDCADEBA
   2026_objekte-im-raum_S06:
     ordner: objekte-im-raum
     spalte: objekte-im-raum
@@ -800,6 +822,8 @@ serien:
     thema: objekte-im-raum
     loesungen:
       de: BAEACBDDECDAADBECC
+      fr: BAEACBDDECDAADBECC
+      it: BAEACBDDECDAADBECC
   2026_quantitative-probleme_S02:
     ordner: quantitative-probleme
     spalte: quantitative-probleme

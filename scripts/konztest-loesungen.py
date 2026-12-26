@@ -39,9 +39,9 @@ höchstens 5 Widersprüchen; wo die Anleitung «10 pro Zeile»
 vorgibt, genau 10 je Zeile; für 2026 zusätzlich die Regel der Anleitung
 (Pfeil = Zeichen mod 4, Öffnung = Zeichen div 4).
 
-Nicht dabei, weil auf der Webseite kein lesbares Lösungsblatt liegt:
-Testsimulation 2024 und 2025, Serien 2025 S18 und S19; 2021 S03 hat eines,
-aber die Kästchen sitzen nicht eindeutig; 2022 S02 hat die Zeichen schwarz
+Nicht dabei: Testsimulation 2024 und 2025 (kein lesbares Lösungsblatt auf der
+Webseite), 2025 S18 (die Zeichen berühren sich, siehe unten); 2021 S03 hat ein
+Lösungsblatt, aber die Kästchen sitzen nicht eindeutig; 2022 S02 hat die Zeichen schwarz
 gedruckt (ein Konztest hat sie immer in Farbe). Siehe docs/WARTUNG-DETAILLIERT.md 11.
 ================================================================================
 """
@@ -97,8 +97,8 @@ KONZTESTS = [
 # soll es unter seiner Nummer finden. Jede Angabe hier wird beim Lauf geprüft:
 # Zeichen und Lösungsblatt der anderen Sprache müssen genau dieselben sein.
 NUMMERN = {
-    'fr': dict({'s2025-02': 17, 's2024-02': 2, 's2024-03': 3, 's2021-02': 2}, **{'s2025-%02d' % n: n - 1 for n in range(3, 18)}),
-    'it': {'s2021-02': 2},
+    'fr': dict({'s2025-02': 17, 's2025-19': 19, 's2024-02': 2, 's2024-03': 3, 's2021-02': 2}, **{'s2025-%02d' % n: n - 1 for n in range(3, 18)}),
+    'it': dict({'s2025-19': 19, 's2024-02': 2, 's2024-03': 3, 's2021-02': 2}, **{'s2025-%02d' % n: n for n in range(2, 18)}),
 }
 
 
