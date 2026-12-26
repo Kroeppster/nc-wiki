@@ -224,6 +224,31 @@ console.log('\n=== Eigener Konztest aus PDF (wie das Skript?) ===');
   pruef('geloescht: Speicher leer, Knopf weg', await ep.evaluate(() => localStorage.getItem('ncwiki-kt-eigen') === null && document.getElementById('kt-eigen-loeschen').hidden));
   await eb.close();
 }
+// Uebungsserien auf Franzoesisch und Italienisch: das Blatt dieser Sprache, in
+// der Auswahl unter SEINER Nummer. Bis Dezember 2026 waren die franzoesischen
+// Nummern von 2025 um eins verschoben - verglichen wurde mit der falschen Loesung.
+console.log('\n=== Serien in anderen Sprachen ===');
+{
+  const sb = await chromium.launch();
+  for (const sprache of ['fr', 'it']) {
+    const c = await sb.newContext({ viewport: { width: 1200, height: 1000 } }); await vorbereiten(c);
+    const q = await c.newPage(); fehlerSammeln(q);
+    await q.goto(ADRESSE.replace('/ems/', '/' + sprache + '/ems/'), { waitUntil: 'networkidle' });
+    for (const e of erwartet._sprachen.filter(x => x.sprache === sprache)) {
+      const id = await q.evaluate(([jahr, nr]) => { const o = [...document.querySelectorAll('#kt-testsim option')].find(o => /^s\d/.test(o.value) && o.textContent.includes(jahr) && +o.textContent.match(/(\d+)\s*$/)[1] === nr); return o ? o.value : null; }, [String(e.jahr), e.nr]);
+      if (!id) { pruef(`${sprache} ${e.jahr} S${e.nr}: in der Auswahl`, false); continue; }
+      await q.selectOption('#kt-testsim', id); await q.waitForTimeout(150);
+      await q.evaluate(() => { document.getElementById('kt-status').className = 'ab-status'; document.getElementById('kt-ergebnis').hidden = true; });
+      await q.setInputFiles('#kt-datei', join(ORDNER, e.datei));
+      await q.waitForFunction(() => !document.getElementById('kt-ergebnis').hidden || document.getElementById('kt-status').classList.contains('ab-fehler'), null, { timeout: 120000 });
+      const r = await lesen(q), soll = wertung(e.markiert, e.ziele);
+      const da = await q.evaluate(() => !document.getElementById('kt-ergebnis').hidden);
+      pruef(`${sprache} ${e.jahr} S${e.nr}: Blatt gelesen, Rohwert ${soll}`, da && r && r.markiert === e.markiert && r.summe.includes(' ' + soll + ' '), da && r ? r.summe : await q.evaluate(() => document.getElementById('kt-status').textContent));
+    }
+    await c.close();
+  }
+  await sb.close();
+}
 // Fehlerfaelle: Die Seite darf nie bei «wird gelesen …» stehen bleiben.
 console.log('\n=== Fehlerfaelle ===');
 {

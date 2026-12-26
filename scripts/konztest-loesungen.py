@@ -8,7 +8,8 @@ und schreibt nach data/konztest.yaml:
   - wo die Mitte jeder Zeile und Spalte liegt (pt),
   - welche Zeichen einander gleichen (Klassen 0-9, A-Z, a-z: die Auswertung
     erkennt daran, wie der Bogen auf dem Foto liegt),
-  - welche Zeichen zu markieren sind (die Lösung).
+  - welche Zeichen zu markieren sind (die Lösung),
+  - unter welcher Nummer der Test in jeder Sprache auf der Webseite liegt.
 
     pip install pymupdf numpy
     python3 scripts/konztest-loesungen.py            # nur prüfen und zeigen
@@ -45,6 +46,7 @@ gedruckt (ein Konztest hat sie immer in Farbe). Siehe docs/WARTUNG-DETAILLIERT.m
 ================================================================================
 """
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 try:
     import numpy as np
@@ -86,6 +88,36 @@ KONZTESTS = [
     # 2021 S03 nicht: die Kästchen im Lösungsblatt sitzen teils zwischen zwei
     # Ziffern (von Hand gesetzt), 25 Widersprüche in der Regelprobe
 ]
+
+
+# DERSELBE TEST HAT NICHT IN JEDER SPRACHE DIESELBE NUMMER: 2025 sind die
+# französischen Serien um eins verschoben (FR S02 = DE S03 ... FR S17 = DE S02).
+# Bis Dezember 2026 verglich «Konztest auswerten» auf Französisch deshalb mit der
+# falschen Lösung. Umbenannt wird nichts - wer ein altes Blatt ausgedruckt hat,
+# soll es unter seiner Nummer finden. Jede Angabe hier wird beim Lauf geprüft:
+# Zeichen und Lösungsblatt der anderen Sprache müssen genau dieselben sein.
+NUMMERN = {
+    'fr': dict({'s2025-02': 17, 's2024-02': 2, 's2024-03': 3, 's2021-02': 2}, **{'s2025-%02d' % n: n - 1 for n in range(3, 18)}),
+    'it': {'s2021-02': 2},
+}
+
+
+def gegenprobe_sprache(sprache, nr, jahr, seiten, t, ziele):
+    """Ist das Blatt der anderen Sprache wirklich derselbe Test?"""
+    datei = UE + '%s/%d_konzentriertes-arbeiten_S%02d' % (sprache, jahr, nr)
+    a = aufgabe(datei + '.pdf', seiten[0])
+    hin, her = {}, {}
+    for x, y in zip(''.join(a['klassen']), ''.join(t['klassen'])):
+        if hin.setdefault(x, y) != y or her.setdefault(y, x) != x:
+            raise Fehler('%s S%02d ist ein anderer Test (andere Zeichen)' % (sprache.upper(), nr))
+    if seiten[1] is not None and loesung(datei + '_Loesung.pdf', seiten[1], a['x'], a['y'])[0] != ziele:
+        raise Fehler('%s S%02d: Lösungsblatt weicht ab' % (sprache.upper(), nr))
+    # Die Auswertung legt das Raster des deutschen Blatts auf das Foto: Es muss
+    # bis auf Lage und Massstab dasselbe sein
+    for w, v in ((a['x'], t['x']), (a['y'], t['y'])):
+        m, c = np.polyfit(v, w, 1)
+        if np.abs(np.asarray(v) * m + c - w).max() > 1.0:
+            raise Fehler('%s S%02d: Raster anders verteilt' % (sprache.upper(), nr))
 
 
 class Fehler(Exception):
@@ -327,6 +359,41 @@ def gegenprobe_2026(t, ziele):
         raise Fehler('2026: eine Klasse umfasst verschiedene Zeichen der Schrift')
 
 
+def einer(eintrag):
+    """Ein Konztest: (Zeile für die Ausgabe, YAML-Block oder None bei Fehler)"""
+    kid, art, jahr, serie, (af, ase), (lf, lse), zehn = eintrag
+    aus = ''
+    try:
+        t = aufgabe(af, ase)
+        ziele = summe5(af, ase) if lf == 'summe5' else loesung(lf, lse, t['x'], t['y'])[0]
+        je = [z.count('1') for z in ziele]
+        if zehn and any(n != 10 for n in je):
+            raise Fehler('nicht 10 Ziele je Zeile: %s' % je)
+        if kid == 'ts2026':
+            gegenprobe_2026(t, ziele)
+        if regelprobe(t['klassen'], ziele) > 5:
+            raise Fehler('Regelprobe: %d Widersprüche - Lösung oder Zeichen falsch gelesen' % regelprobe(t['klassen'], ziele))
+        nummern = {'de': int(serie[1:])} if serie else {}
+        for sprache in NUMMERN:
+            if kid in NUMMERN[sprache]:
+                nummern[sprache] = NUMMERN[sprache][kid]
+                gegenprobe_sprache(sprache, nummern[sprache], jahr, (ase, None if lf == 'summe5' else lse), t, ziele)
+    except Fehler as e:
+        return '%-9s FEHLER: %s' % (kid, e), None
+    zeile = ('%-9s %s ok: %s, %d Zeichenarten, %d Ziele (je Zeile %d-%d), Regelprobe: %d Widersprüche' % (
+        kid, ' '.join('%s S%02d' % x for x in nummern.items()), 'Magenta' if t['farbe'] else 'schwarz', len(set(''.join(t['klassen']))), sum(je), min(je), max(je),
+        regelprobe(t['klassen'], ziele)))
+    aus += '  - id: %s\n    art: %s\n    jahr: %d\n    serie: "%s"\n    farbe: %s\n' % (kid, art, jahr, serie, 'true' if t['farbe'] else 'false')
+    if nummern:
+        aus += '    nummern: {%s}\n' % ', '.join('%s: %d' % x for x in nummern.items())
+    quelle_l = 'Lösung aus der Regel (Zahl + nächste = 5)' if lf == 'summe5' else '%s, S. %d' % (lf.split('/')[-1], lse + 1)
+    aus += '    quelle: "%s, S. %d / %s"\n' % (af.split('/')[-1], ase + 1, quelle_l)
+    aus += '    x: [%s]\n    y: [%s]\n' % (', '.join('%.2f' % v for v in t['x']), ', '.join('%.2f' % v for v in t['y']))
+    aus += '    zeichen:\n' + ''.join('      - "%s"\n' % z for z in t['klassen'])
+    aus += '    ziele:\n' + ''.join('      - "%s"\n' % z for z in ziele)
+    return zeile, aus
+
+
 def main():
     aus = '''# ============================================================================
 # KONZENTRATIONSTESTS: RASTER UND LÖSUNG - für «Konztest auswerten» (Alpha)
@@ -334,6 +401,8 @@ def main():
 # AUTOMATISCH ERZEUGT von scripts/konztest-loesungen.py aus den Testseiten
 # und Lösungsblättern unter assets/downloads/. Nicht von Hand ändern.
 #   id        Kennung; art testsimulation oder serie (Übungsserie)
+#   nummern   Seriennummer je Sprache (nicht überall dieselbe); fehlt eine
+#             Sprache, gibt es den Test dort nicht
 #   farbe     immer true: die Zeichen stehen in Blindfarbe (Magenta)
 #   x, y      Mitte jeder Spalte bzw. Zeile auf der Seite (pt, von oben links)
 #   zeichen   je Zeile 40 Kennungen: gleiche Kennung = gleiches Zeichen
@@ -342,29 +411,14 @@ def main():
 konztests:
 '''
     fehler = 0
-    for kid, art, jahr, serie, (af, ase), (lf, lse), zehn in KONZTESTS:
-        try:
-            t = aufgabe(af, ase)
-            ziele = summe5(af, ase) if lf == 'summe5' else loesung(lf, lse, t['x'], t['y'])[0]
-            je = [z.count('1') for z in ziele]
-            if zehn and any(n != 10 for n in je):
-                raise Fehler('nicht 10 Ziele je Zeile: %s' % je)
-            if kid == 'ts2026':
-                gegenprobe_2026(t, ziele)
-            if regelprobe(t['klassen'], ziele) > 5:
-                raise Fehler('Regelprobe: %d Widersprüche - Lösung oder Zeichen falsch gelesen' % regelprobe(t['klassen'], ziele))
-        except Fehler as e:
-            print('%-9s FEHLER: %s' % (kid, e)); fehler += 1
-            continue
-        print('%-9s ok: %s, %d Zeichenarten, %d Ziele (je Zeile %d-%d), Regelprobe: %d Widersprüche' % (
-            kid, 'Magenta' if t['farbe'] else 'schwarz', len(set(''.join(t['klassen']))), sum(je), min(je), max(je),
-            regelprobe(t['klassen'], ziele)))
-        aus += '  - id: %s\n    art: %s\n    jahr: %d\n    serie: "%s"\n    farbe: %s\n' % (kid, art, jahr, serie, 'true' if t['farbe'] else 'false')
-        quelle_l = 'Lösung aus der Regel (Zahl + nächste = 5)' if lf == 'summe5' else '%s, S. %d' % (lf.split('/')[-1], lse + 1)
-        aus += '    quelle: "%s, S. %d / %s"\n' % (af.split('/')[-1], ase + 1, quelle_l)
-        aus += '    x: [%s]\n    y: [%s]\n' % (', '.join('%.2f' % v for v in t['x']), ', '.join('%.2f' % v for v in t['y']))
-        aus += '    zeichen:\n' + ''.join('      - "%s"\n' % z for z in t['klassen'])
-        aus += '    ziele:\n' + ''.join('      - "%s"\n' % z for z in ziele)
+    # Jeder Test ist unabhängig: auf allen Kernen gleichzeitig rechnen
+    with ProcessPoolExecutor() as p:
+        for zeile, block in p.map(einer, KONZTESTS):
+            print(zeile, flush=True)
+            if block is None:
+                fehler += 1
+            else:
+                aus += block
     if fehler:
         sys.exit('%d Konztests mit Fehlern - nichts geschrieben' % fehler)
     if '--schreiben' in sys.argv:

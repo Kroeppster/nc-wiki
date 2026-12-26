@@ -56,8 +56,18 @@
 {{- end }}
 </optgroup>
 <optgroup label="{{ i18n "kt_gruppe_serien" }}">
+{{- /* Nur Serien, die es in dieser Sprache gibt, unter ihrer Nummer in dieser
+       Sprache: 2025 sind die franzoesischen um eins verschoben. */}}
+{{- $lang := .Site.Language.Lang }}
+{{- $serien := slice }}
 {{- range where $d.konztests "art" "serie" }}
-<option value="{{ .id }}">{{ replace (replace (i18n "kt_serie") "{jahr}" (string .jahr)) "{nr}" (strings.TrimLeft "S0" .serie) }}</option>
+{{- $t := . }}
+{{- with index .nummern $lang }}
+{{- $serien = $serien | append (dict "id" $t.id "jahr" $t.jahr "nr" . "folge" (add (mul (sub 3000 $t.jahr) 100) .)) }}
+{{- end }}
+{{- end }}
+{{- range sort $serien "folge" }}
+<option value="{{ .id }}">{{ replace (replace (i18n "kt_serie") "{jahr}" (string .jahr)) "{nr}" (string .nr) }}</option>
 {{- end }}
 </optgroup>
 <option value="eigen">{{ i18n "kt_eigen" }}</option>

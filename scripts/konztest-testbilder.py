@@ -35,6 +35,9 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('ab', os.path.join(HIER, 'antwortbogen-testbilder.py'))
 ab = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ab)
+spec = importlib.util.spec_from_file_location('kl', os.path.join(HIER, 'konztest-loesungen.py'))
+kl = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(kl)
 
 HEFT = 'assets/downloads/testsimulationen/2026_testsimulationen_Testsimulation.pdf'
 SEITE = 84
@@ -105,6 +108,24 @@ def main():
     pix = pymupdf.open(HEFT)[0].get_pixmap(dpi=DPI)
     Image.frombytes('RGB', (pix.width, pix.height), pix.samples).save(os.path.join(ordner, 'kein-konztest.png'))
     erwartet['kein-konztest.png'] = {'markiert': None, 'fehler': True}
+    # Übungsserien in den anderen Sprachen: Blatt und Nummer DIESER Sprache (2025
+    # sind die französischen Nummern verschoben). Je Sprache höchstens fünf.
+    erwartet['_sprachen'] = []
+    alle = yaml.safe_load(open('data/konztest.yaml', encoding='utf-8'))['konztests']
+    for sprache in ('fr', 'it'):
+        da = sorted((t for t in alle if sprache in t.get('nummern', {})), key=lambda t: (t['jahr'], t['nummern'][sprache]))
+        for i in sorted({round(x * (len(da) - 1) / 4) for x in range(5)}):
+            t, nr = da[i], da[i]['nummern'][sprache]
+            datei = kl.UE + '%s/%d_konzentriertes-arbeiten_S%02d.pdf' % (sprache, t['jahr'], nr)
+            seite = 1 if t['jahr'] == 2025 and int(t['serie'][1:]) < 18 else 0
+            lage = kl.aufgabe(datei, seite)
+            pix = pymupdf.open(datei)[seite].get_pixmap(dpi=DPI)
+            bogen = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+            markiert = bearbeiten(t['ziele'], random.randint(700, 1000))
+            zeichnen(bogen, lage, markiert, (25, 25, 30), s, 1.4)
+            name = '_%s-%d-%02d.png' % (sprache, t['jahr'], nr)
+            bogen.save(os.path.join(ordner, name))
+            erwartet['_sprachen'].append(dict(sprache=sprache, jahr=t['jahr'], nr=nr, datei=name, markiert=markiert, ziele=''.join(t['ziele'])))
     # Für die Live-Kamera
     ab.video(os.path.join(ordner, 'foto-gerade.jpg'), os.path.join(ordner, 'kamera.y4m'), 1080, 1440)
     erwartet['_kamera'] = {'datei': 'kamera.y4m', 'markiert': erwartet['foto-gerade.jpg']['markiert']}
