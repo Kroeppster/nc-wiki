@@ -105,6 +105,12 @@ enableRobotsTXT = true
   # nur noch Akzeptieren/Ablehnen ohne Wirkung).
   google_analytics_id = 'G-CDT499WMXN'
 
+  # Bestätigung für die Google Search Console (Suchstatistik, Sitemap): dieselbe
+  # wie auf der alten WordPress-Website, damit der bestehende Zugang nach dem
+  # Umzug auf www.nc-wiki.ch gültig bleibt. Kein Geheimnis - steht offen im
+  # Quelltext der Startseite. Leer lassen = Angabe fehlt auf der Website.
+  google_site_verification = 'tMh0BQibzoIkJr5Hz_5Plmi0ORcEa_WvUvgr2LR3ueo'
+
 # Wie viele Einträge pro Seite angezeigt werden, bevor eine "Seite 2 / 3 / ..."
 # -Navigation erscheint (betrifft z.B. die News-Übersicht, falls es mehr als
 # 12 Beiträge gibt).

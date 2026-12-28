@@ -1,0 +1,35 @@
+{{- /*
+  ============================================================================
+  WEITERLEITUNGEN VON DEN ADRESSEN DER ALTEN WEBSITE
+  ============================================================================
+  Baut für jede Zeile in data/alte-adressen.yaml eine kleine Seite unter der
+  alten Adresse, die sofort auf die neue weiterleitet. Aufgerufen einmal je
+  Sprache von der Startseite (layouts/index.html).
+
+  Warum nicht "aliases" im Seitenkopf (wie bei /ems/pruefungsmodus/): Es sind
+  rund 250 Adressen. In einer Liste lassen sie sich überblicken, und der
+  Web-Editor und die Textmappen fassen sie nicht an.
+
+  - Ohne "noindex" (anders als layouts/alias.html): Suchmaschinen sollen der
+    Weiterleitung folgen und die Bekanntheit der alten Seite auf die neue
+    übertragen.
+  - Weitergeleitet wird innerhalb der Website ("/ems/..."), nicht mit voller
+    Adresse: So klappt es auch, solange nach einem Umzug das Zertifikat fehlt.
+  - Der Bau bricht ab, wenn es die neue Seite nicht gibt oder wenn unter der
+    alten Adresse heute eine echte Seite liegt.
+*/ -}}
+{{- $site := .Site }}
+{{- $sprache := .Site.Language.Lang }}
+{{- $vorne := "" }}
+{{- if ne $sprache hugo.Sites.Default.Language.Lang }}{{ $vorne = printf "%s/" $sprache }}{{ end }}
+{{- range $alt, $neu := index (index site.Data "alte-adressen") $sprache }}
+  {{- $ordner := cond (hasPrefix $alt "/") (strings.Trim $alt "/") (printf "%s%s" $vorne (strings.Trim $alt "/")) }}
+  {{- if not (findRE `^[a-z0-9._/-]+$` $ordner 1) }}{{ errorf "data/alte-adressen.yaml: Adresse %q nur mit Kleinbuchstaben, Ziffern, Punkt, _ und - (sonst eine Regel unter «muster»)" $alt }}{{ end }}
+  {{- if and (not (hasPrefix $alt "/")) ($site.GetPage (printf "/%s" (strings.Trim $alt "/"))) }}{{ errorf "data/alte-adressen.yaml (%s): unter %q liegt heute eine echte Seite - Zeile entfernen" $sprache $alt }}{{ end }}
+  {{- with $site.GetPage $neu }}
+    {{- $seite := printf `<!DOCTYPE html><html lang="%s"><head><meta charset="utf-8"><title>%s</title><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s"><meta name="viewport" content="width=device-width, initial-scale=1"><script>location.replace(%s)</script></head><body><p>%s <a href="%s">%s</a></p></body></html>` $site.Language.Locale (.Title | htmlEscape) .Permalink .RelPermalink (.RelPermalink | jsonify) (i18n "umgezogen_text") .RelPermalink (.Title | htmlEscape) }}
+    {{- (resources.FromString (printf "%s/index.html" $ordner) $seite).Publish }}
+  {{- else }}
+    {{- errorf "data/alte-adressen.yaml (%s): die neue Seite %q für %q gibt es nicht" $sprache $neu $alt }}
+  {{- end }}
+{{- end }}

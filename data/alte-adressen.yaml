@@ -1,0 +1,302 @@
+# ============================================================================
+# ALTE ADRESSEN DER FRÜHEREN WORDPRESS-WEBSITE (www.nc-wiki.ch)
+# ============================================================================
+# Links auf die alte Website stehen noch bei Google, in Lesezeichen, auf Seiten
+# von Schulen und in alten Mails. Für jede Adresse hier baut Hugo eine kleine
+# Seite, die auf die passende neue Seite weiterleitet
+# (layouts/partials/alte-adressen.html). Gibt es die neue Seite nicht, bricht
+# der Bau ab - so läuft keine Weiterleitung unbemerkt ins Leere.
+#
+#   links:   alte Adresse, ohne Sprachkürzel und ohne Schrägstrich am Anfang
+#            (fr -> www.nc-wiki.ch/fr/exercices/). Beginnt sie mit «/», lag sie
+#            auf der alten Website ohne Sprachkürzel.
+#   rechts:  neue Seite, wie in einem Link im Text (in der Sprache der Gruppe)
+#
+# Vollständig nach der Sitemap der alten Website (Stand Dezember 2026) und dem
+# Export vom August 2026. Nicht aufgeführt: Adressen, die gleich geblieben sind
+# (/impressum/, /fr/, /it/), und die einzelnen Forumsbeiträge
+# (/forums/reply/...) - seit Dezember 2026 grösstenteils Werbung. Was hier
+# fehlt, fängt die Fehlerseite mit den Regeln unter «muster» ab.
+# ============================================================================
+
+de:
+  # --- Seiten
+  anmeldungen-2023: /ems/testsimulationen
+  anpassungen-covid: /ems
+  datenschutzerklaerung: /datenschutzbestimmungen
+  diagramme-und-tabellen: /ems/uebungsaufgaben/diagramme-tabellen
+  diagramme-und-tabellen-2: /ems/uebungsaufgaben/diagramme-tabellen
+  diskussionsplattform: /ems/erfahrungsberichte
+  erfahrungsberichte: /ems/erfahrungsberichte
+  erfahrungsberichte-2: /ems/erfahrungsberichte
+  fakten-einpraegen: /ems/uebungsaufgaben/figuren-fakten-lernen
+  fakten-lernen: /ems/uebungsaufgaben/figuren-fakten-lernen
+  figuren-einpraegen: /ems/uebungsaufgaben/figuren-fakten-lernen
+  figuren-lernen: /ems/uebungsaufgaben/figuren-fakten-lernen
+  generateur_faits: /ems/uebungsaufgaben/figuren-fakten-lernen
+  generelles: /ems
+  info-untertests: /ems/uebungsaufgaben
+  kontaktformular: /kontakt
+  konz-und-sorgfaltiges-arbeiten: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  konzentrationstests: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  login: /ems/erfahrungsberichte
+  med-nat-grundverstaendnis: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  med-naturwiss-grundverstandnis: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  muster-zuordnen: /ems/uebungsaufgaben/muster-zuordnen
+  muster-zuordnen-2: /ems/uebungsaufgaben/muster-zuordnen
+  neuen-account-erstellen: /ems/erfahrungsberichte
+  neuigkeiten: /news
+  objekte-im-raum: /ems/uebungsaufgaben/objekte-im-raum
+  passwort-vergessen: /ems/erfahrungsberichte
+  quantitative-und-formale-probleme: /ems/uebungsaufgaben/quantitative-probleme
+  quantitative-und-formale-probleme-2: /ems/uebungsaufgaben/quantitative-probleme
+  rueckmeldung-testsimulation: /ems/testsimulationen
+  schlauchfiguren: /ems/uebungsaufgaben/objekte-im-raum
+  simulation-feedback-2024: /ems/testsimulationen
+  simulation-feedback-2025: /ems/testsimulationen
+  simulation-feedback-2026: /ems/testsimulationen          # im Testheft 2026 abgedruckt
+  testsimulation-2023: /ems/testsimulationen
+  testsimulation-2024: /ems/testsimulationen
+  testsimulationen: /ems/testsimulationen
+  textverstaendnis: /ems/uebungsaufgaben/textverstaendnis
+  textverstandnis: /ems/uebungsaufgaben/textverstaendnis
+  uber-uns: /ueber-uns
+  ubungsserien: /ems/uebungsaufgaben
+  unterstuetzung: /unterstuetzer-innen
+  vorbereitungskurs: /ems/vorbereitungskurse
+  # --- Beiträge
+  5studis-5unis-5fragen: /ueber-uns/archiv/news/5-studis-5-unis-5-fragen
+  category/unkategorisiert: /news
+  der-numerus-clausus-4-tipps-zur-vorbereitung: /ueber-uns/archiv/news/numerus-clausus-4-tipps
+  discord-community: /ueber-uns/archiv/news/ncwiki-community-discord
+  elementor-9256: /ueber-uns/archiv/news/testsimulation-2026-korrektur-hinweis
+  gemeinsam-gegen-die-erhoehung-der-ems-teilnahmegebuehren: /ueber-uns/archiv/news/gemeinsam-gegen-erhoehung-teilnahmegebuehr
+  kostenloser-vorbereitungskurs-2025-informationen-zur-anmeldung-durchfuehrung: /ueber-uns/archiv/news/vorbereitungskurs-2025-infos-anmeldung
+  kostenloser-vorbereitungskurs-2026-informationen-zur-anmeldung-durchfuehrung: /ueber-uns/archiv/news/vorbereitungskurs-2026-infos-anmeldung
+  kreuzblick-guide: /ueber-uns/archiv/news/kreuzblick-guide
+  kursskript-2024: /ueber-uns/archiv/news/kursskript-2024-veroeffentlicht
+  kursskript-2025: /ueber-uns/archiv/news/kursskript-2025-veroeffentlicht
+  kursskript-2026: /ueber-uns/archiv/news/kursskript-2026-veroeffentlicht
+  nc-tipps: /ueber-uns/archiv/news/nc-tipps
+  save-the-date-testsimulation-2025: /ueber-uns/archiv/news/save-the-date-2025
+  skript-vorbereitungskurs-2023: /ueber-uns/archiv/news/skript-vorbereitungskurs-2023
+  stress-resilienz: /ueber-uns/archiv/news/live-qa-stress-resilienz
+  studieren-in-einer-fremdsprache: /ueber-uns/archiv/news/studieren-in-einer-fremdsprache
+  testsimulation-2025-infos-anmeldung: /ueber-uns/archiv/news/testsimulation-2025-infos-anmeldung
+  testsimulation-2026-infos-anmeldung: /ueber-uns/archiv/news/testsimulation-2026-infos-anmeldung
+  tutorinnen-fuer-vorbereitungskurse-gesucht: /ueber-uns/archiv/news/tutorinnen-gesucht-2026
+  umstrukturierung-des-ems-ab-2022: /ueber-uns/archiv/news/umstrukturierung-ems-2022
+  # --- Forum (die Berichte stehen heute unter «Erfahrungsberichte»)
+  forums: /ems/erfahrungsberichte
+  topics: /ems/erfahrungsberichte
+  forums/forum/fragen-zu-untertests-2: /ems/uebungsaufgaben
+  forums/forum/generelles-sonstiges: /ems/qa
+  forums/forum/motivationsthread: /ems/erfahrungsberichte
+  forums/forum/sonstige-tipps-mentale-vorbereitung-vor-der-prufung: /ems
+  forums/topic/anpassung-des-ems-2021: /ems
+  forums/topic/diagramme-und-tabellen: /ems/uebungsaufgaben/diagramme-tabellen
+  forums/topic/ems-2018-oder-fruher: /ems/erfahrungsberichte
+  forums/topic/ems-2019: /ems/erfahrungsberichte
+  forums/topic/ems-2020: /ems/erfahrungsberichte
+  forums/topic/ems-2021: /ems/erfahrungsberichte
+  forums/topic/ems-2022: /ems/erfahrungsberichte
+  forums/topic/ems-2023: /ems/erfahrungsberichte
+  forums/topic/ems-ams-2024: /ems/erfahrungsberichte
+  forums/topic/ems-2025-ams-2025: /ems/erfahrungsberichte
+  forums/topic/ems-2026-ams-2026: /ems/erfahrungsberichte
+  forums/topic/fakten-lernen: /ems/uebungsaufgaben/figuren-fakten-lernen
+  forums/topic/figuren-lernen: /ems/uebungsaufgaben/figuren-fakten-lernen
+  forums/topic/konzentrationstest: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  forums/topic/lernpartnee: /ueber-uns/archiv/news/ncwiki-community-discord
+  forums/topic/med-nat-grundverstandnis: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  forums/topic/meditation: /ems
+  forums/topic/muster-erkennen: /ems/uebungsaufgaben/muster-zuordnen
+  forums/topic/quantitative-und-formale-probleme: /ems/uebungsaufgaben/quantitative-probleme
+  forums/topic/schlauchfiguren: /ems/uebungsaufgaben/objekte-im-raum
+  forums/topic/sonstiges: /ems/qa
+  forums/topic/tauschborse: /ueber-uns/archiv/news/ncwiki-community-discord
+  forums/topic/textverstandnis: /ems/uebungsaufgaben/textverstaendnis
+  forums/topic/vorbereitungskurse: /ems/vorbereitungskurse
+  forums/topic/was-motiviert-euch-beim-lernen: /ems/erfahrungsberichte
+  forums/topic/welche-uni-habt-ihr-als-erste-prioritat-gewahlt: /ems/uniguide
+  forums/topic-tag/erfahrungsbericht: /ems/erfahrungsberichte
+  forums/topic-tag/erfahrungsbericht-2021: /ems/erfahrungsberichte
+  forums/topic-tag/erfahrungsbericht-nc-2020: /ems/erfahrungsberichte
+  # --- Downloads (Serien 2021/2022)
+  download/diagramme-und-tabellen-1: /ems/uebungsaufgaben/diagramme-tabellen
+  download/diagramme-und-tabellen-1-losungen: /ems/uebungsaufgaben/diagramme-tabellen
+  download/diagramme-und-tabellen-2: /ems/uebungsaufgaben/diagramme-tabellen
+  download/diagramme-und-tabellen-2-losungen: /ems/uebungsaufgaben/diagramme-tabellen
+  download/konztest-1: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  download/konztest-1-losungen: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  download/konztest-2: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  download/konztest-2-losungen: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  download/konztest-3: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  download/konztest-3-losungen: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  download/loesung-konzentrationstest-testsimulation-2022: /ems/testsimulationen
+  download/loesungen-testsimulation-2022: /ems/testsimulationen
+  download/mednat-1: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  download/mednat-1-losungen: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  download/mednat-2: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  download/mednat-2-losungen: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  download/mednat-3: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  download/mednat-3-losungen: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  download/muster-zuordnen-1: /ems/uebungsaufgaben/muster-zuordnen
+  download/muster-zuordnen-1-losungen: /ems/uebungsaufgaben/muster-zuordnen
+  download/muster-zuordnen-2: /ems/uebungsaufgaben/muster-zuordnen
+  download/muster-zuordnen-2-losungen: /ems/uebungsaufgaben/muster-zuordnen
+  download/qfp-1: /ems/uebungsaufgaben/quantitative-probleme
+  download/qfp-1-losungen: /ems/uebungsaufgaben/quantitative-probleme
+  download/qfp-2: /ems/uebungsaufgaben/quantitative-probleme
+  download/qfp-2-losungen: /ems/uebungsaufgaben/quantitative-probleme
+  download/textverstandnis-1: /ems/uebungsaufgaben/textverstaendnis
+  download/textverstandnis-1-losungen: /ems/uebungsaufgaben/textverstaendnis
+  download/textverstandnis-2: /ems/uebungsaufgaben/textverstaendnis
+  download/textverstandnis-2-losungen: /ems/uebungsaufgaben/textverstaendnis
+  download/ut1_a1_2022: /ems/uebungsaufgaben/muster-zuordnen
+
+fr:
+  # --- Pages
+  a-propros: /ueber-uns
+  ajustements-covid: /ems
+  comprehension-de-textes: /ems/uebungsaufgaben/textverstaendnis
+  comprehension-sci-et-med: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  contact: /kontakt
+  diagrammes-et-tableaux: /ems/uebungsaufgaben/diagramme-tabellen
+  exercices: /ems/uebungsaufgaben
+  figures-tubulaires: /ems/uebungsaufgaben/objekte-im-raum
+  fragments-de-figure: /ems/uebungsaufgaben/muster-zuordnen
+  generalites: /ems
+  generateur_faits: /ems/uebungsaufgaben/figuren-fakten-lernen
+  infos-sous-tests: /ems/uebungsaufgaben
+  memorisation-de-faits: /ems/uebungsaufgaben/figuren-fakten-lernen
+  memorisation-de-figures: /ems/uebungsaufgaben/figuren-fakten-lernen
+  nouveautes: /news
+  problemes-quantitatifs-et-formels: /ems/uebungsaufgaben/quantitative-probleme
+  r: /ems/testsimulationen
+  simulation-feedback-2024: /ems/testsimulationen
+  simulation-feedback-2025: /ems/testsimulationen
+  soutien: /unterstuetzer-innen
+  temoignages: /ems/erfahrungsberichte
+  travail-avec-soin-et-concentration: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  # --- Articles
+  category/non-classifiee: /news
+  conseils-nc: /ueber-uns/archiv/news/nc-tipps
+  cours-de-preparation-2024: /ems/vorbereitungskurse
+  cours-de-preparation-gratuit-2026-informations-sur-linscription-la-realisation: /ueber-uns/archiv/news/vorbereitungskurs-2026-infos-anmeldung
+  cours-preparatoire-gratuit-2025-informations-sur-linscription-la-realisation: /ueber-uns/archiv/news/vorbereitungskurs-2025-infos-anmeldung
+  dates-dinscription-2024: /ems
+  elementor-5916: /ueber-uns/archiv/news/gemeinsam-gegen-erhoehung-teilnahmegebuehr
+  etudier-dans-une-langue-etrangere: /ueber-uns/archiv/news/studieren-in-einer-fremdsprache
+  guide-regard-croise: /ueber-uns/archiv/news/kreuzblick-guide
+  kursskript-2025: /ueber-uns/archiv/news/kursskript-2025-veroeffentlicht
+  mise-a-jour-2022: /ueber-uns/archiv/news/umstrukturierung-ems-2022
+  ncwiki-community: /ueber-uns/archiv/news/ncwiki-community-discord
+  post_generateur_faits: /ems/uebungsaufgaben/figuren-fakten-lernen
+  save-the-date-testsimulation-2025: /ueber-uns/archiv/news/save-the-date-2025
+  save-the-dates-2024: /ueber-uns/archiv/news
+  script-cours-2024: /ueber-uns/archiv/news/kursskript-2024-veroeffentlicht
+  script-du-cours-2026: /ueber-uns/archiv/news/kursskript-2026-veroeffentlicht
+  series-dexercice-2024-en-ligne: /ems/uebungsaufgaben
+  simulation-de-test-2023: /ems/testsimulationen
+  simulation-de-test-2024: /ems/testsimulationen
+  simulation-de-test-2025-lettre-dinformation-inscription: /ueber-uns/archiv/news/testsimulation-2025-infos-anmeldung
+  simulation-de-test-lettre-dinformation-inscription: /ueber-uns/archiv/news/testsimulation-2026-infos-anmeldung
+  stress-resilience: /ueber-uns/archiv/news/live-qa-stress-resilienz
+  # --- Forum et téléchargements (sans /fr/ sur l'ancien site)
+  /forums/topic-tag/rapport-dexperience: /ems/erfahrungsberichte
+  /download/konzentrationstest-loesungen-2022-fr: /ems/testsimulationen
+  /download/ut2_a3_fr: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  /download/ut2_a3_solutions_fr: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  /download/ut4_a1_et_solutions_fr: /ems/uebungsaufgaben/quantitative-probleme
+  /download/ut4_a1_et_solutions_fr_v2: /ems/uebungsaufgaben/quantitative-probleme
+  /download/ut5_a1_fr: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  /download/ut5_a2_fr: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  /download/ut5_a3_fr: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  /download/ut8-at1-fr: /ems/uebungsaufgaben/textverstaendnis
+  /download/ut9_at1_et_solutions_fr: /ems/uebungsaufgaben/diagramme-tabellen
+
+it:
+  # --- Pagine
+  associare-le-figure: /ems/uebungsaufgaben/muster-zuordnen
+  comprensione-di-testi: /ems/uebungsaufgaben/textverstaendnis
+  consigli-per-ogni-subtest: /ems/uebungsaufgaben
+  contatto: /kontakt
+  elementor-2684: /ems/uebungsaufgaben/diagramme-tabellen
+  elementor-2693: /ems/uebungsaufgaben/figuren-fakten-lernen
+  elementor-3061: /ems/uebungsaufgaben/figuren-fakten-lernen
+  figure-tubulari: /ems/uebungsaufgaben/objekte-im-raum
+  generateur_faits: /ems/uebungsaufgaben/figuren-fakten-lernen
+  informazioni-generali: /ems
+  lavorare-accuratamente-e-concentrati: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  novita: /news
+  problemi-quantitativi-e-formali: /ems/uebungsaufgaben/quantitative-probleme
+  questioni-medico-scientifiche: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  r: /ems/testsimulationen
+  serie-di-esercizi: /ems/uebungsaufgaben
+  simulation-feedback-2025: /ems/testsimulationen
+  simulazione-feedback-2024: /ems/testsimulationen
+  su-di-noi: /ueber-uns
+  supporto: /unterstuetzer-innen
+  testimonianze: /ems/erfahrungsberichte
+  # --- Articoli
+  category/non-categorizzato: /news
+  corso-di-preparazione-2024: /ems/vorbereitungskurse
+  corso-di-preparazione-gratuito-2025-informazioni-sulliscrizione-e-sullimplementazione: /ueber-uns/archiv/news/vorbereitungskurs-2025-infos-anmeldung
+  corso-di-preparazione-gratuito-2026-informazioni-sulliscrizione-e-sullimplementazione: /ueber-uns/archiv/news/vorbereitungskurs-2026-infos-anmeldung
+  dati-di-registrazione-2024: /ems
+  informazioni-sulla-simulazione-del-9-maggio-2026: /ueber-uns/archiv/news/testsimulation-2026-korrektur-hinweis
+  insieme-contro-laumento-della-tassa-di-partecipazione-per-il-numerus-clausus: /ueber-uns/archiv/news/gemeinsam-gegen-erhoehung-teilnahmegebuehr
+  ristrutturazione-del-test-attitudinale-ams-dal-2022: /ueber-uns/archiv/news/umstrukturierung-ems-2022
+  save-the-date-date-della-simulazione-dellams-2025: /ueber-uns/archiv/news/save-the-date-2025
+  save-the-dates-2024: /ueber-uns/archiv/news
+  scritto-del-corso-2024: /ueber-uns/archiv/news/kursskript-2024-veroeffentlicht
+  scritto-del-corso-2026: /ueber-uns/archiv/news/kursskript-2026-veroeffentlicht
+  scritto-del-corso-di-preparazione: /ueber-uns/archiv/news/kursskript-2025-veroeffentlicht
+  simulazione-del-test-2023: /ems/testsimulationen
+  simulazione-del-test-2024: /ems/testsimulationen
+  simulazione-del-test-2025-lettera-informativa-registrazione: /ueber-uns/archiv/news/testsimulation-2025-infos-anmeldung
+  simulazione-del-test-2026-lettera-informativa-registrazione: /ueber-uns/archiv/news/testsimulation-2026-infos-anmeldung
+  stress-resilienza: /ueber-uns/archiv/news/live-qa-stress-resilienz
+  studiare-in-una-lingua-straniera: /ueber-uns/archiv/news/studieren-in-einer-fremdsprache
+  suggerimenti-per-lnc: /ueber-uns/archiv/news/nc-tipps
+  tutor-cercasi: /ueber-uns/archiv/news/tutorinnen-gesucht-2026
+  # --- Download e feedback (senza /it/ sul vecchio sito)
+  /simulazione-del-test-202-feedback: /ems/testsimulationen
+  /download/test-ut8a2-it: /ems/uebungsaufgaben/textverstaendnis
+  /download/u2_a1_it: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  /download/ut1_a1_it: /ems/uebungsaufgaben/muster-zuordnen
+  /download/ut1_a1_sol_it: /ems/uebungsaufgaben/muster-zuordnen
+  /download/ut1_a2_it: /ems/uebungsaufgaben/muster-zuordnen
+  /download/ut1_a2_sol_it: /ems/uebungsaufgaben/muster-zuordnen
+  /download/ut2_a1_sol_it: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  /download/ut2_a2_it: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  /download/ut2_a2_sol_it: /ems/uebungsaufgaben/med-nat-grundverstaendnis
+  /download/ut4_a1_it: /ems/uebungsaufgaben/quantitative-probleme
+  /download/ut4_a1_sol_it: /ems/uebungsaufgaben/quantitative-probleme
+  /download/ut4_a2_it: /ems/uebungsaufgaben/quantitative-probleme
+  /download/ut4_a2_sol_it: /ems/uebungsaufgaben/quantitative-probleme
+  /download/ut5_a1_it: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  /download/ut5_a1_sol_it: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  /download/ut5_a2_it: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  /download/ut5_a2_sol_it: /ems/uebungsaufgaben/konzentriertes-arbeiten
+  /download/ut8_a1_it: /ems/uebungsaufgaben/textverstaendnis
+  /download/ut8_a1_sol_it: /ems/uebungsaufgaben/textverstaendnis
+  /download/ut8_a2_it: /ems/uebungsaufgaben/textverstaendnis
+  /download/ut8_a2_sol_it: /ems/uebungsaufgaben/textverstaendnis
+  /download/ut9_a1_it: /ems/uebungsaufgaben/diagramme-tabellen
+  /download/ut9_a1_sol_it: /ems/uebungsaufgaben/diagramme-tabellen
+  /download/ut9_a2_it: /ems/uebungsaufgaben/diagramme-tabellen
+  /download/ut9_a2_sol_it: /ems/uebungsaufgaben/diagramme-tabellen
+
+# Für alles, was oben nicht einzeln steht (layouts/404.html): Beginnt eine
+# unbekannte Adresse (ohne Sprachkürzel) so, geht es auf diese Seite. Der erste
+# Treffer zählt. «anfang» ist ein regulärer Ausdruck, klein geschrieben.
+muster:
+  - { anfang: "(forums?|topics?|reply|users)(/|$)", ziel: /ems/erfahrungsberichte }
+  - { anfang: "download/.*konz", ziel: /ems/uebungsaufgaben/konzentriertes-arbeiten }
+  - { anfang: "download/ut1", ziel: /ems/uebungsaufgaben/muster-zuordnen }
+  - { anfang: "(download|wp-content/uploads)/", ziel: /ems/uebungsaufgaben }
+  - { anfang: "tuteur", ziel: /ueber-uns/archiv/news/tutorinnen-gesucht-2026 }
+  - { anfang: "(author|category|tag|feed)(/|$)", ziel: /news }
+  - { anfang: "20[12][0-9]/", ziel: /ueber-uns/archiv/news }

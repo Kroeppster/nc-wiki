@@ -87,6 +87,17 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      # Die Webadresse, mit der gebaut wird. GitHub meldet sie mit "http://",
+      # solange in den Pages-Einstellungen "Enforce HTTPS" noch nicht gesetzt
+      # ist - also genau in den ersten Stunden nach einem Domainwechsel. Dann
+      # stünden in allen Seiten http-Adressen (canonical, Sitemap,
+      # Vorschaubilder), bis jemand neu veröffentlicht. Darum hier immer https.
+      - name: Website address
+        id: adresse
+        run: |
+          basis="${{ steps.pages.outputs.base_url }}"
+          echo "basis=${basis/#http:/https:}" >> "$GITHUB_OUTPUT"
+
       # Installiert Hugo selbst (das Programm, das aus den Textdateien die
       # fertige Website baut) auf diesem virtuellen Rechner. Feste Version
       # statt "latest": so baut die Seite immer mit genau der Hugo-Version,
@@ -117,7 +128,7 @@ jobs:
       # alle Links auf der Website auf die ECHTE, endgültige Webadresse
       # zeigen (nicht auf localhost wie in hugo.toml lokal eingestellt).
       - name: Build with Hugo
-        run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        run: hugo --minify --baseURL "${{ steps.adresse.outputs.basis }}/"
 
       # Geschützte Leerzeichen, wo ein Zeilenumbruch falsch aussieht (FR vor
       # ! ? : ; », DE in «z. B.», alle in Daten und «CHF 300»). Siehe
@@ -143,7 +154,7 @@ jobs:
       - name: Prepare link-check root
         id: linkcheck
         run: |
-          base_path=$(echo "${{ steps.pages.outputs.base_url }}" | sed -E 's#^https?://[^/]+##; s#/$##')
+          base_path=$(echo "${{ steps.adresse.outputs.basis }}" | sed -E 's#^https?://[^/]+##; s#/$##')
           target="linkcheck-root${base_path}"
           mkdir -p "$(dirname "$target")"
           ln -s "$(pwd)/public" "$target"
@@ -230,7 +241,7 @@ jobs:
         env:
           VEROEFFENTLICHEN: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
         run: |
-          base_path=$(echo "${{ steps.pages.outputs.base_url }}" | sed -E 's#^https?://[^/]+##; s#/$##')
+          base_path=$(echo "${{ steps.adresse.outputs.basis }}" | sed -E 's#^https?://[^/]+##; s#/$##')
           if [ "$VEROEFFENTLICHEN" = "true" ]; then
             python3 scripts/ausgabe-pruefen.py public --basis "$base_path" --verschluesselt
           else

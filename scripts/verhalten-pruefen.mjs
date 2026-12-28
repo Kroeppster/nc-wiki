@@ -43,6 +43,9 @@
  * ============================================================================
  */
 import pw from './playwright.mjs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 const { chromium } = pw;
 const B = process.env.ADRESSE || 'http://127.0.0.1:8123';
 const b = await chromium.launch();
@@ -269,6 +272,44 @@ console.log('\n=== Blaettern, Schlagwoerter, Seite nicht gefunden ===');
     await p.goto(B + sp + '/404.html', { waitUntil:'load' });
     const links = await p.$$eval('.hero-actions a', e => e.map(x => x.getAttribute('href')));
     pruef(`404 ${sp || '/de'}: Links auf weitere Seiten`, links.length >= 4 && links.every(h => sp ? h.startsWith(sp + '/') : !/^\/(fr|it)\//.test(h)), links.join(' '));
+  }
+  pruef('keine JS-Fehler', jsFehler.length===0, jsFehler.join(' | '));
+  await ctx.close();
+}
+
+// Links auf die alte WordPress-Website (Google, Lesezeichen, Schulseiten) muessen auf
+// der passenden neuen Seite landen: data/alte-adressen.yaml.
+console.log('\n=== Adressen der alten Website ===');
+{
+  // Jede Weiterleitungsseite im Bau fuehrt auf eine echte Seite (nicht auf eine weitere Weiterleitung)
+  const istWeiter = h => h.length < 1500 && /http-equiv="?refresh/.test(h);
+  const alle = [], kaputt = [];
+  const suche = d => { for (const e of readdirSync(d, { withFileTypes:true })) {
+    if (e.isDirectory()) { if (!/^(pagefind|downloads|images|audio)$/.test(e.name)) suche(join(d, e.name)); }
+    else if (e.name === 'index.html') { const h = readFileSync(join(d, e.name), 'utf8'); if (istWeiter(h)) alle.push([join(d, e.name), h]); } } };
+  const oeffentlich = process.env.PUBLIC || join(dirname(dirname(fileURLToPath(import.meta.url))), 'public');
+  suche(oeffentlich);
+  const basis = new URL(B).pathname.replace(/\/$/, '');
+  for (const [datei, h] of alle) {
+    const ziel = ((h.match(/url=([^"'>\s]+)/) || [])[1] || '').replace(/^https?:\/\/[^/]+/, '').slice(basis.length);
+    let ok = false; try { ok = !istWeiter(readFileSync(join(oeffentlich, decodeURI(ziel), 'index.html'), 'utf8')); } catch {}
+    if (!ok) kaputt.push(datei + ' -> ' + ziel);
+  }
+  pruef(`${alle.length} Weiterleitungen fuehren auf echte Seiten`, alle.length > 240 && !kaputt.length, kaputt.slice(0, 5).join(' | '));
+  const { ctx, p, jsFehler } = await neu();
+  for (const [alt, soll] of [['/muster-zuordnen-2/', '/ems/uebungsaufgaben/muster-zuordnen/'], ['/ubungsserien/', '/ems/uebungsaufgaben/'], ['/kursskript-2026/', '/ueber-uns/archiv/news/kursskript-2026-veroeffentlicht/'],
+    ['/fr/exercices/', '/fr/ems/uebungsaufgaben/'], ['/it/testimonianze/', '/it/ems/erfahrungsberichte/'], ['/forums/topic/ems-2025-ams-2025/#post-8613', '/ems/erfahrungsberichte/'],
+    ['/download/ut5_a1_fr/?wpdmdl=4424', '/fr/ems/uebungsaufgaben/konzentriertes-arbeiten/']]) {
+    await p.goto(B + alt, { waitUntil:'load' }).catch(() => {}); await p.waitForURL(u => u.pathname === basis + soll, { timeout: 5000 }).catch(() => {});
+    pruef(`alt ${alt} -> ${soll}`, new URL(p.url()).pathname === basis + soll && !!await p.$('h1'), p.url());
+  }
+  // Was nicht einzeln aufgefuehrt ist, faengt die Fehlerseite ab (GitHub Pages zeigt sie mit Status 404)
+  const seite404 = readFileSync(join(oeffentlich, '404.html'), 'utf8');
+  await ctx.route(/\/(forums\/reply|wp-content|fr\/tuteur|2024|gibt-es-nicht|fr\/gibt-es-nicht)/, r => r.fulfill({ status: 404, contentType: 'text/html; charset=utf-8', body: seite404 }));
+  for (const [alt, soll] of [['/forums/reply/8613/', '/ems/erfahrungsberichte/'], ['/wp-content/uploads/2023/03/Datei.pdf', '/ems/uebungsaufgaben/'], ['/fr/tuteur%c2%b7rice/', '/fr/ueber-uns/archiv/news/tutorinnen-gesucht-2026/'],
+    ['/2024/03/24/', '/ueber-uns/archiv/news/'], ['/fr/gibt-es-nicht/', '/fr/404.html'], ['/gibt-es-nicht/', '/gibt-es-nicht/']]) {
+    await p.goto(B + alt, { waitUntil:'load' }).catch(() => {}); await p.waitForURL(u => u.pathname === basis + soll, { timeout: 5000 }).catch(() => {});
+    pruef(`unbekannt ${alt} -> ${soll}`, new URL(p.url()).pathname === basis + soll && !!await p.$('h1'), p.url());
   }
   pruef('keine JS-Fehler', jsFehler.length===0, jsFehler.join(' | '));
   await ctx.close();

@@ -14,6 +14,10 @@
      Farbschema (betrifft z.B. die Farbe der Scrollbar, bevor unser eigenes
      CSS geladen ist) */}}
 <meta name="color-scheme" content="light dark">
+{{- /* Bestätigung für die Google Search Console (hugo.toml), nur auf der Startseite */}}
+{{- if .IsHome }}{{ with site.Params.google_site_verification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}{{ end }}
 
 {{/* WICHTIG: Dieses Skript läuft absichtlich SOFORT, bevor die Seite überhaupt
      sichtbar wird (nicht erst am Ende der Seite) - sonst würde man beim Laden

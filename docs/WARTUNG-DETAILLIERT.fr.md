@@ -173,6 +173,11 @@ aliases:
 Les liens internes au site pointent dans le vide tant qu'ils ne sont pas adaptés – la
 construction indique chaque endroit.
 
+Les adresses de l'**ancien site WordPress** (`www.nc-wiki.ch/fr/exercices/`, etc.) sont réunies
+dans `data/alte-adressen.yaml` : à gauche l'ancienne adresse, à droite la nouvelle page. Si une
+page cible est renommée, la construction s'arrête avec une indication ; adapter alors ce
+fichier. Ce qui n'y figure pas est redirigé par la page d'erreur selon les règles sous `muster`.
+
 ### Rapport annuel et autres documents isolés
 
 1. Téléverser le PDF dans `static/downloads/jahresberichte/2027.pdf`.
@@ -1162,6 +1167,7 @@ Sous `[params]` :
 | --- | --- |
 | `ems_exam_date = '2027-07-09T08:00:00+02:00'` | cible du compte à rebours de l'accueil (fuseau obligatoire). Une fois la date passée, le compte à rebours disparaît et la construction avertit jusqu'à ce que la prochaine date soit saisie. Le texte au-dessus du compte à rebours reprend la date d'ici : s'il contient `{datum}` (classeur, page d'accueil, « Compte à rebours »), elle y est insérée en toutes lettres. La frise, les Q&R et la page « AMS » citent la date séparément – à adapter à la main. |
 | `google_analytics_id` | Google Analytics ; vide = désactivé |
+| `google_site_verification` | validation pour la Google Search Console (sur la page d'accueil) ; vide = aucune |
 | `social_instagram`, `social_discord`, `social_linkedin` | boutons du pied de page ; vide = pas de bouton |
 | `hinweis_fenster` | fenêtre lors de la première visite (texte : `alpha_notice_…` dans `i18n`) ; `false` = désactivée, `true` = s'affiche une fois par navigateur |
 | `newsletter_url` | interrupteur de la newsletter : vide = masquée (pas de bloc dans le pied de page, pas de bouton sur la page d'accueil, pages newsletter absentes de la recherche et du sitemap) ; rempli (par ex. `'/newsletter-einschreiben/'`) = en ligne. Voir `docs/NEWSLETTER-BREVO.md` |
@@ -1326,7 +1332,7 @@ vraie erreur connue et supprimer les fausses alertes – sinon plus personne ne 
 
 | Service | Pour quoi |
 | --- | --- |
-| GitHub Pages / Actions | hébergement et automatisation. Le passage à `nc-wiki.ch` est préparé mais pas actif (pas de `CNAME`, DNS pas modifié). |
+| GitHub Pages / Actions | hébergement et automatisation. Passage à `www.nc-wiki.ch` : préparé, étape par étape dans `docs/DOMAIN-UMZUG.md` (en allemand). |
 | Domaine `nc-wiki.ch` | Enregistré chez **Hostpoint**, DNS (serveurs de noms) chez **Servertown** – modifier donc les entrées DNS (site, Brevo, mail) chez Servertown, pas dans le panneau Hostpoint. Entrées Brevo (DKIM, DMARC) depuis décembre 2026 ; ne rien y supprimer. |
 | Formhook | formulaires ([13](#13-formulaires)) |
 | Pages CMS | éditeur web ([4](#4-éditeur-web-pages-cms-en-détail)) |

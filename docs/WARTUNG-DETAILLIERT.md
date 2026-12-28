@@ -169,6 +169,11 @@ aliases:
 Links innerhalb der Website zeigen danach ins Leere, bis sie angepasst sind – der Bau
 nennt jede Stelle.
 
+Die Adressen der **früheren WordPress-Website** (`www.nc-wiki.ch/ubungsserien/` usw.) stehen
+gesammelt in `data/alte-adressen.yaml`: links die alte Adresse, rechts die neue Seite. Wird
+eine Zielseite umbenannt, bricht der Bau mit einem Hinweis ab, dann dort anpassen. Was nicht
+einzeln steht, leitet die Fehlerseite nach den Regeln unter `muster` weiter.
+
 ### Jahresbericht und andere Einzeldokumente
 
 1. PDF hochladen nach `static/downloads/jahresberichte/2027.pdf`.
@@ -1134,6 +1139,7 @@ Unter `[params]`:
 | --- | --- |
 | `ems_exam_date = '2027-07-09T08:00:00+02:00'` | Ziel des Countdowns auf der Startseite (Zeitzone Pflicht). Ist der Termin vorbei, verschwindet der Countdown, und der Bau warnt, bis das nächste Datum eingetragen ist. Der Text über dem Countdown übernimmt das Datum von hier: Steht darin `{datum}` (Textmappe, Startseite, «Countdown»), wird es ausgeschrieben eingesetzt. Zeitstrahl, Q&A und die Seite «EMS» nennen das Datum eigens – dort von Hand anpassen. |
 | `google_analytics_id` | Google Analytics; leer = aus |
+| `google_site_verification` | Bestätigung für die Google Search Console (steht auf der Startseite); leer = keine |
 | `social_instagram`, `social_discord`, `social_linkedin` | Knöpfe in der Fusszeile; leer = kein Knopf |
 | `hinweis_fenster` | Fenster beim ersten Besuch (Text: `alpha_notice_…` in `i18n`); `false` = aus, `true` = erscheint einmal pro Browser |
 | `newsletter_url` | Schalter für den Newsletter: leer = verborgen (kein Block in der Fusszeile, kein Knopf auf der Startseite, Newsletter-Seiten nicht in Suche und Sitemap); gesetzt (z. B. `'/newsletter-einschreiben/'`) = live. Siehe `docs/NEWSLETTER-BREVO.md` |
@@ -1294,7 +1300,7 @@ Fehler testen und Fehlalarme abschalten – sonst liest sie bald niemand mehr.
 
 | Dienst | Wofür |
 | --- | --- |
-| GitHub Pages / Actions | Hosting und Automatisierung. Umzug auf `nc-wiki.ch` ist vorbereitet, aber nicht aktiv (keine `CNAME`, DNS nicht umgestellt). |
+| GitHub Pages / Actions | Hosting und Automatisierung. Umzug auf `www.nc-wiki.ch`: vorbereitet, Schritt für Schritt in `docs/DOMAIN-UMZUG.md`. |
 | Domain `nc-wiki.ch` | Registriert bei **Hostpoint**, DNS (Nameserver) bei **Servertown** – DNS-Einträge (Website, Brevo, Mail) also bei Servertown ändern, nicht im Hostpoint-Panel. Brevo-Einträge (DKIM, DMARC) seit Dezember 2026; dort nichts löschen. |
 | Formhook | Formulare ([13](#13-formulare)) |
 | Pages CMS | Web-Editor ([4](#4-web-editor-pages-cms-im-detail)) |

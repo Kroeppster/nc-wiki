@@ -41,6 +41,8 @@ error_404_eyebrow: "Errore 404"
 error_404_title: "Questa pagina non esiste (più)"
 error_404_text: "Forse il link era sbagliato, oppure la pagina è stata rinominata o rimossa. Usa la ricerca qui sopra o una delle pagine seguenti per proseguire."
 error_404_cta: "Alla pagina iniziale →"
+# Steht nur kurz (oder ohne JavaScript) auf den Weiterleitungsseiten von der alten Website
+umgezogen_text: "Questa pagina ha un nuovo indirizzo:"
 
 footer_main_menu_heading: "Menu principale"
 footer_legal_heading: "Informazioni legali"

@@ -42,6 +42,8 @@ error_404_eyebrow: "Erreur 404"
 error_404_title: "Cette page n'existe pas (plus)"
 error_404_text: "Le lien était peut-être faux, ou la page a été renommée ou supprimée. Utilise la recherche ci-dessus ou l'une des pages suivantes pour continuer."
 error_404_cta: "Vers la page d'accueil →"
+# Steht nur kurz (oder ohne JavaScript) auf den Weiterleitungsseiten von der alten Website
+umgezogen_text: "Cette page a une nouvelle adresse :"
 
 footer_main_menu_heading: "Menu principal"
 footer_legal_heading: "Mentions légales"

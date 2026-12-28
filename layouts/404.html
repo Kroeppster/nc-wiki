@@ -22,15 +22,29 @@
   {{- if eq .Site.Language.Lang hugo.Sites.Default.Language.Lang }}
   {{- $sprachen := slice }}
   {{- range hugo.Sites }}{{ if ne .Language.Lang $.Site.Language.Lang }}{{ $sprachen = $sprachen | append .Language.Lang }}{{ end }}{{ end }}
+  {{- /* Adressen der alten Website, die in data/alte-adressen.yaml nicht einzeln
+         stehen (Forumsbeiträge, alte Downloads ...): die Regeln unter «muster».
+         Als Adresse ohne Projektpfad und Sprache, z.B. "ems/uebungsaufgaben/". */ -}}
+  {{- $alt := slice }}
+  {{- range (index site.Data "alte-adressen").muster }}
+    {{- $regel := . }}
+    {{- with $.Site.GetPage .ziel }}
+      {{- $alt = $alt | append (dict "anfang" $regel.anfang "ziel" (strings.TrimPrefix $.Site.Home.RelPermalink .RelPermalink)) }}
+    {{- else }}{{ errorf "data/alte-adressen.yaml (muster): die Seite %q gibt es nicht" .ziel }}{{ end }}
+  {{- end }}
   <script>
   (function(){
     var basis = {{ .Site.Home.RelPermalink }};
     var sprachen = {{ $sprachen }};
+    var alt = {{ $alt }};
     var rest = location.pathname.indexOf(basis) === 0 ? location.pathname.slice(basis.length) : '';
     var sp = rest.split('/')[0];
-    if(sprachen.indexOf(sp) !== -1 && rest !== sp + '/404.html'){
-      location.replace(basis + sp + '/404.html');
+    var vorne = sprachen.indexOf(sp) !== -1 ? sp + '/' : '';
+    var weg = rest.slice(vorne.length).toLowerCase();
+    for (var i = 0; i < alt.length; i++) {
+      if (new RegExp('^' + alt[i].anfang).test(weg)) { location.replace(basis + vorne + alt[i].ziel); return; }
     }
+    if (vorne && rest !== vorne + '404.html') location.replace(basis + vorne + '404.html');
   })();
   </script>
   {{- end }}

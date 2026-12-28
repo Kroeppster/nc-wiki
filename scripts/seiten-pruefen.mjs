@@ -50,7 +50,7 @@
  * ============================================================================
  */
 import pw from './playwright.mjs';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = pw;
@@ -62,6 +62,10 @@ function seitenSuchen(ordner){
   for(const eintrag of readdirSync(ordner, { withFileTypes:true })){
     if(eintrag.isDirectory()) gefunden.push(...seitenSuchen(join(ordner, eintrag.name)));
     else if(eintrag.name === 'index.html'){
+      // Weiterleitungen von den Adressen der alten Website (data/alte-adressen.yaml)
+      // zeigen nichts an - ob sie ankommen, prueft verhalten-pruefen.mjs
+      const inhalt = readFileSync(join(ordner, 'index.html'), 'utf8');
+      if(inhalt.length < 1500 && /http-equiv="?refresh/.test(inhalt)) continue;
       const rel = relative(OEFFENTLICH, ordner).split(sep).join('/');
       gefunden.push(rel ? '/' + rel + '/' : '/');
     }
