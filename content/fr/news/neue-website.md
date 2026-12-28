@@ -100,7 +100,7 @@ Sur la page d'accueil, un compte à rebours indique le temps qui reste jusqu'au 
 
 ## En trois langues
 
-Tout le site existe en allemand, en français et en italien – animé par nos équipes en Suisse alémanique, en Romandie et au Tessin. Avec le choix de la langue en haut à droite, tu changes de langue à tout moment et tu arrives sur la même page dans l'autre langue. Tous les cahiers de test et la plupart des séries d'exercices existent aussi dans les trois langues. Parmi les séries les plus récentes, certaines ne sont pour l'instant disponibles qu'en allemand.
+Tout le site existe en allemand, en français et en italien – animé par nos équipes en Suisse alémanique, en Romandie et au Tessin. Avec le choix de la langue en haut à droite, tu changes de langue à tout moment et tu arrives sur la même page dans l'autre langue. Tous les cahiers de test et presque toutes les séries d'exercices existent aussi dans les trois langues.
 
 ## La suite
 

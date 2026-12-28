@@ -188,8 +188,9 @@ serien:
     serie: 2
     thema: diagramme-tabellen
     loesungen:
-      de: CBCCDDEADBDAACCDEB
-      fr: CBCCDDEADBDAACCDEB
+      de: ABDCDDEADBDAACCDEB
+      fr: ABDCDDEADBDAACCDEB
+      it: ABDCDDEADBDAACCDEB
   2024_diagramme-tabellen_S03:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
@@ -199,6 +200,7 @@ serien:
     loesungen:
       de: BEADADAEBECECBACEB
       fr: BEADADAEBECECBACEB
+      it: BEADADAEBECECBACEB
   2024_fakten-einpraegen_S02:
     ordner: figuren-fakten-lernen
     spalte: fakten-lernen
@@ -344,6 +346,7 @@ serien:
     loesungen:
       de: CCCEEDAEBEBDCCECBB
       fr: CCCEEDAEBEBDCCECBB
+      it: CCCEEDAEBEBDCCECBB
   2025_diagramme-tabellen_S03:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
@@ -353,6 +356,7 @@ serien:
     loesungen:
       de: EAECEEAECECCCADDBC
       fr: EAECEEAECECCCADDBC
+      it: EAECEEAECECCCADDBC
   2025_diagramme-tabellen_S04:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
@@ -372,6 +376,7 @@ serien:
     loesungen:
       de: EDDBCDCACBACEDAABC
       fr: EDDBCDCACBACEDAABC
+      it: EDDBCDCACBACEDAABC
   2025_fakten-einpraegen_S02:
     ordner: figuren-fakten-lernen
     spalte: fakten-lernen

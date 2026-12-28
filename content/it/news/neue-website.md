@@ -100,7 +100,7 @@ Sulla pagina iniziale un conto alla rovescia mostra il tempo che manca al prossi
 
 ## In tre lingue
 
-L'intero sito esiste in tedesco, francese e italiano – curato dai nostri team nella Svizzera tedesca, in Romandia e in Ticino. Con la scelta della lingua in alto a destra cambi lingua in qualsiasi momento e arrivi sulla stessa pagina nell'altra lingua. Anche tutti i fascicoli del test e la maggior parte delle serie di esercizi sono disponibili nelle tre lingue. Tra le serie più recenti, alcune per ora ci sono solo in tedesco.
+L'intero sito esiste in tedesco, francese e italiano – curato dai nostri team nella Svizzera tedesca, in Romandia e in Ticino. Con la scelta della lingua in alto a destra cambi lingua in qualsiasi momento e arrivi sulla stessa pagina nell'altra lingua. Anche tutti i fascicoli del test e quasi tutte le serie di esercizi sono disponibili nelle tre lingue.
 
 ## Prossimi passi
 

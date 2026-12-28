@@ -100,7 +100,7 @@ Auf der Startseite zählt ein Countdown die Zeit bis zum nächsten EMS am 9. Jul
 
 ## In drei Sprachen
 
-Die ganze Website gibt es auf Deutsch, Französisch und Italienisch – betreut von unseren Teams in der Deutschschweiz, der Romandie und im Tessin. Über die Sprachauswahl oben rechts wechselst du jederzeit und landest dabei auf derselben Seite in der anderen Sprache. Auch alle Testhefte und die meisten Übungsserien gibt es in den drei Sprachen. Von den neusten Serien sind einige erst auf Deutsch da.
+Die ganze Website gibt es auf Deutsch, Französisch und Italienisch – betreut von unseren Teams in der Deutschschweiz, der Romandie und im Tessin. Über die Sprachauswahl oben rechts wechselst du jederzeit und landest dabei auf derselben Seite in der anderen Sprache. Auch alle Testhefte und fast alle Übungsserien gibt es in den drei Sprachen.
 
 ## Wie es weitergeht
 
