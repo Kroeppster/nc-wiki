@@ -68,6 +68,13 @@ Forumskonten und gehört nicht ins Repository.
 Seit Dezember 2026 schreiben Werberoboter im Forum. WordPress → **Einstellungen → Foren** →
 «Anonymes Schreiben» ausschalten.
 
+### 6. Formulare freigeben
+
+Formhook nimmt Einsendungen nur von eingetragenen Adressen an. Auf formhook.app in jedem der
+fünf Formulare unter **«Erlaubte Origins»** nachsehen: Dort müssen `https://nc-wiki.ch` und
+`https://www.nc-wiki.ch` stehen, zusätzlich zu `https://kroeppster.github.io`. Fehlen sie,
+kommen nach dem Umzug keine Nachrichten mehr an.
+
 ---
 
 ## Teil 2: Umzugstag
@@ -144,7 +151,7 @@ veröffentlichen. Nach der TTL (5 Minuten) ist die alte Website wieder da.
   Weiterleitung.
 - **Eine Datei `CNAME` braucht es nicht.** Beim Veröffentlichen über GitHub Actions zählt nur
   die Einstellung unter *Settings → Pages*.
-- **Grenzen von GitHub Pages:** höchstens 1 GB pro Website (Stand Dezember 2026: rund 0,65 GB)
+- **Grenzen von GitHub Pages:** höchstens 1 GB pro Website (Stand Dezember 2026: rund 0,72 GB)
   und als Richtwert 100 GB Datenverkehr im Monat. Meldet sich GitHub deswegen, lassen sich
   weitere PDF-Ordner auf GitHub-Releases auslagern wie die Testsimulationen
   (`docs/WARTUNG-DETAILLIERT.md`, Abschnitt 2).
