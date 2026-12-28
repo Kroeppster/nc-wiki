@@ -699,6 +699,8 @@ serien:
     thema: diagramme-tabellen
     loesungen:
       de: DBCDCCEADECCABEBCA
+      fr: DBCDCCEADECCABEBCA
+      it: DBCDCCEADECCABEBCA
   2026_diagramme-tabellen_S03:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
@@ -707,6 +709,8 @@ serien:
     thema: diagramme-tabellen
     loesungen:
       de: ECDEBBEEBAACDDDAEC
+      fr: ECDEBBEEBAACDDDAEC
+      it: ECDEBBEEBAACDDDAEC
   2026_fakten-einpraegen_S02:
     ordner: figuren-fakten-lernen
     spalte: fakten-lernen
