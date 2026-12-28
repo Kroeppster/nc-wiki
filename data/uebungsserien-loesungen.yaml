@@ -88,6 +88,7 @@ serien:
     thema: med-nat-grundverstaendnis
     loesungen:
       de: CCBAACDCBDEBECDCEC
+      fr: CCBAACDCBDEBECDCEC
       it: CCBAACDCBDEBECDCEC
   2022_med-nat-grundverstaendnis_S02:
     ordner: med-nat-grundverstaendnis
@@ -239,6 +240,7 @@ serien:
     loesungen:
       de: DDBECEAEBDABDCDEBC
       fr: DDBECEAEBDABDCDEBC
+      it: DDBECEAEBDABDCDEBC
   2024_med-nat-grundverstaendnis_S03:
     ordner: med-nat-grundverstaendnis
     spalte: med-nat
@@ -248,6 +250,7 @@ serien:
     loesungen:
       de: EBCBABCDACDCDDEDDE
       fr: EBCBABCDACDCDDEDDE
+      it: EBCBABCDACDCDDEDDE
   2024_muster-zuordnen_S02:
     ordner: muster-zuordnen
     spalte: muster-zuordnen
@@ -277,6 +280,7 @@ serien:
     loesungen:
       de: BABDEBECBCEDBEBCDA
       fr: BABDEBECBCEDBEBCDA
+      it: BABDEBECBCEDBEBCDA
   2024_quantitative-probleme_S03:
     ordner: quantitative-probleme
     spalte: quantitative-probleme
@@ -286,6 +290,7 @@ serien:
     loesungen:
       de: CDECBDABCDDEBECBEE
       fr: CDECBDABCDDEBECBEE
+      it: CDECBDABCDDEBECBEE
   2024_schlauchfiguren_S02:
     ordner: objekte-im-raum
     spalte: objekte-im-raum
@@ -446,6 +451,7 @@ serien:
     loesungen:
       de: ACDBADCBCCCCACCEDD
       fr: ACDBADCBCCCCACCEDD
+      it: ACDBADCBCCCCACCEDD
   2025_med-nat-grundverstaendnis_S03:
     ordner: med-nat-grundverstaendnis
     spalte: med-nat
@@ -455,6 +461,7 @@ serien:
     loesungen:
       de: BECDBCDECBDEDEDBAB
       fr: BECDBCDECBDEDEDBAB
+      it: BECDBCDECBDEDEDBAB
   2025_med-nat-grundverstaendnis_S04:
     ordner: med-nat-grundverstaendnis
     spalte: med-nat
@@ -462,8 +469,9 @@ serien:
     serie: 4
     thema: med-nat-grundverstaendnis
     loesungen:
-      de: BBEBBCECEDDCCBDCDC
-      fr: BBEBBCECEDDCCBDCDC
+      de: BEBBBCECEDDCCBDCDC
+      fr: BEBBBCECEDDCCBDCDC
+      it: BEBBBCECEDDCCBDCDC
   2025_med-nat-grundverstaendnis_S05:
     ordner: med-nat-grundverstaendnis
     spalte: med-nat
@@ -623,6 +631,7 @@ serien:
     loesungen:
       de: ECDEACEDABCDCEBCAD
       fr: ECDEACEDABCDCEBCAD
+      it: ECDEACEDABCDCEBCAD
   2025_quantitative-probleme_S03:
     ordner: quantitative-probleme
     spalte: quantitative-probleme
@@ -651,6 +660,7 @@ serien:
     loesungen:
       de: DDCAABECBADCADDBBC
       fr: DDCAABECBADCADDBBC
+      it: DDCAABECBADCADDBBC
   2025_textverstaendnis_S02:
     ordner: textverstaendnis
     spalte: textverstaendnis
@@ -745,6 +755,8 @@ serien:
     thema: med-nat-grundverstaendnis
     loesungen:
       de: EDAEADEBABEBEBCBDD
+      fr: EDAEADEBABEBEBCBDD
+      it: EDAEADEBABEBEBCBDD
   2026_med-nat-grundverstaendnis_S03:
     ordner: med-nat-grundverstaendnis
     spalte: med-nat
@@ -753,6 +765,8 @@ serien:
     thema: med-nat-grundverstaendnis
     loesungen:
       de: EDCBBBEACCDCBDCBEB
+      fr: EDCBBBEACCDCBDCBEB
+      it: EDCBBBEACCDCBDCBEB
   2026_muster-zuordnen_S02:
     ordner: muster-zuordnen
     spalte: muster-zuordnen
@@ -841,6 +855,8 @@ serien:
     thema: quantitative-probleme
     loesungen:
       de: ECDCAEDDDAEEBBACBD
+      fr: ECDCAEDDDAEEBBACBD
+      it: ECDCAEDDDAEEBBACBD
   2026_quantitative-probleme_S03:
     ordner: quantitative-probleme
     spalte: quantitative-probleme
@@ -849,6 +865,8 @@ serien:
     thema: quantitative-probleme
     loesungen:
       de: ADCCABEEBCCAEADEBC
+      fr: ADCCABEEBCCAEADEBC
+      it: ADCCABEEBCCAEADEBC
   2026_textverstaendnis_S02:
     ordner: textverstaendnis
     spalte: textverstaendnis
