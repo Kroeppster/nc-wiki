@@ -199,6 +199,7 @@ serien:
     loesungen:
       de: CCCDDDADADABDEABCE
       fr: CDCDDEABAEABDBABCE
+      it: CCCDDDADADABDEABCE
   2024_fakten-einpraegen_S03:
     ordner: figuren-fakten-lernen
     spalte: fakten-lernen
@@ -208,6 +209,7 @@ serien:
     loesungen:
       de: AECBCCCCEABBEDEEDE
       fr: AACBCCCCEABBEDEEDE
+      it: AECBCCCCEABBEDEEDE
   2024_figuren-einpraegen_S02:
     ordner: figuren-fakten-lernen
     spalte: figuren-lernen
@@ -364,6 +366,7 @@ serien:
     loesungen:
       de: DBDACCABECEDDBEAAE
       fr: DBDACCABECEDDBEAAE
+      it: DBDACCABECEDDBEAAE
   2025_fakten-einpraegen_S03:
     ordner: figuren-fakten-lernen
     spalte: fakten-lernen
@@ -373,6 +376,7 @@ serien:
     loesungen:
       de: EECBCEADDADAACBEAC
       fr: EECBCEADDADAACBEAC
+      it: EECBCEADDADAACBEAC
   2025_fakten-einpraegen_S04:
     ordner: figuren-fakten-lernen
     spalte: fakten-lernen
@@ -382,6 +386,7 @@ serien:
     loesungen:
       de: AAAEABCAEAADCDACED
       fr: AAAEABCAEAADCDACED
+      it: AAAEABCAEAADCDACED
   2025_fakten-einpraegen_S05:
     ordner: figuren-fakten-lernen
     spalte: fakten-lernen
@@ -690,6 +695,8 @@ serien:
     thema: fakten-einpraegen
     loesungen:
       de: DEAAEBECAADEDBAEDC
+      fr: DEAAEBECAADEDBAEDC
+      it: DEAAEBECAADEDBAEDC
   2026_fakten-einpraegen_S03:
     ordner: figuren-fakten-lernen
     spalte: fakten-lernen
@@ -698,6 +705,8 @@ serien:
     thema: fakten-einpraegen
     loesungen:
       de: DACCACEDBABEACDDAE
+      fr: DACCACEDBABEACDDAE
+      it: DACCACEDBABEACDDAE
   2026_figuren-einpraegen_S02:
     ordner: figuren-fakten-lernen
     spalte: figuren-lernen

@@ -17,7 +17,7 @@ Con la lente in alto a destra cerchi in tutto il sito, sottopagine comprese – 
 
 ## Serie di esercizi
 
-Per tutti gli otto sottotest ci sono più di 90 [serie di esercizi](/ems/uebungsaufgaben) gratuite da scaricare. Tutti i sottotest portano ora il loro nome ufficiale e ogni pagina è strutturata allo stesso modo:
+Per tutti gli otto sottotest ci sono più di 100 [serie di esercizi](/ems/uebungsaufgaben) gratuite da scaricare. Tutti i sottotest portano ora il loro nome ufficiale e ogni pagina è strutturata allo stesso modo:
 
 - **Panoramica:** di che cosa si tratta, quanti esercizi ha il sottotest e quanto tempo hai a disposizione
 - **Importanza per gli studi:** dove ritroverai questa capacità durante gli studi di medicina

@@ -69,7 +69,7 @@ Tu gagnes un temps précieux à l'AMS si tu connais déjà les consignes – auc
 
 ### Matériel d'entraînement
 
-Il y a malheureusement moins de matériel d'exercices disponible pour les francophones que pour les germanophones. Nos séries d'exercices gratuites existent en français pour les années 2021 à 2025, et pour 2026 dans les sous-tests sans texte (reconnaissance de fragments de figure, objets dans l'espace, mémorisation de figures). Pour les autres sous-tests, les séries 2026 ne sont pour l'instant disponibles qu'en allemand, sur la version allemande du site. Nous recommandons aussi le « Test Info » officiel de swissuniversities (sous « Documents »), qui contient des exemples d'exercices et des conseils de résolution.
+Il y a malheureusement moins de matériel d'exercices disponible pour les francophones que pour les germanophones. Nos séries d'exercices gratuites existent en français pour les années 2021 à 2025, et pour 2026 dans les sous-tests sans longs textes (reconnaissance de fragments de figure, objets dans l'espace, mémorisation de figures et faits). Pour les autres sous-tests, les séries 2026 ne sont pour l'instant disponibles qu'en allemand, sur la version allemande du site. Nous recommandons aussi le « Test Info » officiel de swissuniversities (sous « Documents »), qui contient des exemples d'exercices et des conseils de résolution.
 
 ## Le jour de l'AMS
 
