@@ -14,6 +14,14 @@ serien:
     thema: med-nat-grundverstaendnis
     loesungen:
       de: CDADCBDAEA
+  2021_textverstaendnis_S02:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
+    jahr: 2021
+    serie: 2
+    thema: textverstaendnis
+    loesungen:
+      fr: DADECBBAECBDDECADC
   2022_diagramme-tabellen_S01:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
@@ -314,8 +322,9 @@ serien:
     serie: 2
     thema: textverstaendnis
     loesungen:
-      de: EBDCDEECEEDCDBABDE
-      fr: EBDCDEECEEDCDBABDE
+      de: EBDCDEEEEEDCDBABDE
+      fr: EBDCDEEEEEDCDBABDE
+      it: EBDCDEEEEEDCDBABDE
   2024_textverstaendnis_S03:
     ordner: textverstaendnis
     spalte: textverstaendnis
@@ -325,6 +334,7 @@ serien:
     loesungen:
       de: CAAEECACAAEBEDECDC
       fr: CAAEECACAAEBEDECDC
+      it: CAAEECACAAEBEDECDC
   2025_diagramme-tabellen_S02:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
@@ -874,7 +884,9 @@ serien:
     serie: 2
     thema: textverstaendnis
     loesungen:
-      de: DDECBDACDBCDEECADB
+      de: DDECBDACDBCDECCADB
+      fr: DDECBDACDBCDECCADB
+      it: DDECBDACDBCDECCADB
   2026_textverstaendnis_S03:
     ordner: textverstaendnis
     spalte: textverstaendnis
@@ -883,3 +895,5 @@ serien:
     thema: textverstaendnis
     loesungen:
       de: CEEEAECCBEDACDCADB
+      fr: CEEEAECCBEDACDCADB
+      it: CEEEAECCBEDACDCADB
