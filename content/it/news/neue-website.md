@@ -17,7 +17,7 @@ Con la lente in alto a destra cerchi in tutto il sito, sottopagine comprese – 
 
 ## Serie di esercizi
 
-Per tutti gli otto sottotest ci sono più di 100 [serie di esercizi](/ems/uebungsaufgaben) gratuite da scaricare. Tutti i sottotest portano ora il loro nome ufficiale e ogni pagina è strutturata allo stesso modo:
+Per tutti gli otto sottotest ci sono più di 90 [serie di esercizi](/ems/uebungsaufgaben) gratuite da scaricare. Tutti i sottotest portano ora il loro nome ufficiale e ogni pagina è strutturata allo stesso modo:
 
 - **Panoramica:** di che cosa si tratta, quanti esercizi ha il sottotest e quanto tempo hai a disposizione
 - **Importanza per gli studi:** dove ritroverai questa capacità durante gli studi di medicina
@@ -100,7 +100,7 @@ Sulla pagina iniziale un conto alla rovescia mostra il tempo che manca al prossi
 
 ## In tre lingue
 
-L'intero sito esiste in tedesco, francese e italiano – curato dai nostri team nella Svizzera tedesca, in Romandia e in Ticino. Con la scelta della lingua in alto a destra cambi lingua in qualsiasi momento e arrivi sulla stessa pagina nell'altra lingua. La maggior parte delle serie di esercizi e dei fascicoli del test per ora è disponibile solo in tedesco.
+L'intero sito esiste in tedesco, francese e italiano – curato dai nostri team nella Svizzera tedesca, in Romandia e in Ticino. Con la scelta della lingua in alto a destra cambi lingua in qualsiasi momento e arrivi sulla stessa pagina nell'altra lingua. Anche tutti i fascicoli del test e la maggior parte delle serie di esercizi sono disponibili nelle tre lingue. Tra le serie più recenti, alcune per ora ci sono solo in tedesco.
 
 ## Prossimi passi
 
