@@ -6,14 +6,16 @@
 # (Aufgabe 1, 2, ... als Buchstabenfolge) je Sprache.
 # ============================================================================
 serien:
-  2021_med-nat-grundverstaendnis_S03:
-    ordner: med-nat-grundverstaendnis
-    spalte: med-nat
+  2021_textverstaendnis_S01:
+    ordner: textverstaendnis
+    spalte: textverstaendnis
     jahr: 2021
-    serie: 3
-    thema: med-nat-grundverstaendnis
+    serie: 1
+    thema: textverstaendnis
     loesungen:
-      de: CDADCBDAEA
+      de: ECABEBCBCECDEDDBAC
+      fr: ECABEBCBCECDEDDBAC
+      it: ECABEBCBCECDEDDBAC
   2021_textverstaendnis_S02:
     ordner: textverstaendnis
     spalte: textverstaendnis
@@ -21,7 +23,9 @@ serien:
     serie: 2
     thema: textverstaendnis
     loesungen:
+      de: DADECBBAECBDDECADC
       fr: DADECBBAECBDDECADC
+      it: DADECBBAECBDDECADC
   2022_diagramme-tabellen_S01:
     ordner: diagramme-tabellen
     spalte: diagramme-tabellen
@@ -170,6 +174,8 @@ serien:
     serie: 2
     thema: textverstaendnis
     loesungen:
+      de: DDACCCBBCCBCCEABED
+      fr: DDACCCBBCCBCCEABED
       it: DDACCCBBCCBCCEABED
   2023_diagramme-tabellen_S02:
     ordner: diagramme-tabellen

@@ -793,8 +793,8 @@ dahinter allfällige alte Erklärseiten. Konztests haben die Musterlösung (□/
 Bogens, Testsimulationen den Lösungsschlüssel als erste Seite ihres Lösungs-PDFs. Neue Serien
 deshalb immer mit dem Lösungs-PDF aus dem Tool hochladen. Umgestellt wurde mit
 `scripts/loesungen-vereinheitlichen.py <ordner> --schreiben` (liest alte Listen, baut über
-`werkzeug/loesungen_nachbauen.py` des Tools, Sonderfälle in `VON_HAND`); `mit_loesung:` gilt
-nur noch für die alten Serien, die ihre Lösung weiter im selben PDF tragen (vor allem 2021).
+`werkzeug/loesungen_nachbauen.py` des Tools, Sonderfälle in `VON_HAND`); `mit_loesung:` ist
+seither leer und nur nötig, falls wieder einmal eine Serie ihre Lösung im selben PDF trägt.
 
 **Je Sprache eigene Dateien:** Übungsserien, Testsimulationen, Kursskripte und das
 Kursskript-Archiv gibt es je Sprache. Deutsche Dateien liegen direkt im Ordner,

@@ -34,16 +34,7 @@
 #   das Jahr als Überschrift darüber steht.
 # ============================================================================
 
-mit_loesung:
-  # Französisch (Unterordner fr/)
-  - fr/2021_quantitative-probleme_S01
-  - fr/2021_textverstaendnis_S01
-  - fr/2021_diagramme-tabellen_S01
-  - fr/2022_schlauchfiguren_S01
-  - fr/2022_schlauchfiguren_S02
-  - fr/2022_textverstaendnis_S02
-  - fr/2021_quantitative-probleme_S02
-  # Italienisch (Unterordner it/)
+mit_loesung: []
 
 overrides:
   NCWiki_Kursskript_2026_deutsch:

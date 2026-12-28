@@ -809,8 +809,8 @@ test la grille de correction en première page de leur PDF de corrigé. Les nouv
 se téléversent donc toujours avec le PDF de corrigé de l'outil. La conversion s'est faite avec
 `scripts/loesungen-vereinheitlichen.py <dossier> --schreiben` (lit les anciennes listes,
 construit via `werkzeug/loesungen_nachbauen.py` de l'outil, cas particuliers dans
-`VON_HAND`) ; `mit_loesung:` ne vaut plus que pour les anciennes séries qui gardent leur
-corrigé dans le même PDF (surtout 2021).
+`VON_HAND`) ; `mit_loesung:` est vide depuis et ne sert plus que si une série contient de
+nouveau son corrigé dans le même PDF.
 
 **Des fichiers par langue :** les séries d'exercices, les simulations de test, les scripts de
 cours et les archives des scripts existent par langue. Les fichiers allemands sont

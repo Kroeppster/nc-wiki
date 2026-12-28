@@ -798,8 +798,8 @@ del test la chiave di correzione come prima pagina del loro PDF delle soluzioni.
 serie vanno quindi sempre caricate con il PDF delle soluzioni dello strumento. La conversione
 è stata fatta con `scripts/loesungen-vereinheitlichen.py <cartella> --schreiben` (legge le
 vecchie liste, costruisce tramite `werkzeug/loesungen_nachbauen.py` dello strumento, casi
-particolari in `VON_HAND`); `mit_loesung:` vale ormai solo per le vecchie serie che tengono
-la soluzione nello stesso PDF (soprattutto 2021).
+particolari in `VON_HAND`); `mit_loesung:` da allora è vuoto e serve solo se una serie contiene
+di nuovo la soluzione nello stesso PDF.
 
 **File per lingua:** serie di esercizi, simulazioni del test, dispense e archivio delle
 dispense esistono per lingua. I file tedeschi stanno direttamente nella cartella, quelli
