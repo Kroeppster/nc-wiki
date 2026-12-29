@@ -204,6 +204,13 @@ pagina d'errore secondo le regole sotto `muster`.
 integrati. Per un nome più bello del nome del file: `data/downloads.yaml` (il formato è
 spiegato lì, con traduzioni).
 
+**Titolo nel PDF:** Google e la scheda del browser mostrano il titolo salvato nel PDF. Alla
+pubblicazione `scripts/pdf-angaben.py` lo imposta da solo in base alla cartella e al nome del
+file: «Diagrammi e tabelle – Serie 4 (2025), Soluzione – NCWiki». Come autore figura NCWiki,
+non il nome di una persona. Viene modificata solo la copia sul sito, mai il file nel progetto;
+non c'è nulla da fare finché il nome del file è corretto. I PDF nelle release (vedi sotto) sono
+esclusi.
+
 ### Simulazioni e archivio delle dispense in una release GitHub
 
 I PDF in `assets/downloads/testsimulationen/` e `assets/downloads/archiv-kursskripte/`
@@ -1246,7 +1253,7 @@ scorre. Lo script aspetta `DOMContentLoaded`, ricostruisce l'elenco da tutti i t
 
 | Workflow | Quando | Cosa |
 | --- | --- | --- |
-| `hugo.yml` | ogni modifica a `main`, ogni pull request | costruire, spazi non separabili (`scripts/typografie.mjs`: FR prima di ! ? : ;, DE in «z. B.», date, CHF), ricerca (Pagefind), verificare i link interni (blocca), cifrare l'area membri, verificare il sito finito (`scripts/ausgabe-pruefen.py`: indirizzi senza percorso del progetto, titolo/descrizione/h1/lingua, pagine protette cifrate e mai in chiaro; blocca), pubblicare (solo `main`) |
+| `hugo.yml` | ogni modifica a `main`, ogni pull request | costruire, spazi non separabili (`scripts/typografie.mjs`: FR prima di ! ? : ;, DE in «z. B.», date, CHF), ricerca (Pagefind), verificare i link interni (blocca), cifrare l'area membri, impostare i titoli dei PDF (`scripts/pdf-angaben.py`), verificare il sito finito (`scripts/ausgabe-pruefen.py`: indirizzi senza percorso del progetto, titolo/descrizione/h1/lingua, pagine protette cifrate e mai in chiaro; blocca), pubblicare (solo `main`) |
 | `links-extern.yml` | una volta alla settimana, a mano (*Run workflow*) | verificare i link verso altri siti; rossa se uno è rotto (non modifica il sito) |
 | `pruefstand.yml` | ogni notte, a mano (*Run workflow*) | costruire e percorrere il sito in un browser (`scripts/verhalten-pruefen.mjs`, `seiten-pruefen.mjs`, `antwortbogen-pruefen.mjs`, `konztest-pruefen.mjs`); rossa se qualcosa non fa ciò che deve (non modifica il sito) |
 | `textmappen.yml` | ogni modifica a `main` | cartelle Excel recenti nella release «Textmappen» |

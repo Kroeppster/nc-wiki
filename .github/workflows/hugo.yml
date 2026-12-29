@@ -248,6 +248,21 @@ jobs:
             python3 scripts/ausgabe-pruefen.py public --basis "$base_path"
           fi
 
+      # Titel, Sprache und Herausgeber in den PDFs der fertigen Website: Den im
+      # PDF gespeicherten Titel zeigen Google, der Browser-Tab und Vorlese-
+      # programme, und dort stand oft «UT9_A2_2022.docx» oder gar nichts
+      # (scripts/pdf-angaben.py). Geändert werden nur die Kopien in "public/".
+      # Dieser Schritt hält die Veröffentlichung nie auf (continue-on-error):
+      # Klappt er einmal nicht, erscheinen die PDFs mit den alten Angaben.
+      - name: Set PDF titles
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdf"
+          "$RUNNER_TEMP/pdf/bin/pip" install --quiet pymupdf pyyaml
+          "$RUNNER_TEMP/pdf/bin/python" scripts/pdf-angaben.py public
+
       # Verpackt den fertigen "public/"-Ordner zur Übergabe an den
       # Veröffentlichungs-Schritt (den zweiten "job" unten). Nur bei einem
       # echten Push auf main nötig - bei einem Pull Request läuft der

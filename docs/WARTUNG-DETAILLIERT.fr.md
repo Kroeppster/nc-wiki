@@ -204,6 +204,13 @@ fichier. Ce qui n'y figure pas est redirigé par la page d'erreur selon les règ
 listes intégrées. Pour un nom d'affichage plus joli que le nom de fichier :
 `data/downloads.yaml` (le format y est expliqué, avec traductions).
 
+**Titre dans le PDF :** Google et l'onglet du navigateur affichent le titre enregistré dans le
+PDF. À la publication, `scripts/pdf-angaben.py` le définit tout seul à partir du dossier et du
+nom du fichier : « Diagrammes et tableaux – Série 4 (2025), Corrigé – NCWiki ». L'auteur
+indiqué est NCWiki, pas le nom d'une personne. Seule la copie sur le site est modifiée, jamais
+le fichier dans le projet ; il n'y a rien à faire tant que le nom du fichier est correct. Les
+PDF des releases (voir ci-dessous) ne sont pas concernés.
+
 ### Simulations et archives des scripts dans une release GitHub
 
 Les PDF de `assets/downloads/testsimulationen/` et `assets/downloads/archiv-kursskripte/`
@@ -1274,7 +1281,7 @@ l'en-tête.
 
 | Workflow | Quand | Quoi |
 | --- | --- | --- |
-| `hugo.yml` | chaque modification de `main`, chaque pull request | construire, espaces insécables (`scripts/typografie.mjs` : FR avant ! ? : ;, DE dans « z. B. », dates, CHF), recherche (Pagefind), vérifier les liens internes (bloque), chiffrer l'espace membres, vérifier le site terminé (`scripts/ausgabe-pruefen.py` : adresses sans chemin du projet, titre/description/h1/langue, pages protégées chiffrées et nulle part en clair ; bloque), publier (seulement `main`) |
+| `hugo.yml` | chaque modification de `main`, chaque pull request | construire, espaces insécables (`scripts/typografie.mjs` : FR avant ! ? : ;, DE dans « z. B. », dates, CHF), recherche (Pagefind), vérifier les liens internes (bloque), chiffrer l'espace membres, définir les titres des PDF (`scripts/pdf-angaben.py`), vérifier le site terminé (`scripts/ausgabe-pruefen.py` : adresses sans chemin du projet, titre/description/h1/langue, pages protégées chiffrées et nulle part en clair ; bloque), publier (seulement `main`) |
 | `links-extern.yml` | une fois par semaine, à la main (*Run workflow*) | vérifier les liens vers d'autres sites ; rouge si l'un est cassé (ne change rien au site) |
 | `pruefstand.yml` | chaque nuit, à la main (*Run workflow*) | construire et parcourir le site dans un navigateur (`scripts/verhalten-pruefen.mjs`, `seiten-pruefen.mjs`, `antwortbogen-pruefen.mjs`, `konztest-pruefen.mjs`) ; rouge si quelque chose ne fait pas ce qu'il doit (ne change rien au site) |
 | `textmappen.yml` | chaque modification de `main` | classeurs récents dans la release « Textmappen » |

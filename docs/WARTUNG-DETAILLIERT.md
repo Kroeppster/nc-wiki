@@ -200,6 +200,13 @@ einzeln steht, leitet die Fehlerseite nach den Regeln unter `muster` weiter.
 haben ihre Listen fest eingebaut. Schönere Anzeigenamen als den Dateinamen: in
 `data/downloads.yaml` (dort steht das Format, mit Übersetzungen).
 
+**Titel im PDF:** Google und der Browser-Tab zeigen den Titel, der im PDF gespeichert ist.
+Beim Veröffentlichen setzt ihn `scripts/pdf-angaben.py` von selbst, aus Ordner und
+Dateiname: «Diagramme und Tabellen – Serie 4 (2025), Lösung – NCWiki». Als Autor steht dort
+NCWiki, nicht der Name einer Person. Geändert wird nur die Kopie auf der Website, nie die Datei
+im Projekt; zu tun gibt es nichts, solange der Dateiname stimmt. PDFs in den Releases (siehe
+unten) sind davon ausgenommen.
+
 ### Testsimulationen und Kursskript-Archiv als GitHub-Release
 
 Die PDFs unter `assets/downloads/testsimulationen/` und `assets/downloads/archiv-kursskripte/`
@@ -1243,7 +1250,7 @@ landen.
 
 | Workflow | Wann | Was |
 | --- | --- | --- |
-| `hugo.yml` | jede Änderung an `main`, jeder Pull Request | bauen, geschützte Leerzeichen setzen (`scripts/typografie.mjs`: FR vor ! ? : ;, DE in «z. B.», Daten, CHF), Suche (Pagefind), interne Links prüfen (bricht ab), Mitgliederbereich verschlüsseln, fertige Website prüfen (`scripts/ausgabe-pruefen.py`: Adressen ohne Projektpfad, Titel/Beschreibung/h1/Sprache, geschützte Seiten verschlüsselt und nirgends im Klartext; bricht ab), veröffentlichen (nur `main`) |
+| `hugo.yml` | jede Änderung an `main`, jeder Pull Request | bauen, geschützte Leerzeichen setzen (`scripts/typografie.mjs`: FR vor ! ? : ;, DE in «z. B.», Daten, CHF), Suche (Pagefind), interne Links prüfen (bricht ab), Mitgliederbereich verschlüsseln, PDF-Titel setzen (`scripts/pdf-angaben.py`), fertige Website prüfen (`scripts/ausgabe-pruefen.py`: Adressen ohne Projektpfad, Titel/Beschreibung/h1/Sprache, geschützte Seiten verschlüsselt und nirgends im Klartext; bricht ab), veröffentlichen (nur `main`) |
 | `links-extern.yml` | einmal pro Woche, von Hand (*Run workflow*) | Links auf fremde Websites prüfen; rot, wenn einer kaputt ist (ändert nichts an der Website) |
 | `pruefstand.yml` | jede Nacht, von Hand (*Run workflow*) | bauen und die Website im Browser durchklicken (`scripts/verhalten-pruefen.mjs`, `seiten-pruefen.mjs`, `antwortbogen-pruefen.mjs`, `konztest-pruefen.mjs`); rot, wenn etwas nicht tut, was es soll (ändert nichts an der Website) |
 | `textmappen.yml` | jede Änderung an `main` | frische Textmappen und Wortliste ans Release „Textmappen“ |
