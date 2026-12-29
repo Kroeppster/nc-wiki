@@ -1,0 +1,56 @@
+# ==============================================================================
+# UMZUG AUF www.nc-wiki.ch PRÜFEN (auf Knopfdruck)
+# ==============================================================================
+# Sieht von aussen nach, was für den Umzug noch fehlt, und danach, ob alles
+# läuft: Wartezeit im DNS, Mail-Einträge, Zertifikat, Seiten in allen Sprachen,
+# rund 250 Weiterleitungen von der alten Website. Ändert nichts.
+# Was genau geprüft wird, steht oben in scripts/umzug-pruefen.py, die Anleitung
+# zum Umzug in docs/DOMAIN-UMZUG.md.
+#
+# Von Hand starten: Tab "Actions" -> "Umzug prüfen" -> "Run workflow". Das
+# Ergebnis steht nach rund einer Minute in der Zusammenfassung des Laufs
+# (Lauf anklicken -> "Summary"). Rot wird der Lauf nur, wenn NACH dem Umzug
+# etwas nicht funktioniert.
+#
+# Ist der Umzug abgeschlossen (Teil 3 der Anleitung), können dieser Ablauf und
+# das Skript gelöscht werden.
+# ==============================================================================
+
+name: Umzug prüfen
+
+on:
+  workflow_dispatch:
+  # Auch, wenn sich die Prüfung selbst ändert - so ist sie gleich ausprobiert.
+  push:
+    branches: ["main"]
+    paths:
+      - "scripts/umzug-pruefen.py"
+      - ".github/workflows/umzug-pruefen.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: umzug-pruefen
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/umzug-pruefen.py
+            data/alte-adressen.yaml
+          sparse-checkout-cone-mode: false
+
+      # "dig" fragt DNS-Einträge ab. Es ist auf den Rechnern von GitHub
+      # normalerweise schon da.
+      - name: DNS tool
+        run: command -v dig || (sudo apt-get update -qq && sudo apt-get install -y -qq dnsutils)
+
+      - name: Check the move
+        run: python3 scripts/umzug-pruefen.py
