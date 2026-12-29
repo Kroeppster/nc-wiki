@@ -9,7 +9,12 @@ WordPress-Website.
 **Wer:** eine Person mit Zugang zu **Servertown** (Plesk, dort liegt das DNS) und zu den
 Einstellungen des GitHub-Repos. Hostpoint braucht es nicht: Dort ist die Domain nur
 registriert.
-**Dauer:** Vorbereitung 20 bis 30 Minuten, Umzugstag 30 Minuten plus Wartezeit.
+**Dauer:** Vorbereitung 15 bis 20 Minuten, Umzugstag 30 Minuten plus Wartezeit.
+
+> **Was fehlt noch, hat es geklappt?** GitHub → **Actions → «Umzug prüfen» → Run workflow**,
+> nach einer Minute den Lauf anklicken: Dort steht, welche Schritte noch offen sind, und nach dem
+> Umzug, ob Website, https, alte Adressen und Mail-Einträge stimmen. Die Prüfung ändert nichts
+> und lässt sich beliebig oft starten.
 
 ## Stand
 
@@ -17,36 +22,37 @@ registriert.
 - [x] Website mit der neuen Adresse durchgebaut und geprüft (Dezember 2026)
 - [x] Bestätigung für die Google Search Console übernommen
 - [x] Erfahrungsberichte zum EMS 2026 aus dem alten Forum übernommen
-- [ ] Teil 1: Vorbereitung (mindestens einen Tag vorher)
+- [x] Mail-Einträge im DNS geprüft (29. Dezember 2026): bleiben, wie sie sind
+- [ ] Teil 1: Vorbereitung (spätestens einige Stunden vorher)
 - [ ] Teil 2: Umzugstag
 - [ ] Teil 3: Danach
 
 ---
 
-## Teil 1: Vorbereitung (mindestens einen Tag vorher)
+## Teil 1: Vorbereitung (spätestens einige Stunden vorher)
 
 ### 1. Wartezeit im DNS verkürzen
 
 Damit die Umstellung schnell wirkt – und sich notfalls schnell zurücknehmen lässt.
 
 Plesk → **Websites & Domains → nc-wiki.ch → DNS** → Reiter **SOA-Eintrag** → Feld **TTL**
-auf **5 Minuten** (300 Sekunden) → speichern. Es wirkt erst, wenn die alte Dauer abgelaufen
-ist, meist nach einem Tag. Gibt es das Feld nicht, geht der Umzug trotzdem, dauert für
-manche Besucher\*innen aber bis zu einem Tag.
+auf **5 Minuten** (300 Sekunden) → speichern. Bisher steht sie auf 2 Stunden, nach dieser Zeit
+wirkt der neue Wert. Gibt es das Feld nicht, geht der Umzug trotzdem, dauert für manche
+Besucher\*innen aber bis zu zwei Stunden.
 
-### 2. Prüfen, dass die E-Mails den Umzug überstehen
+### 2. Gmail: Servername nachsehen
 
 Die Postfächer `@nc-wiki.ch` bleiben bei Servertown. Umgestellt wird nur, wohin die
-**Website** zeigt. Drei Stellen könnten trotzdem daran hängen:
+**Website** zeigt. Die Mail-Einträge im DNS hängen nicht daran (geprüft am 29. Dezember 2026):
+Der MX-Eintrag zeigt auf `mail.nc-wiki.ch`, das eine eigene Adresse hat, und der SPF-Eintrag
+erlaubt diesen Server. Auch die Brevo-Einträge (`brevo-code`, `brevo1._domainkey`,
+`brevo2._domainkey`) und `_dmarc` bleiben, wie sie sind.
 
-| Wo nachsehen | In Ordnung | Sonst zuerst ändern |
-| --- | --- | --- |
-| Plesk, DNS: Eintrag vom Typ **MX** | zeigt auf `mail.nc-wiki.ch` oder einen Namen von Servertown | Zeigt er auf `nc-wiki.ch` selbst: A-Eintrag `mail.nc-wiki.ch` → `94.231.94.146` anlegen und den MX auf `mail.nc-wiki.ch` ändern |
-| Plesk, DNS: TXT-Eintrag, der mit **`v=spf1`** beginnt | enthält `mx`, `ip4:94.231.94.146` oder ein `include:` von Servertown | Steht dort nur `a` (ohne die anderen): `ip4:94.231.94.146` ergänzen. `a` meint die Adresse der Website, und die ändert sich |
-| Gmail → Einstellungen → **Konten**: Servername beim Abrufen und Senden | ein Name von Servertown oder `mail.nc-wiki.ch` | Steht dort `nc-wiki.ch`: auf den Servernamen von Servertown ändern (steht in Plesk unter *Mail*) |
-
-Die Brevo-Einträge (`brevo-code`, `brevo1._domainkey`, `brevo2._domainkey`) und `_dmarc`
-bleiben, wie sie sind.
+Bleibt eine Stelle, die sich nur im Postfach nachsehen lässt: Gmail → **Einstellungen →
+Konten** → Servername beim Abrufen und Senden. Steht dort `nc-wiki.ch` (oder
+`www.nc-wiki.ch`), findet Gmail den Server nach dem Umzug nicht mehr: vorher auf den
+Servernamen von Servertown ändern (steht in Plesk unter *Mail*, voraussichtlich
+`www21.servertown.ch`). Jeder andere Name ist in Ordnung.
 
 ### 3. Domain bei GitHub bestätigen
 
@@ -89,12 +95,14 @@ Gestaltung zu sehen.
 2. **Neu veröffentlichen:** Repo → **Actions → Deploy Hugo site to GitHub Pages → Run
    workflow** (Branch `main`) und warten, bis der Lauf grün ist (rund zehn Minuten). Erst
    damit passen alle Pfade zur neuen Adresse.
-3. **DNS umstellen:** Plesk → **Websites & Domains → nc-wiki.ch → DNS**.
+3. **DNS umstellen:** Plesk → **Websites & Domains → nc-wiki.ch → DNS**. Es sind genau drei
+   Einträge:
    - Den **A-Eintrag** von `nc-wiki.ch` (bisher `94.231.94.146`) löschen und vier neue
      anlegen: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-   - Gibt es für `nc-wiki.ch` einen **AAAA-Eintrag**: löschen.
-   - **`www.nc-wiki.ch`**: den bisherigen Eintrag löschen, neu Typ **CNAME** mit dem Wert
-     `kroeppster.github.io` (ohne `/nc-wiki`).
+   - Den **AAAA-Eintrag** von `nc-wiki.ch` (`2a00:41c0:94:231:94::146`) löschen. Bleibt er
+     stehen, landet ein Teil der Besucher\*innen weiter auf der alten Website.
+   - **`www.nc-wiki.ch`** (bisher CNAME auf `nc-wiki.ch`): löschen, neu Typ **CNAME** mit dem
+     Wert `kroeppster.github.io` (ohne `/nc-wiki`).
    - Alles andere (MX, TXT, `mail`, `webmail`, Brevo) nicht anfassen. Zum Schluss
      **Aktualisieren** klicken, sonst übernimmt Plesk nichts.
 4. **HTTPS:** Bei GitHub unter **Settings → Pages** nach einigen Minuten auf **Check again**
@@ -102,18 +110,18 @@ Gestaltung zu sehen.
    meist innert einer Stunde, im schlechtesten Fall innert 24 Stunden. Bis dahin warnen
    Browser vor der Website. Sobald es geht: **Enforce HTTPS** ankreuzen. Tut sich nach einer
    Stunde nichts: Domain in dem Feld entfernen, speichern, wieder eintragen.
-5. **Prüfen:**
-   - `https://www.nc-wiki.ch` und `https://nc-wiki.ch` zeigen die neue Website
-   - alte Adresse, z. B. `https://www.nc-wiki.ch/ubungsserien/`, landet bei den Übungsserien
-   - `/fr/` und `/it/`, Suche, ein PDF, ein Testheft
+5. **Prüfen:** Actions → **«Umzug prüfen» → Run workflow**. Das prüft DNS, https, die Seiten in
+   allen Sprachen, ein PDF und alle alten Adressen. Von Hand bleibt:
+   - `https://www.nc-wiki.ch` auf dem Handy ansehen (mit mobilen Daten, nicht im WLAN)
    - Kontaktformular absenden und die Mail erhalten
    - Eine Mail **an** und **von** `info@nc-wiki.ch`
 
 ### Zurück, falls etwas schiefgeht
 
 In Plesk die vier A-Einträge löschen, `nc-wiki.ch` A → `94.231.94.146` und `www` CNAME →
-`nc-wiki.ch` wieder anlegen, bei GitHub das Feld *Custom domain* leeren und neu
-veröffentlichen. Nach der TTL (5 Minuten) ist die alte Website wieder da.
+`nc-wiki.ch` wieder anlegen (den AAAA-Eintrag braucht es dafür nicht), bei GitHub das Feld
+*Custom domain* leeren und neu veröffentlichen. Nach der TTL (5 Minuten) ist die alte Website
+wieder da.
 
 ---
 
@@ -132,6 +140,8 @@ veröffentlichen. Nach der TTL (5 Minuten) ist die alte Website wieder da.
 - **Im Projekt** die Adresse nachführen: `README.md`, `CLAUDE.md`, `docs/WARTUNG*.md`,
   `docs/NEWSLETTER-BREVO.md`, `LIVE_URL` in `scripts/texte-ausgeben.py`. Die News «Unsere
   neue Website ist online» auf den Umzugstag datieren.
+- **Aufräumen im Projekt:** `scripts/umzug-pruefen.py` und
+  `.github/workflows/umzug-pruefen.yml` können weg, wenn alles läuft.
 - **Hosting bei Servertown nicht kündigen:** Dort liegen weiterhin die Postfächer und das DNS.
 - **Zertifikat für die Mail:** nur falls in Gmail oder einem Mailprogramm `mail.nc-wiki.ch`
   als Server eingetragen ist. Plesk erneuert Zertifikate normalerweise über die Website, und
