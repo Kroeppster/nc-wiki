@@ -142,7 +142,12 @@ wieder da.
   neue Website ist online» auf den Umzugstag datieren.
 - **Aufräumen im Projekt:** `scripts/umzug-pruefen.py` und
   `.github/workflows/umzug-pruefen.yml` können weg, wenn alles läuft.
-- **Hosting bei Servertown nicht kündigen:** Dort liegen weiterhin die Postfächer und das DNS.
+- **Hosting bei Servertown noch nicht kündigen:** Dort liegen weiterhin die Postfächer und das
+  DNS. Ziel ist, auch damit wegzuziehen, aber nacheinander (Entscheid vom 30. Dezember 2026):
+  1. Website zu GitHub (diese Anleitung).
+  2. Nach der Steuerbefreiung: Postfächer umziehen, z. B. zu Google Workspace for Nonprofits.
+  3. DNS zu Hostpoint, wo die Domain registriert ist. Vorher alle Einträge dort anlegen.
+  4. Erst wenn alles läuft: Servertown kündigen. Kündigungsfrist rechtzeitig nachsehen.
 - **Zertifikat für die Mail:** nur falls in Gmail oder einem Mailprogramm `mail.nc-wiki.ch`
   als Server eingetragen ist. Plesk erneuert Zertifikate normalerweise über die Website, und
   die liegt nun anderswo. In Plesk unter *SSL/TLS* nachsehen, ob sich ein
