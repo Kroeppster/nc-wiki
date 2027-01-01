@@ -653,15 +653,6 @@ serien:
       de: ECDEACEDABCDCEBCAD
       fr: ECDEACEDABCDCEBCAD
       it: ECDEACEDABCDCEBCAD
-  2025_quantitative-probleme_S03:
-    ordner: quantitative-probleme
-    spalte: quantitative-probleme
-    jahr: 2025
-    serie: 3
-    thema: quantitative-probleme
-    loesungen:
-      fr: DADACBECBADDDCDBBC
-      it: DADACBECBADDDADBBC
   2025_quantitative-probleme_S04:
     ordner: quantitative-probleme
     spalte: quantitative-probleme
