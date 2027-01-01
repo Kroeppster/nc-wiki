@@ -5,7 +5,7 @@ kostenlose EMS-Vorbereitung (Eignungstest Medizinstudium) anbietet. Deutsch ist 
 Standardsprache ohne URL-Präfix, Französisch liegt unter `/fr/`, Italienisch unter `/it/`.
 Deploy auf GitHub Pages via GitHub Actions bei jedem Push auf `main`.
 
-Live: https://kroeppster.github.io/nc-wiki/
+Live: https://www.nc-wiki.ch/
 Repo: `Kroeppster/nc-wiki`
 
 ## Befehle

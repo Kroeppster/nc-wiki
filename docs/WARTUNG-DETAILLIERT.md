@@ -67,7 +67,7 @@ sich immer zurücknehmen
 
 Die Website wird mit [Hugo](https://gohugo.io/) aus Textdateien gebaut. Jede Änderung auf
 `main` löst einen Bau aus; nach ein bis zwei Minuten ist die neue Fassung auf GitHub Pages
-live (`kroeppster.github.io/nc-wiki/`).
+live (`www.nc-wiki.ch/`).
 
 | Ordner / Datei | Inhalt | Anfassen? |
 | --- | --- | --- |

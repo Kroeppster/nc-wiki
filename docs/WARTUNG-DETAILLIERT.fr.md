@@ -70,7 +70,7 @@ peut toujours être annulée
 
 Le site est construit avec [Hugo](https://gohugo.io/) à partir de fichiers texte. Chaque
 modification sur `main` déclenche une construction ; une à deux minutes plus tard, la
-nouvelle version est en ligne sur GitHub Pages (`kroeppster.github.io/nc-wiki/`).
+nouvelle version est en ligne sur GitHub Pages (`www.nc-wiki.ch/`).
 
 | Dossier / fichier | Contenu | À toucher ? |
 | --- | --- | --- |

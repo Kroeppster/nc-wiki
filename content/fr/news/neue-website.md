@@ -1,6 +1,6 @@
 ---
 title: "Notre nouveau site est en ligne"
-date: 2026-08-23
+date: 2027-01-01
 eyebrow: "Mise à jour"
 draft: false
 ---

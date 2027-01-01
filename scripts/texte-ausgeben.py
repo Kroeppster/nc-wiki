@@ -714,7 +714,7 @@ def frueheren_stand_lesen(pfade):
 # Die Adresse der Website fuer die Links "auf der Website ansehen". In
 # hugo.toml steht localhost (fuers Arbeiten am eigenen Rechner); die echte
 # Adresse kann man mit --basis-url mitgeben; sonst gilt LIVE_URL.
-LIVE_URL = 'https://kroeppster.github.io/nc-wiki/'
+LIVE_URL = 'https://www.nc-wiki.ch/'
 REDAKTION_ORDNER = 'https://github.com/Kroeppster/nc-wiki/tree/main/redaktion'
 # Frische Mappen legt textmappen.yml nach jeder Veroeffentlichung an das
 # GitHub-Release "textmappen" - nur dort, nicht auf der Website.

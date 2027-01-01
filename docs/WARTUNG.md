@@ -37,7 +37,7 @@ Website einfach online.
 | Markdown, `.md` | einfache Textdateien, aus denen die Seiten entstehen ([Abschnitt 14](#14-schreibhilfe-für-texte)) |
 | Seitenkopf | die Zeilen zwischen den beiden `---` ganz oben in einer `.md`-Datei: Titel, Datum, Beschreibung |
 
-**Die Adressen:** Website [kroeppster.github.io/nc-wiki](https://kroeppster.github.io/nc-wiki/) ·
+**Die Adressen:** Website [www.nc-wiki.ch](https://www.nc-wiki.ch/) ·
 Dateien [github.com/Kroeppster/nc-wiki](https://github.com/Kroeppster/nc-wiki) ·
 Web-Editor [app.pagescms.org](https://app.pagescms.org)
 

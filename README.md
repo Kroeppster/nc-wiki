@@ -4,7 +4,7 @@ Kostenlose Vorbereitung auf den Eignungstest fürs Medizinstudium (EMS) – von
 Studierenden für Studierende, schweizweit. Übungsmaterial, Testsimulationen und
 Vorbereitungskurse, mehrsprachig (Deutsch, Français, Italiano).
 
-🔗 Live: https://kroeppster.github.io/nc-wiki/
+🔗 Live: https://www.nc-wiki.ch/
 
 ## Website pflegen (Texte ändern, News schreiben, PDFs hochladen)
 

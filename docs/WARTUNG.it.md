@@ -40,7 +40,7 @@ online.
 | Markdown, `.md` | semplici file di testo da cui nascono le pagine ([sezione 14](#14-aiuto-per-scrivere)) |
 | intestazione della pagina | le righe tra i due `---` in cima a un file `.md`: titolo, data, descrizione |
 
-**Gli indirizzi:** sito [kroeppster.github.io/nc-wiki](https://kroeppster.github.io/nc-wiki/it/) ·
+**Gli indirizzi:** sito [www.nc-wiki.ch](https://www.nc-wiki.ch/it/) ·
 file [github.com/Kroeppster/nc-wiki](https://github.com/Kroeppster/nc-wiki) ·
 editor web [app.pagescms.org](https://app.pagescms.org)
 

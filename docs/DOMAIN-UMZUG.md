@@ -23,9 +23,9 @@ registriert.
 - [x] Bestätigung für die Google Search Console übernommen
 - [x] Erfahrungsberichte zum EMS 2026 aus dem alten Forum übernommen
 - [x] Mail-Einträge im DNS geprüft (29. Dezember 2026): bleiben, wie sie sind
-- [ ] Teil 1: Vorbereitung (spätestens einige Stunden vorher)
-- [ ] Teil 2: Umzugstag
-- [ ] Teil 3: Danach
+- [x] Teil 1: Vorbereitung (30. Dezember 2026)
+- [x] Teil 2: Umzugstag (31. Dezember 2026), Website läuft unter www.nc-wiki.ch
+- [ ] Teil 3: Danach (erledigt: Adressen im Projekt, News; offen: Rest der Liste)
 
 ---
 

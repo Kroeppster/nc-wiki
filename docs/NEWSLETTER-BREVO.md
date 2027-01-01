@@ -120,9 +120,9 @@ Zuerst für Deutsch, danach gleich für FR und IT.
 4. **Bestätigung:** **Doppelte Bestätigung (Double Opt-in)**.
    - Vorlage für die Bestätigungsmail wählen bzw. erstellen (Text in der jeweiligen Sprache).
    - **Weiterleitung nach Bestätigung:**
-     - DE: `https://kroeppster.github.io/nc-wiki/newsletter-bestaetigt/`
-     - FR: `https://kroeppster.github.io/nc-wiki/fr/newsletter-bestaetigt/`
-     - IT: `https://kroeppster.github.io/nc-wiki/it/newsletter-bestaetigt/`
+     - DE: `https://www.nc-wiki.ch/newsletter-bestaetigt/`
+     - FR: `https://www.nc-wiki.ch/fr/newsletter-bestaetigt/`
+     - IT: `https://www.nc-wiki.ch/it/newsletter-bestaetigt/`
 
      (Diese Seiten gibt es auf der Website. Bleibt das Feld leer, klappt die Anmeldung
      trotzdem, Brevo zeigt nach dem Klick dann aber seine eigene graue Seite. Zieht die
@@ -155,7 +155,7 @@ Erledigt und live:
 vorübergehend ausgeblendet war – dafür `newsletter_url = ''` setzen):
 
 1. Mit einer eigenen Adresse testen, je Sprache: Die Seiten sind schon jetzt direkt
-   erreichbar, z. B. `https://kroeppster.github.io/nc-wiki/newsletter-einschreiben/`
+   erreichbar, z. B. `https://www.nc-wiki.ch/newsletter-einschreiben/`
    (bzw. `/fr/…`, `/it/…`). Prüfen: Bestätigungsmail kommt an (nicht im Spam), der Link
    darin führt auf «Anmeldung bestätigt», der Kontakt steht danach in der richtigen Liste.
 2. In `hugo.toml` `newsletter_url = '/newsletter-einschreiben/'` setzen. Dann erscheinen

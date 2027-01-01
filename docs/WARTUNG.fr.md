@@ -41,7 +41,7 @@ ligne.
 | Markdown, `.md` | de simples fichiers texte à partir desquels les pages sont créées ([section 14](#14-aide-à-la-rédaction)) |
 | en-tête de la page | les lignes entre les deux `---` tout en haut d'un fichier `.md` : titre, date, description |
 
-**Les adresses :** site [kroeppster.github.io/nc-wiki](https://kroeppster.github.io/nc-wiki/fr/) ·
+**Les adresses :** site [www.nc-wiki.ch](https://www.nc-wiki.ch/fr/) ·
 fichiers [github.com/Kroeppster/nc-wiki](https://github.com/Kroeppster/nc-wiki) ·
 éditeur web [app.pagescms.org](https://app.pagescms.org)
 
