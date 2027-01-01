@@ -386,11 +386,15 @@ def umgezogen_pruefen():
     melde('FEHLER' if tot else 'OK', 'Alte Adressen', f'{len(tot)} von {len(alte)} führen ins Leere: ' + '; '.join(tot[:12]) if tot
           else f'Alle {len(alte)} leiten auf die richtige neue Seite weiter.')
 
-    ziel, _ = folge(f'http://{NEBENDOMAIN}/')
-    if urlsplit(ziel).hostname == WWW:
-        melde('OK', NEBENDOMAIN, f'führt auf {ziel}.')
-    else:
-        melde('TUN', NEBENDOMAIN, f'Teil 3: als Weiterleitung (301) auf {NEUE_ADRESSE.rstrip("/")} einrichten. Jetzt: {ziel}')
+    for name in (NEBENDOMAIN, f'www.{NEBENDOMAIN}'):
+        ziel, seite = folge(f'http://{name}/')
+        if urlsplit(ziel).hostname == WWW:
+            melde('OK', name, f'führt auf {ziel}.')
+            continue
+        wohin = ', '.join(f'{art} {wert}' for typ in ('A', 'AAAA') for art, _, wert in dns(name, typ)) or 'kein Eintrag'
+        melde('TUN', name, f'Teil 3: als Weiterleitung (301) auf {NEUE_ADRESSE.rstrip("/")} einrichten. Jetzt: {ziel} ({seite}); '
+              f'DNS: {wohin}; Nameserver: {", ".join(werte(NEBENDOMAIN, "NS")) or "keine"}; verschlüsselt: {hole(f"https://{name}/")}; '
+              f'alter Server: {hole(f"http://{name}/", server=ALTER_SERVER)}')
 
 
 # ------------------------------------------------------------------------------
